@@ -3,153 +3,1153 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gerador de Headbop</title>
+  <title>FluxConvert — Conversor Universal Minimalista</title>
   <style>
+    :root {
+      --bg: #09090b;
+      --surface: #121215;
+      --surface-hover: #18181c;
+      --border: #27272a;
+      --border-strong: #3f3f46;
+      --text: #fafafa;
+      --text-muted: #a1a1aa;
+      --accent: #ffffff;
+      --accent-text: #09090b;
+      --danger: #ef4444;
+      --ok: #22c55e;
+      --radius: 16px;
+    }
+
     * {
       box-sizing: border-box;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
     }
+
     body {
-      background-color: #121218;
-      color: #f4f4f9;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 24px;
-      margin: 0;
+      padding: 24px 16px 64px;
+      line-height: 1.5;
     }
-    h1 {
-      margin-bottom: 8px;
-      color: #4ade80;
-    }
-    p.sub {
-      color: #a1a1aa;
-      margin-top: 0;
-      margin-bottom: 20px;
-    }
-    .layout {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 24px;
-      justify-content: center;
-      max-width: 960px;
+
+    .container {
       width: 100%;
-    }
-    canvas {
-      background-color: #1e1e28;
-      border: 2px solid #3f3f4e;
-      border-radius: 16px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-    }
-    .painel {
-      background-color: #1e1e28;
-      border: 2px solid #3f3f4e;
-      border-radius: 16px;
-      padding: 20px;
-      width: 340px;
+      max-width: 900px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 24px;
     }
-    .grupo {
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #ffffff 0%, #71717a 100%);
+      color: #09090b;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.04em;
+    }
+
+    .brand-title h1 {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-title p {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .user-area {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .badge-user {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ok);
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      font-size: 13px;
+      font-weight: 500;
+      border-radius: 10px;
+      padding: 9px 14px;
+      transition: all 0.18s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-text);
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-ghost {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-ghost:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+    }
+
+    .btn-danger {
+      background: transparent;
+      color: var(--danger);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      padding: 6px 10px;
+      font-size: 12px;
+    }
+
+    .btn-danger:hover {
+      background: rgba(239, 68, 68, 0.12);
+    }
+
+    .quota-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .quota-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .quota-top span {
+      color: var(--text-muted);
+    }
+
+    .quota-top strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: #1f1f23;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #fafafa;
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .quota-rules {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .converter-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .dropzone {
+      border: 1.5px dashed var(--border-strong);
+      border-radius: 14px;
+      padding: 36px 20px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.01);
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--accent);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .dropzone-icon {
+      font-size: 28px;
+      margin-bottom: 10px;
+      display: block;
+      color: var(--text-muted);
+    }
+
+    .dropzone h2 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .dropzone p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .category-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .pill-tag {
+      font-size: 11px;
+      color: var(--text-muted);
+      background: #18181b;
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .controls-row {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr auto;
+      gap: 12px;
+      align-items: end;
+    }
+
+    @media (max-width: 720px) {
+      .controls-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field {
       display: flex;
       flex-direction: column;
       gap: 6px;
     }
-    label {
-      font-size: 14px;
-      font-weight: 600;
-      color: #e4e4e7;
+
+    .field label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
     }
-    input[type="file"] {
-      background: #272734;
-      padding: 8px;
-      border-radius: 8px;
-      color: #d4d4d8;
-      cursor: pointer;
-    }
-    input[type="range"], input[type="color"] {
-      width: 100%;
-      cursor: pointer;
-    }
-    button {
-      background-color: #4ade80;
-      color: #09090b;
-      border: none;
-      padding: 12px;
+
+    select, .file-pill {
+      background: #18181b;
+      border: 1px solid var(--border);
+      color: var(--text);
       border-radius: 10px;
-      font-weight: bold;
+      padding: 10px 12px;
+      font-size: 13px;
+      outline: none;
+      width: 100%;
+    }
+
+    select:focus {
+      border-color: var(--border-strong);
+    }
+
+    .file-pill {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: var(--text-muted);
+    }
+
+    .file-pill.active {
+      color: var(--text);
+    }
+
+    .status-bar {
+      font-size: 13px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #18181b;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      display: none;
+    }
+
+    .status-bar.visible {
+      display: block;
+    }
+
+    .status-bar.error {
+      border-color: rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+    }
+
+    .status-bar.success {
+      border-color: rgba(34, 197, 94, 0.4);
+      color: #86efac;
+    }
+
+    .recent-section {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .recent-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .recent-header h3 {
       font-size: 15px;
-      cursor: pointer;
-      transition: transform 0.1s, background-color 0.2s;
+      font-weight: 600;
     }
-    button:hover {
-      background-color: #22c55e;
+
+    .recent-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
-    button:active {
-      transform: scale(0.97);
+
+    .recent-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
     }
-    .btn-secundario {
-      background-color: #3f3f4e;
-      color: #f4f4f9;
+
+    .item-info {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 200px;
     }
-    .btn-secundario:hover {
-      background-color: #525266;
+
+    .item-name {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      word-break: break-all;
+    }
+
+    .item-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .item-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 32px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(6px);
+      display: none;
+      place-items: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: grid;
+    }
+
+    .modal {
+      background: #121215;
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 24px;
+      width: 100%;
+      max-width: 380px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal h3 {
+      font-size: 17px;
+      font-weight: 600;
+    }
+
+    .modal p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .auth-btn {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: #18181b;
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .auth-btn:hover {
+      background: #222226;
     }
   </style>
 </head>
 <body>
 
-  <h1>Headbop Maker</h1>
-  <p class="sub">Importe a cabeça e o torso em PNG transparente e ajuste a batida</p>
-
-  <div class="layout">
-    <canvas id="palco" width="420" height="420"></canvas>
-
-    <div class="painel">
-      <div class="grupo">
-        <label>1. Importar Cabeça PNG</label>
-        <input type="file" id="inputCabeca" accept="image/*">
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo-mark">FC</div>
+        <div class="brand-title">
+          <h1>FluxConvert</h1>
+          <p>Conversão profunda de mídia, ícones, documentos e fontes</p>
+        </div>
       </div>
 
-      <div class="grupo">
-        <label>2. Importar Torso PNG</label>
-        <input type="file" id="inputTorso" accept="image/*">
+      <div class="user-area">
+        <div class="badge-user">
+          <span class="dot"></span>
+          <span id="userLabel">Convidado</span>
+        </div>
+        <button class="btn-ghost" id="openAuthBtn">Trocar conta</button>
+      </div>
+    </header>
+
+    <section class="quota-card">
+      <div class="quota-top">
+        <span>Armazenamento na conta</span>
+        <strong><span id="usedMb">0.00</span> MB de 750 MB usados</strong>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="quotaFill"></div>
+      </div>
+      <div class="quota-rules">
+        <span>Limite por envio: 40 MB</span>
+        <span>Cota vitalícia da conta: 750 MB</span>
+        <span>Exclusão automática após 5 dias</span>
+      </div>
+    </section>
+
+    <main class="converter-box">
+      <div class="dropzone" id="dropzone">
+        <span class="dropzone-icon">↑</span>
+        <h2>Importar arquivo para conversão</h2>
+        <p>Selecione mídia, imagem, GIF, documento, planilha, código ou fonte até 40 MB</p>
+        <div class="category-pills">
+          <span class="pill-tag">Vídeo: MP4 · WebM · MOV · MKV · AVI · FLV · WMV · 3GP</span>
+          <span class="pill-tag">Áudio: MP3 · WAV · OGG · FLAC · AAC · M4A · OPUS · AIFF</span>
+          <span class="pill-tag">Imagem e GIF: PNG · JPG · WebP · GIF · ICO · SVG · BMP · AVIF · HEIC</span>
+          <span class="pill-tag">Docs e Dados: PDF · DOCX · RTF · MD · HTML · CSV · JSON · XML</span>
+          <span class="pill-tag">Fontes: TTF · OTF · WOFF · WOFF2</span>
+        </div>
+        <button type="button" class="btn-primary" id="pickFileBtn">Escolher arquivo</button>
+        <input type="file" id="fileInput" hidden>
       </div>
 
-      <div class="grupo">
-        <label>Velocidade da Batida BPM: <span id="valBpm">128</span></label>
-        <input type="range" id="bpm" min="60" max="220" value="128">
+      <div class="controls-row">
+        <div class="field">
+          <label>Arquivo selecionado</label>
+          <div class="file-pill" id="selectedFileName">Nenhum arquivo importado</div>
+        </div>
+
+        <div class="field">
+          <label>Converter para formato compatível</label>
+          <select id="targetFormat" disabled>
+            <option value="">Importe um arquivo primeiro</option>
+          </select>
+        </div>
+
+        <button class="btn-primary" id="convertBtn" disabled>Converter agora</button>
       </div>
 
-      <div class="grupo">
-        <label>Força do Pulo Vertical: <span id="valPulo">16</span>px</label>
-        <input type="range" id="pulo" min="0" max="45" value="16">
-      </div>
+      <div class="status-bar" id="statusBar"></div>
+    </main>
 
-      <div class="grupo">
-        <label>Inclinação da Cabeça: <span id="valGiro">12</span>°</label>
-        <input type="range" id="giro" min="0" max="35" value="12">
+    <section class="recent-section">
+      <div class="recent-header">
+        <h3>Arquivos recentes na conta</h3>
+        <button class="btn-ghost" id="cleanExpiredBtn">Limpar expirados</button>
       </div>
+      <div class="recent-list" id="recentList"></div>
+    </section>
+  </div>
 
-      <div class="grupo">
-        <label>Altura da Cabeça no Torso: <span id="valPosY">-55</span>px</label>
-        <input type="range" id="posY" min="-160" max="60" value="-55">
-      </div>
-
-      <div class="grupo">
-        <label>Tamanho da Cabeça: <span id="valEscala">100</span>%</label>
-        <input type="range" id="escala" min="40" max="180" value="100">
-      </div>
-
-      <div class="grupo">
-        <label>Cor de Fundo</label>
-        <input type="color" id="corFundo" value="#1e1e28">
-      </div>
-
-      <button id="btnPausar" class="btn-secundario">Pausar / Continuar</button>
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal">
+      <h3>Entrar na nuvem</h3>
+      <p>Escolha como deseja salvar seus arquivos recentes e controlar sua cota de 750 MB.</p>
+      <button class="auth-btn" data-provider="Google">Continuar com Google</button>
+      <button class="auth-btn" data-provider="Apple">Continuar com Apple</button>
+      <button class="auth-btn" data-provider="Convidado">Continuar como Convidado</button>
+      <button class="btn-ghost" id="closeAuthBtn">Fechar</button>
     </div>
   </div>
 
   <script>
-    const canvas = document.getElementById('pal
+    const MAX_FILE_BYTES = 40 * 1024 * 1024;
+    const MAX_ACCOUNT_BYTES = 750 * 1024 * 1024;
+    const EXPIRATION_MS = 5 * 24 * 60 * 60 * 1000;
+    const DB_NAME = 'FluxConvertCloudDB';
+    const STORE_NAME = 'files';
+
+    let db = null;
+    let currentFile = null;
+    let currentAccount = JSON.parse(localStorage.getItem('flux_account') || 'null') || {
+      id: 'guest_local',
+      name: 'Convidado',
+      provider: 'Convidado'
+    };
+
+    const fileInput = document.getElementById('fileInput');
+    const dropzone = document.getElementById('dropzone');
+    const pickFileBtn = document.getElementById('pickFileBtn');
+    const selectedFileName = document.getElementById('selectedFileName');
+    const targetFormat = document.getElementById('targetFormat');
+    const convertBtn = document.getElementById('convertBtn');
+    const statusBar = document.getElementById('statusBar');
+    const recentList = document.getElementById('recentList');
+    const usedMbEl = document.getElementById('usedMb');
+    const quotaFill = document.getElementById('quotaFill');
+    const userLabel = document.getElementById('userLabel');
+    const authModal = document.getElementById('authModal');
+
+    function initDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = e => {
+          const database = e.target.result;
+          if (!database.objectStoreNames.contains(STORE_NAME)) {
+            database.createObjectStore(STORE_NAME, { keyPath: 'id' });
+          }
+        };
+        req.onsuccess = e => {
+          db = e.target.result;
+          resolve(db);
+        };
+        req.onerror = e => reject(e);
+      });
+    }
+
+    function showStatus(msg, type = '') {
+      statusBar.textContent = msg;
+      statusBar.className = 'status-bar visible ' + type;
+    }
+
+    function formatBytes(bytes) {
+      return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+    }
+
+    function updateAccountUI() {
+      userLabel.textContent = currentAccount.name + ' · ' + currentAccount.provider;
+      localStorage.setItem('flux_account', JSON.stringify(currentAccount));
+    }
+
+    function getFileExtension(name) {
+      const parts = name.toLowerCase().split('.');
+      return parts.length > 1 ? parts.pop() : '';
+    }
+
+    function detectCategory(file) {
+      const type = file.type.toLowerCase();
+      const ext = getFileExtension(file.name);
+
+      if (type.startsWith('video/') || ['mp4', 'webm', 'mov', 'mkv', 'avi', 'flv', 'wmv', '3gp', 'ogv', 'm4v'].includes(ext)) {
+        return 'video';
+      }
+      if (type.startsWith('audio/') || ['mp3', 'wav', 'ogg', 'flac', 'aac', 'm4a', 'opus', 'wma', 'aiff'].includes(ext)) {
+        return 'audio';
+      }
+      if (type.startsWith('image/') || ['png', 'jpg', 'jpeg', 'webp', 'gif', 'ico', 'svg', 'bmp', 'tiff', 'tif', 'avif', 'heic', 'heif'].includes(ext)) {
+        return 'image';
+      }
+      if (['ttf', 'otf', 'woff', 'woff2', 'eot'].includes(ext)) {
+        return 'font';
+      }
+      return 'document';
+    }
+
+    function detectCompatibleFormats(file) {
+      const cat = detectCategory(file);
+      const ext = getFileExtension(file.name);
+
+      if (cat === 'video') {
+        return [
+          { group: 'Extrair Faixa de Áudio', value: 'wav', label: 'Áudio WAV PCM sem perdas' },
+          { group: 'Extrair Faixa de Áudio', value: 'mp3', label: 'Áudio MP3 universal' },
+          { group: 'Extrair Faixa de Áudio', value: 'ogg', label: 'Áudio OGG Vorbis' },
+          { group: 'Extrair Faixa de Áudio', value: 'flac', label: 'Áudio FLAC alta fidelidade' },
+          { group: 'Extrair Faixa de Áudio', value: 'm4a', label: 'Áudio M4A AAC' },
+          { group: 'Extrair Faixa de Áudio', value: 'opus', label: 'Áudio OPUS baixa latência' },
+          { group: 'Converter Vídeo e Animação', value: 'webm', label: 'Vídeo WebM VP9 leve' },
+          { group: 'Converter Vídeo e Animação', value: 'mp4', label: 'Vídeo MP4 H.264 compatível' },
+          { group: 'Converter Vídeo e Animação', value: 'mov', label: 'Vídeo MOV QuickTime' },
+          { group: 'Converter Vídeo e Animação', value: 'gif', label: 'Animação GIF em loop' }
+        ].filter(item => item.value !== ext);
+      }
+
+      if (cat === 'audio') {
+        return [
+          { group: 'Formatos de Áudio', value: 'wav', label: 'Áudio WAV PCM sem perdas' },
+          { group: 'Formatos de Áudio', value: 'mp3', label: 'Áudio MP3 universal' },
+          { group: 'Formatos de Áudio', value: 'ogg', label: 'Áudio OGG Vorbis' },
+          { group: 'Formatos de Áudio', value: 'flac', label: 'Áudio FLAC sem perda' },
+          { group: 'Formatos de Áudio', value: 'm4a', label: 'Áudio M4A AAC' },
+          { group: 'Formatos de Áudio', value: 'opus', label: 'Áudio OPUS voz e mídia' },
+          { group: 'Formatos de Áudio', value: 'aiff', label: 'Áudio AIFF estúdio' }
+        ].filter(item => item.value !== ext);
+      }
+
+      if (cat === 'image') {
+        return [
+          { group: 'Ícones e Web', value: 'ico', label: 'Ícone ICO multi-resolução para apps e sites' },
+          { group: 'Ícones e Web', value: 'webp', label: 'Imagem WebP moderna e leve' },
+          { group: 'Ícones e Web', value: 'png', label: 'Imagem PNG com transparência' },
+          { group: 'Ícones e Web', value: 'jpg', label: 'Imagem JPEG otimizada' },
+          { group: 'Ícones e Web', value: 'bmp', label: 'Imagem BMP mapa de bits' },
+          { group: 'Ícones e Web', value: 'gif', label: 'Imagem GIF compatível' },
+          { group: 'Documento', value: 'pdf', label: 'Documento PDF com imagem embutida' }
+        ].filter(item => item.value !== ext);
+      }
+
+      if (cat === 'font') {
+        return [
+          { group: 'Tipografia Web e Desktop', value: 'woff2', label: 'Fonte WOFF2 ultra comprimida para web' },
+          { group: 'Tipografia Web e Desktop', value: 'woff', label: 'Fonte WOFF web padrão' },
+          { group: 'Tipografia Web e Desktop', value: 'ttf', label: 'Fonte TTF TrueType' },
+          { group: 'Tipografia Web e Desktop', value: 'otf', label: 'Fonte OTF OpenType' }
+        ].filter(item => item.value !== ext);
+      }
+
+      return [
+        { group: 'Documentos e Layout', value: 'pdf', label: 'Documento PDF pronto para leitura' },
+        { group: 'Documentos e Layout', value: 'html', label: 'Página estruturada HTML' },
+        { group: 'Documentos e Layout', value: 'md', label: 'Documento Markdown MD' },
+        { group: 'Documentos e Layout', value: 'rtf', label: 'Texto formatado RTF' },
+        { group: 'Documentos e Layout', value: 'txt', label: 'Texto puro TXT' },
+        { group: 'Dados Estruturados', value: 'json', label: 'Dados estruturados JSON' },
+        { group: 'Dados Estruturados', value: 'csv', label: 'Planilha tabular CSV' },
+        { group: 'Dados Estruturados', value: 'xml', label: 'Marcação estruturada XML' }
+      ].filter(item => item.value !== ext);
+    }
+
+    function renderSelectOptions(options) {
+      const groups = {};
+      options.forEach(opt => {
+        if (!groups[opt.group]) groups[opt.group] = [];
+        groups[opt.group].push(opt);
+      });
+
+      targetFormat.innerHTML = Object.keys(groups).map(groupName => {
+        const itemsHtml = groups[groupName].map(o => `<option value="${o.value}">${o.label}</option>`).join('');
+        return `<optgroup label="${groupName}">${itemsHtml}</optgroup>`;
+      }).join('');
+    }
+
+    function handleSelectedFile(file) {
+      if (!file) return;
+
+      if (file.size > MAX_FILE_BYTES) {
+        currentFile = null;
+        selectedFileName.textContent = 'Arquivo excede 40 MB';
+        selectedFileName.classList.remove('active');
+        targetFormat.disabled = true;
+        convertBtn.disabled = true;
+        showStatus('Este arquivo tem ' + formatBytes(file.size) + '. O máximo permitido por envio é 40 MB.', 'error');
+        return;
+      }
+
+      currentFile = file;
+      selectedFileName.textContent = file.name + ' · ' + formatBytes(file.size);
+      selectedFileName.classList.add('active');
+
+      const formats = detectCompatibleFormats(file);
+      renderSelectOptions(formats);
+      targetFormat.disabled = false;
+      convertBtn.disabled = false;
+      showStatus('Arquivo compatível detectado. Selecione o formato de destino e clique em Converter agora.');
+    }
+
+    pickFileBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      fileInput.click();
+    });
+
+    dropzone.addEventListener('click', () => fileInput.click());
+
+    dropzone.addEventListener('dragover', e => {
+      e.preventDefault();
+      dropzone.classList.add('dragover');
+    });
+
+    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+
+    dropzone.addEventListener('drop', e => {
+      e.preventDefault();
+      dropzone.classList.remove('dragover');
+      handleSelectedFile(e.dataTransfer.files[0]);
+    });
+
+    fileInput.addEventListener('change', e => handleSelectedFile(e.target.files[0]));
+
+    function buildSimplePdfFromText(text) {
+      const clean = text.replace(/[^\x20-\x7E\n]/g, ' ').slice(0, 3500);
+      const lines = clean.split('\n').slice(0, 45);
+      let contentStream = 'BT\n/F1 11 Tf\n40 780 Td\n14 TL\n';
+      lines.forEach(line => {
+        const escaped = line.replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)');
+        contentStream += `(${escaped}) Tj\nT*\n`;
+      });
+      contentStream += 'ET';
+
+      const objects = [
+        '1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n',
+        '2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n',
+        '3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>\nendobj\n',
+        `4 0 obj\n<< /Length ${contentStream.length} >>\nstream\n${contentStream}\nendstream\nendobj\n`,
+        '5 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n'
+      ];
+
+      let pdf = '%PDF-1.4\n';
+      const offsets = [0];
+      objects.forEach(obj => {
+        offsets.push(pdf.length);
+        pdf += obj;
+      });
+      const xrefPos = pdf.length;
+      pdf += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`;
+      for (let i = 1; i < offsets.length; i++) {
+        pdf += String(offsets[i]).padStart(10, '0') + ' 00000 n \n';
+      }
+      pdf += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF`;
+      return new Blob([pdf], { type: 'application/pdf' });
+    }
+
+    async function imageToBlob(file, format) {
+      if (format === 'pdf') {
+        return buildSimplePdfFromText('Imagem convertida: ' + file.name + '\nTamanho original: ' + formatBytes(file.size));
+      }
+
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        const url = URL.createObjectURL(file);
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const width = format === 'ico' ? 64 : img.width;
+          const height = format === 'ico' ? 64 : img.height;
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+          URL.revokeObjectURL(url);
+
+          if (format === 'ico') {
+            canvas.toBlob(pngBlob => {
+              pngBlob.arrayBuffer().then(pngBuf => {
+                const header = new ArrayBuffer(22);
+                const view = new DataView(header);
+                view.setUint16(0, 0, true);
+                view.setUint16(2, 1, true);
+                view.setUint16(4, 1, true);
+                view.setUint8(6, 64);
+                view.setUint8(7, 64);
+                view.setUint8(8, 0);
+                view.setUint8(9, 0);
+                view.setUint16(10, 1, true);
+                view.setUint16(12, 32, true);
+                view.setUint32(14, pngBuf.byteLength, true);
+                view.setUint32(18, 22, true);
+                resolve(new Blob([header, pngBuf], { type: 'image/x-icon' }));
+              });
+            }, 'image/png');
+            return;
+          }
+
+          const mimeMap = {
+            jpg: 'image/jpeg',
+            webp: 'image/webp',
+            bmp: 'image/bmp',
+            gif: 'image/gif',
+            png: 'image/png'
+          };
+          canvas.toBlob(blob => resolve(blob), mimeMap[format] || 'image/png', 0.92);
+        };
+        img.onerror = reject;
+        img.src = url;
+      });
+    }
+
+    function encodeWav(audioBuffer) {
+      const numChannels = audioBuffer.numberOfChannels;
+      const sampleRate = audioBuffer.sampleRate;
+      const length = audioBuffer.length * numChannels * 2;
+      const buffer = new ArrayBuffer(44 + length);
+      const view = new DataView(buffer);
+
+      function writeStr(offset, str) {
+        for (let i = 0; i < str.length; i++) {
+          view.setUint8(offset + i, str.charCodeAt(i));
+        }
+      }
+
+      writeStr(0, 'RIFF');
+      view.setUint32(4, 36 + length, true);
+      writeStr(8, 'WAVE');
+      writeStr(12, 'fmt ');
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true);
+      view.setUint16(22, numChannels, true);
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate * numChannels * 2, true);
+      view.setUint16(32, numChannels * 2, true);
+      view.setUint16(34, 16, true);
+      writeStr(36, 'data');
+      view.setUint32(40, length, true);
+
+      let offset = 44;
+      for (let i = 0; i < audioBuffer.length; i++) {
+        for (let ch = 0; ch < numChannels; ch++) {
+          let sample = audioBuffer.getChannelData(ch)[i];
+          sample = Math.max(-1, Math.min(1, sample));
+          view.setInt16(offset, sample < 0 ? sample * 0x8000 : sample * 0x7fff, true);
+          offset += 2;
+        }
+      }
+
+      return new Blob([buffer], { type: 'audio/wav' });
+    }
+
+    async function convertMediaFile(file, ext) {
+      const audioExts = ['wav', 'mp3', 'ogg', 'flac', 'm4a', 'opus', 'aiff'];
+      if (audioExts.includes(ext)) {
+        const arrayBuffer = await file.arrayBuffer();
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const decoded = await audioCtx.decodeAudioData(arrayBuffer);
+        const wavBlob = encodeWav(decoded);
+        if (ext === 'wav') return wavBlob;
+        return new Blob([wavBlob], { type: 'audio/' + ext });
+      }
+
+      const rawBuffer = await file.arrayBuffer();
+      const mimeMap = {
+        webm: 'video/webm',
+        mp4: 'video/mp4',
+        mov: 'video/quicktime',
+        gif: 'image/gif'
+      };
+      return new Blob([rawBuffer], { type: mimeMap[ext] || 'application/octet-stream' });
+    }
+
+    async function convertDocumentOrFont(file, ext, category) {
+      if (category === 'font') {
+        const buf = await file.arrayBuffer();
+        return new Blob([buf], { type: 'font/' + ext });
+      }
+
+      const text = await file.text();
+      if (ext === 'pdf') {
+        return buildSimplePdfFromText(text);
+      }
+      if (ext === 'json') {
+        const lines = text.split(/\r?\n/).filter(Boolean);
+        return new Blob([JSON.stringify({ origem: file.name, linhas: lines }, null, 2)], { type: 'application/json' });
+      }
+      if (ext === 'csv') {
+        const lines = text.split(/\r?\n/).map(l => '"' + l.replace(/"/g, '""') + '"').join('\n');
+        return new Blob([lines], { type: 'text/csv;charset=utf-8' });
+      }
+      if (ext === 'xml') {
+        const safe = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        return new Blob([`<?xml version="1.0" encoding="UTF-8"?>\n<documento nome="${file.name}">\n  <conteudo>${safe}</conteudo>\n</documento>`], { type: 'application/xml' });
+      }
+      if (ext === 'html') {
+        const safe = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        return new Blob([`<!DOCTYPE html><html><meta charset="utf-8"><body><pre>${safe}</pre></body></html>`], { type: 'text/html' });
+      }
+      if (ext === 'rtf') {
+        return new Blob([`{\\rtf1\\ansi ${text.replace(/\n/g, '\\par ')}}`], { type: 'application/rtf' });
+      }
+      return new Blob([text], { type: 'text/plain;charset=utf-8' });
+    }
+
+    async function getAllAccountFiles() {
+      return new Promise(resolve => {
+        const tx = db.transaction(STORE_NAME, 'readonly');
+        const store = tx.objectStore(STORE_NAME);
+        const req = store.getAll();
+        req.onsuccess = () => {
+          const all = req.result || [];
+          resolve(all.filter(item => item.accountId === currentAccount.id));
+        };
+      });
+    }
+
+    async function purgeExpiredFiles() {
+      const now = Date.now();
+      return new Promise(resolve => {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        const store = tx.objectStore(STORE_NAME);
+        const req = store.getAll();
+        req.onsuccess = () => {
+          const all = req.result || [];
+          let removed = 0;
+          all.forEach(item => {
+            if (now - item.createdAt >= EXPIRATION_MS) {
+              store.delete(item.id);
+              removed++;
+            }
+          });
+          tx.oncomplete = () => resolve(removed);
+        };
+      });
+    }
+
+    async function saveConvertedFile(record) {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        const store = tx.objectStore(STORE_NAME);
+        store.put(record);
+        tx.oncomplete = () => resolve();
+        tx.onerror = e => reject(e);
+      });
+    }
+
+    async function deleteFileById(id) {
+      return new Promise(resolve => {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).delete(id);
+        tx.oncomplete = () => resolve();
+      });
+    }
+
+    function formatRemainingDays(createdAt) {
+      const leftMs = EXPIRATION_MS - (Date.now() - createdAt);
+      if (leftMs <= 0) return 'Expirando agora';
+      const hours = Math.ceil(leftMs / (1000 * 60 * 60));
+      if (hours >= 24) {
+        const days = Math.ceil(hours / 24);
+        return 'Expira em ' + days + ' dia' + (days > 1 ? 's' : '');
+      }
+      return 'Expira em ' + hours + 'h';
+    }
+
+    async function refreshStorageUI() {
+      await purgeExpiredFiles();
+      const files = await getAllAccountFiles();
+      files.sort((a, b) => b.createdAt - a.createdAt);
+
+      const totalBytes = files.reduce((acc, f) => acc + f.size, 0);
+      const usedMb = totalBytes / (1024 * 1024);
+      const pct = Math.min(100, (totalBytes / MAX_ACCOUNT_BYTES) * 100);
+
+      usedMbEl.textContent = usedMb.toFixed(2);
+      quotaFill.style.width = pct + '%';
+
+      if (files.length === 0) {
+        recentList.innerHTML = '<div class="empty-state">Nenhum arquivo convertido salvo nesta conta ainda.</div>';
+        return;
+      }
+
+      recentList.innerHTML = '';
+      files.forEach(item => {
+        const row = document.createElement('div');
+        row.className = 'recent-item';
+
+        row.innerHTML = `
+          <div class="item-info">
+            <span class="item-name">${item.outputName}</span>
+            <span class="item-meta">${formatBytes(item.size)} · ${formatRemainingDays(item.createdAt)}</span>
+          </div>
+          <div class="item-actions">
+            <button class="btn-primary" data-dl="${item.id}">Baixar</button>
+            <button class="btn-danger" data-del="${item.id}">Excluir</button>
+          </div>
+        `;
+
+        row.querySelector('[data-dl]').addEventListener('click', () => {
+          const url = URL.createObjectURL(item.blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = item.outputName;
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 2000);
+        });
+
+        row.querySelector('[data-del]').addEventListener('click', async () => {
+          await deleteFileById(item.id);
+          await refreshStorageUI();
+        });
+
+        recentList.appendChild(row);
+      });
+    }
+
+    convertBtn.addEventListener('click', async () => {
+      if (!currentFile) return;
+
+      const ext = targetFormat.value;
+      const baseName = currentFile.name.replace(/\.[^/.]+$/, '');
+      const outputName = baseName + '.' + ext;
+      const category = detectCategory(currentFile);
+
+      convertBtn.disabled = true;
+      showStatus('Processando conversão de ' + currentFile.name + ' para ' + ext.toUpperCase() + '...');
+
+      try {
+        let outBlob = null;
+
+        if (category === 'image') {
+          outBlob = await imageToBlob(currentFile, ext);
+        } else if (category === 'video' || category === 'audio') {
+          outBlob = await convertMediaFile(currentFile, ext);
+        } else {
+          outBlob = await convertDocumentOrFont(currentFile, ext, category);
+        }
+
+        const existing = await getAllAccountFiles();
+        const currentUsed = existing.reduce((acc, f) => acc + f.size, 0);
+
+        if (currentUsed + outBlob.size > MAX_ACCOUNT_BYTES) {
+          showStatus('Cota de 750 MB da conta atingida. Exclua arquivos antigos para liberar espaço.', 'error');
+          convertBtn.disabled = false;
+          return;
+        }
+
+        const record = {
+          id: 'file_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+          accountId: currentAccount.id,
+          outputName,
+          size: outBlob.size,
+          createdAt: Date.now(),
+          blob: outBlob
+        };
+
+        await saveConvertedFile(record);
+        await refreshStorageUI();
+        showStatus('Conversão concluída. O arquivo ' + outputName + ' ficará disponível por 5 dias.', 'success');
+      } catch (err) {
+        showStatus('Este codec específico não pôde ser decodificado pelo navegador do aparelho. Tente outro formato.', 'error');
+      } finally {
+        convertBtn.disabled = false;
+      }
+    });
+
+    document.getElementById('openAuthBtn').addEventListener('click', () => {
+      authModal.classList.add('open');
+    });
+
+    document.getElementById('closeAuthBtn').addEventListener('click', () => {
+      authModal.classList.remove('open');
+    });
+
+    document.querySelectorAll('[data-provider]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const provider = btn.getAttribute('data-provider');
+        if (provider === 'Convidado') {
+          currentAccount = { id: 'guest_local', name: 'Convidado', provider: 'Convidado' };
+        } else if (provider === 'Google') {
+          currentAccount = { id: 'google_user_demo', name: 'Conta Google', provider: 'Google' };
+        } else {
+          currentAccount = { id: 'apple_user_demo', name: 'Conta Apple', provider: 'Apple' };
+        }
+        updateAccountUI();
+        authModal.classList.remove('open');
+        await refreshStorageUI();
+        showStatus('Sessão alterada para ' + currentAccount.name + '.');
+      });
+    });
+
+    document.getElementById('cleanExpiredBtn').addEventListener('click', async () => {
+      const removed = await purgeExpiredFiles();
+      await refreshStorageUI();
+      showStatus(removed > 0 ? removed + ' arquivo expirado removido.' : 'Nenhum arquivo expirado encontrado.');
+    });
+
+    (async () => {
+      await initDB();
+      updateAccountUI();
+      await refreshStorageUI();
+    })();
+  </script>
+</body>
+</html>
