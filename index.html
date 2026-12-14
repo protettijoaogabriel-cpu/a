@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gerador de Headbop</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    body {
+      background-color: #121218;
+      color: #f4f4f9;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px;
+      margin: 0;
+    }
+    h1 {
+      margin-bottom: 8px;
+      color: #4ade80;
+    }
+    p.sub {
+      color: #a1a1aa;
+      margin-top: 0;
+      margin-bottom: 20px;
+    }
+    .layout {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      justify-content: center;
+      max-width: 960px;
+      width: 100%;
+    }
+    canvas {
+      background-color: #1e1e28;
+      border: 2px solid #3f3f4e;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+    .painel {
+      background-color: #1e1e28;
+      border: 2px solid #3f3f4e;
+      border-radius: 16px;
+      padding: 20px;
+      width: 340px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .grupo {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    label {
+      font-size: 14px;
+      font-weight: 600;
+      color: #e4e4e7;
+    }
+    input[type="file"] {
+      background: #272734;
+      padding: 8px;
+      border-radius: 8px;
+      color: #d4d4d8;
+      cursor: pointer;
+    }
+    input[type="range"], input[type="color"] {
+      width: 100%;
+      cursor: pointer;
+    }
+    button {
+      background-color: #4ade80;
+      color: #09090b;
+      border: none;
+      padding: 12px;
+      border-radius: 10px;
+      font-weight: bold;
+      font-size: 15px;
+      cursor: pointer;
+      transition: transform 0.1s, background-color 0.2s;
+    }
+    button:hover {
+      background-color: #22c55e;
+    }
+    button:active {
+      transform: scale(0.97);
+    }
+    .btn-secundario {
+      background-color: #3f3f4e;
+      color: #f4f4f9;
+    }
+    .btn-secundario:hover {
+      background-color: #525266;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Headbop Maker</h1>
+  <p class="sub">Importe a cabeça e o torso em PNG transparente e ajuste a batida</p>
+
+  <div class="layout">
+    <canvas id="palco" width="420" height="420"></canvas>
+
+    <div class="painel">
+      <div class="grupo">
+        <label>1. Importar Cabeça PNG</label>
+        <input type="file" id="inputCabeca" accept="image/*">
+      </div>
+
+      <div class="grupo">
+        <label>2. Importar Torso PNG</label>
+        <input type="file" id="inputTorso" accept="image/*">
+      </div>
+
+      <div class="grupo">
+        <label>Velocidade da Batida BPM: <span id="valBpm">128</span></label>
+        <input type="range" id="bpm" min="60" max="220" value="128">
+      </div>
+
+      <div class="grupo">
+        <label>Força do Pulo Vertical: <span id="valPulo">16</span>px</label>
+        <input type="range" id="pulo" min="0" max="45" value="16">
+      </div>
+
+      <div class="grupo">
+        <label>Inclinação da Cabeça: <span id="valGiro">12</span>°</label>
+        <input type="range" id="giro" min="0" max="35" value="12">
+      </div>
+
+      <div class="grupo">
+        <label>Altura da Cabeça no Torso: <span id="valPosY">-55</span>px</label>
+        <input type="range" id="posY" min="-160" max="60" value="-55">
+      </div>
+
+      <div class="grupo">
+        <label>Tamanho da Cabeça: <span id="valEscala">100</span>%</label>
+        <input type="range" id="escala" min="40" max="180" value="100">
+      </div>
+
+      <div class="grupo">
+        <label>Cor de Fundo</label>
+        <input type="color" id="corFundo" value="#1e1e28">
+      </div>
+
+      <button id="btnPausar" class="btn-secundario">Pausar / Continuar</button>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('pal
