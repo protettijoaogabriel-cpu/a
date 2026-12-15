@@ -594,15 +594,6 @@
         <span>Continuar com Google</span>
       </button>
 
-      <button type="button" class="auth-btn" id="btnLoginApple">
-        <span class="auth-icon">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="#ffffff">
-            <path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/>
-          </svg>
-        </span>
-        <span>Continuar com Apple</span>
-      </button>
-
       <button type="button" class="auth-btn" id="btnToggleEmail">
         <span class="auth-icon">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fafafa" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -616,6 +607,8 @@
       <form class="email-form hidden" id="emailForm">
         <input type="text" id="emailNameInput" class="input-dark" placeholder="Seu nome ou apelido" required>
         <input type="email" id="emailAddrInput" class="input-dark" placeholder="seuemail@exemplo.com" required>
+        <input type="tel" id="emailPhoneInput" class="input-dark" placeholder="Seu smartphone (opcional)">
+        <input type="password" id="emailPassInput" class="input-dark" placeholder="Sua senha" required>
         <button type="submit" class="btn-primary">Entrar na conta de e-mail</button>
       </form>
 
@@ -718,7 +711,7 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-    import { getAuth, GoogleAuthProvider, OAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyBkzi2tllTmQkuZhOZ6eOqYH7XGCNfMSKo",
@@ -804,7 +797,8 @@
     async function enterAccount(accountObj) {
       currentAccount = accountObj;
       localStorage.setItem('flux_active_account', JSON.stringify(currentAccount));
-      userLabel.textContent = currentAccount.name + ' · ' + currentAccount.provider;
+      const phoneText = currentAccount.phone ? ' · ' + currentAccount.phone : '';
+      userLabel.textContent = currentAccount.name + ' · ' + currentAccount.provider + phoneText;
       if (currentAccount.photoURL) {
         userAvatar.src = currentAccount.photoURL;
         userAvatar.classList.remove('hidden');
@@ -855,23 +849,6 @@
       }
     });
 
-    document.getElementById('btnLoginApple').addEventListener('click', async () => {
-      hideLoginError();
-      try {
-        const provider = new OAuthProvider('apple.com');
-        const result = await signInWithPopup(auth, provider);
-        const user = result.user;
-        await enterAccount({
-          id: 'apple_' + user.uid,
-          name: user.displayName || 'Conta Apple',
-          provider: user.email || 'Apple',
-          photoURL: user.photoURL || ''
-        });
-      } catch (err) {
-        showLoginError('Não foi possível concluir o login com Apple: ' + err.message);
-      }
-    });
-
     document.getElementById('btnToggleEmail').addEventListener('click', () => {
       emailForm.classList.toggle('hidden');
     });
@@ -880,11 +857,14 @@
       e.preventDefault();
       const nameVal = document.getElementById('emailNameInput').value.trim();
       const emailVal = document.getElementById('emailAddrInput').value.trim().toLowerCase();
-      if (!nameVal || !emailVal) return;
+      const phoneVal = document.getElementById('emailPhoneInput').value.trim();
+      const passVal = document.getElementById('emailPassInput').value.trim();
+      if (!nameVal || !emailVal || !passVal) return;
       enterAccount({
         id: 'email_' + emailVal,
         name: nameVal,
-        provider: emailVal
+        provider: emailVal,
+        phone: phoneVal
       });
     });
 
@@ -1405,7 +1385,7 @@
             provider: user.email || 'Conta Conectada',
             photoURL: user.photoURL || ''
           });
-        } else if (currentAccount && !currentAccount.id.startsWith('google_') && !currentAccount.id.startsWith('apple_')) {
+        } else if (currentAccount && !currentAccount.id.startsWith('google_')) {
           await enterAccount(currentAccount);
         } else {
           await logoutAccount();
