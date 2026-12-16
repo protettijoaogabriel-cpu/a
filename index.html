@@ -6,7 +6,7 @@
   <title>TyueWorkspace — Organize. Faça. Conclua.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2318181b'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='25' fill='%23faf9f6'%3ETW%3C/text%3E%3C/svg%3E">
   <style>
     :root {
@@ -29,6 +29,7 @@
       --radius-sm: 10px;
       --shadow-sm: 0 2px 10px rgba(24, 24, 27, 0.04);
       --shadow-md: 0 14px 36px rgba(24, 24, 27, 0.08);
+      --shadow-stage: 0 24px 60px rgba(24, 24, 27, 0.12);
     }
 
     * {
@@ -49,7 +50,11 @@
     .font-serif-display {
       font-family: "Instrument Serif", Georgia, serif;
       font-weight: 400;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
+    }
+
+    .font-mono-tech {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
     }
 
     .hidden {
@@ -61,13 +66,13 @@
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(250, 249, 246, 0.88);
+      background: rgba(250, 249, 246, 0.9);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--line);
     }
 
     .topbar-inner {
-      max-width: 1160px;
+      max-width: 1180px;
       margin: 0 auto;
       padding: 14px 20px;
       display: flex;
@@ -249,32 +254,90 @@
 
     /* Main Layout */
     .main-wrap {
-      max-width: 1160px;
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 32px 20px 84px;
+      padding: 28px 20px 84px;
       display: flex;
       flex-direction: column;
       gap: 44px;
     }
 
-    /* Hero Home */
-    .hero-section {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 32px;
-      align-items: center;
-      background: var(--card);
+    /* DRAMATIC EDITORIAL STAGE HERO (Mesma paleta clara, composição marcante) */
+    .hero-stage {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 68% 58% at 50% 82%, var(--warm) 0%, rgba(234, 230, 220, 0.35) 52%, transparent 78%),
+        repeating-linear-gradient(90deg, rgba(24, 24, 27, 0.022) 0px, rgba(24, 24, 27, 0.022) 1px, transparent 1px, transparent 44px),
+        var(--card);
       border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      padding: 40px 36px;
+      border-radius: 28px;
+      padding: 54px 28px 0;
       box-shadow: var(--shadow-sm);
     }
 
-    @media (max-width: 900px) {
-      .hero-section {
+    .hero-stage-grid {
+      display: grid;
+      grid-template-columns: 165px 1fr 165px;
+      align-items: center;
+      gap: 16px;
+      position: relative;
+      z-index: 2;
+    }
+
+    @media (max-width: 960px) {
+      .hero-stage-grid {
         grid-template-columns: 1fr;
-        padding: 28px 22px;
+        gap: 24px;
       }
+    }
+
+    .side-metrics {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .side-metrics.left {
+      text-align: left;
+    }
+
+    .side-metrics.right {
+      text-align: right;
+    }
+
+    @media (max-width: 960px) {
+      .side-metrics {
+        flex-direction: row;
+        justify-content: center;
+        gap: 28px;
+        text-align: center !important;
+      }
+    }
+
+    .metric-block strong {
+      display: block;
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 38px;
+      line-height: 1;
+      font-weight: 400;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .metric-block span {
+      display: block;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    .hero-center {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto;
     }
 
     .hero-eyebrow {
@@ -284,133 +347,329 @@
       font-size: 12px;
       font-weight: 600;
       color: var(--ink-muted);
-      background: var(--paper-soft);
-      border: 1px solid var(--line);
-      padding: 5px 12px;
+      background: var(--paper);
+      border: 1px solid var(--line-strong);
+      padding: 5px 14px;
       border-radius: 999px;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
+    }
+
+    .hero-eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--ink);
     }
 
     .hero-title {
-      font-size: clamp(42px, 6vw, 68px);
-      line-height: 1.02;
+      font-size: clamp(46px, 6.8vw, 82px);
+      line-height: 0.98;
       color: var(--ink);
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
-    .hero-slogan-inline {
-      font-size: 17px;
+    .hero-title em {
+      font-style: italic;
+      background: linear-gradient(180deg, transparent 58%, var(--warm) 58%);
+      padding: 0 6px;
+    }
+
+    .hero-slogan-pill {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12.5px;
       font-weight: 600;
       color: var(--ink);
+      letter-spacing: 0.04em;
       margin-bottom: 10px;
-      letter-spacing: -0.01em;
     }
 
     .hero-desc {
-      font-size: 15px;
+      font-size: 14.5px;
       color: var(--ink-muted);
       max-width: 520px;
-      margin-bottom: 24px;
+      margin: 0 auto 26px;
     }
 
     .hero-actions {
       display: flex;
       align-items: center;
+      justify-content: center;
       gap: 12px;
       flex-wrap: wrap;
     }
 
-    .btn-cta {
+    .btn-cta-pill {
       background: var(--ink);
       color: var(--paper);
-      padding: 13px 24px;
-      border-radius: 12px;
+      padding: 13px 26px;
+      border-radius: 999px;
       font-size: 14px;
       font-weight: 700;
+      box-shadow: 0 8px 20px rgba(24, 24, 27, 0.16);
     }
 
-    .btn-cta:hover {
+    .btn-cta-pill:hover {
       background: #27272a;
-      transform: translateY(-1px);
-    }
-
-    /* Editorial Preview Card (inspirado na estética limpa da referência) */
-    .editorial-preview {
-      background: var(--paper-soft);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .preview-topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 11.5px;
-      color: var(--ink-soft);
-      border-bottom: 1px solid var(--line);
-      padding-bottom: 10px;
-    }
-
-    .preview-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-
-    .preview-tile {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      cursor: pointer;
-      transition: all 0.16s ease;
-    }
-
-    .preview-tile:hover {
-      border-color: var(--ink);
       transform: translateY(-2px);
     }
 
-    .preview-badge {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      background: var(--paper-soft);
-      border: 1px solid var(--line);
-      display: grid;
-      place-items: center;
-      font-size: 13px;
-      font-weight: 700;
+    .btn-secondary-pill {
+      background: var(--paper);
+      color: var(--ink);
+      border: 1px solid var(--line-strong);
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
     }
 
-    .preview-tile strong {
-      font-size: 13.5px;
+    .btn-secondary-pill:hover {
+      background: var(--paper-soft);
+      transform: translateY(-1px);
+    }
+
+    /* Showcase Fan (3 cards em perspectiva na base do hero, igual à referência) */
+    .showcase-fan {
+      display: grid;
+      grid-template-columns: 1fr 1.16fr 1fr;
+      gap: 18px;
+      align-items: end;
+      max-width: 1020px;
+      margin: 44px auto -14px;
+      padding: 0 8px;
+      position: relative;
+      z-index: 2;
+    }
+
+    @media (max-width: 900px) {
+      .showcase-fan {
+        grid-template-columns: 1fr;
+        margin-top: 32px;
+        margin-bottom: 24px;
+      }
+    }
+
+    .fan-card {
+      background: var(--paper);
+      border: 1px solid var(--line-strong);
+      border-radius: 20px 20px 14px 14px;
+      padding: 18px;
+      box-shadow: var(--shadow-stage);
+      cursor: pointer;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .fan-card.left {
+      transform: rotate(-2.5deg) translateY(10px);
+    }
+
+    .fan-card.center {
+      background: var(--card);
+      border-color: var(--ink);
+      z-index: 3;
+      padding: 22px;
+    }
+
+    .fan-card.right {
+      transform: rotate(2.5deg) translateY(10px);
+    }
+
+    @media (max-width: 900px) {
+      .fan-card.left, .fan-card.right {
+        transform: none;
+      }
+    }
+
+    .fan-card:hover {
+      transform: translateY(-4px) rotate(0deg);
+      border-color: var(--ink);
+    }
+
+    .fan-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+    }
+
+    .fan-label-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
       color: var(--ink);
     }
 
-    .preview-tile span {
-      font-size: 11.5px;
+    .fan-label-dot::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--ink);
+    }
+
+    /* Card Esquerdo: Lista de tarefas/conversões */
+    .queue-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .queue-row {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 9px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .queue-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .queue-avatar {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--paper-soft);
+      border: 1px solid var(--line-strong);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 9.5px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .queue-name {
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .queue-pill {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--paper-soft);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+
+    .queue-pill.solid {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+
+    /* Card Central: Score e Gráfico SVG */
+    .score-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .score-big {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 56px;
+      line-height: 0.95;
+      color: var(--ink);
+    }
+
+    .score-sub {
+      font-size: 12px;
       color: var(--ink-soft);
     }
 
-    .preview-footer-note {
-      font-size: 12px;
-      color: var(--ink-muted);
-      background: var(--card);
+    .score-chip {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--paper-soft);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+    }
+
+    .chart-svg-wrap {
+      background: var(--paper);
       border: 1px solid var(--line);
-      padding: 10px 14px;
-      border-radius: 12px;
+      border-radius: 14px;
+      padding: 12px 10px 8px;
+    }
+
+    .chart-days {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      gap: 8px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 9.5px;
+      color: var(--ink-soft);
+      margin-top: 6px;
+      padding: 0 4px;
+    }
+
+    /* Card Direito: Timeline de retenção 5 dias */
+    .timeline-hours {
+      display: flex;
+      justify-content: space-between;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 9.5px;
+      color: var(--ink-soft);
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 7px;
+      margin-bottom: 12px;
+    }
+
+    .timeline-bars {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 4px 0;
+    }
+
+    .timeline-cursor {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 58%;
+      width: 1.5px;
+      background: var(--ink);
+    }
+
+    .t-bar {
+      height: 16px;
+      border-radius: 6px;
+      background: var(--paper-soft);
+      border: 1px solid var(--line-strong);
+    }
+
+    .t-bar.dark {
+      background: var(--ink);
+      border-color: var(--ink);
+    }
+
+    .t-bar.warm {
+      background: var(--warm);
+      border-color: var(--line-strong);
     }
 
     /* Section Headers */
@@ -969,52 +1228,148 @@
 
   <main class="main-wrap">
 
-    <!-- HOME -->
-    <section class="hero-section" id="homeSection">
-      <div>
-        <div class="hero-eyebrow" id="homeEyebrow">Workspace criativo · Até 40 MB por arquivo · 750 MB na conta</div>
-        <h1 class="hero-title font-serif-display" id="homeTitle">Seu estúdio rápido para arquivos e imagens.</h1>
-        <p class="hero-slogan-inline" id="homeSlogan">Organize. Faça. Conclua.</p>
-        <p class="hero-desc" id="homeDesc">
-          Comece direto sem cadastro: converta formatos, remova o fundo de fotos e compacte imagens no navegador com histórico salvo por 5 dias ao entrar na sua conta.
-        </p>
-        <div class="hero-actions">
-          <button type="button" class="btn-cta" id="startNowBtn">Comece agora</button>
-          <button type="button" class="btn-secondary" id="heroAccountBtn">Acessar conta e recentes</button>
+    <!-- HOME MARCANTE COM PALCO CENTRAL, MÉTRICAS LATERAIS E LEQUE DE 3 CARDS -->
+    <section class="hero-stage" id="homeSection">
+      <div class="hero-stage-grid">
+
+        <!-- Métricas Esquerda -->
+        <aside class="side-metrics left" aria-hidden="true">
+          <div class="metric-block">
+            <strong>40 MB</strong>
+            <span id="metricLeft1">LIMITE POR ENVIO</span>
+          </div>
+          <div class="metric-block">
+            <strong>750 MB</strong>
+            <span id="metricLeft2">ESPAÇO NA CONTA</span>
+          </div>
+        </aside>
+
+        <!-- Centro Editorial -->
+        <div class="hero-center">
+          <div class="hero-eyebrow">
+            <span class="hero-eyebrow-dot"></span>
+            <span id="homeEyebrow">TyueWorkspace · Sem cadastro obrigatório</span>
+          </div>
+
+          <h1 class="hero-title font-serif-display" id="homeTitle">
+            Converta <em>mais rápido</em> e recorte <em>sem fundo.</em>
+          </h1>
+
+          <p class="hero-slogan-pill" id="homeSlogan">Organize. Faça. Conclua.</p>
+
+          <p class="hero-desc" id="homeDesc">
+            Transforme formatos, remova fundos de fotos e compacte imagens direto no navegador, com seus arquivos recentes salvos por 5 dias ao entrar.
+          </p>
+
+          <div class="hero-actions">
+            <button type="button" class="btn-cta-pill" id="startNowBtn">Comece agora</button>
+            <button type="button" class="btn-secondary-pill" id="heroAccountBtn">Acessar conta e recentes</button>
+          </div>
         </div>
+
+        <!-- Métricas Direita -->
+        <aside class="side-metrics right" aria-hidden="true">
+          <div class="metric-block">
+            <strong>5 dias</strong>
+            <span id="metricRight1">HISTÓRICO NA NUVEM</span>
+          </div>
+          <div class="metric-block">
+            <strong>8</strong>
+            <span id="metricRight2">IDIOMAS NATIVOS</span>
+          </div>
+        </aside>
+
       </div>
 
-      <div class="editorial-preview">
-        <div class="preview-topbar">
-          <span>TyueWorkspace</span>
-          <span id="previewTag">Fluxo direto</span>
+      <!-- Leque de 3 Cards Interativos na Base (mesma composição da imagem) -->
+      <div class="showcase-fan">
+
+        <!-- Card Esquerdo: Fila de conversões -->
+        <div class="fan-card left" data-jump="converterCard">
+          <div class="fan-label">
+            <span class="fan-label-dot" id="fanLeftTitle">Conversões</span>
+            <span>40 MB</span>
+          </div>
+          <div class="queue-list">
+            <div class="queue-row">
+              <div class="queue-left">
+                <span class="queue-avatar">PNG</span>
+                <span class="queue-name">logo: exportar ícone</span>
+              </div>
+              <span class="queue-pill solid">ICO</span>
+            </div>
+            <div class="queue-row">
+              <div class="queue-left">
+                <span class="queue-avatar">JPG</span>
+                <span class="queue-name">foto: otimizar capa</span>
+              </div>
+              <span class="queue-pill">WebP</span>
+            </div>
+            <div class="queue-row">
+              <div class="queue-left">
+                <span class="queue-avatar">TXT</span>
+                <span class="queue-name">notas: estruturar dados</span>
+              </div>
+              <span class="queue-pill">JSON</span>
+            </div>
+          </div>
         </div>
-        <div class="preview-grid">
-          <div class="preview-tile" data-jump="converterCard">
-            <div class="preview-badge">⇄</div>
-            <strong id="tileConvTitle">Conversor</strong>
-            <span id="tileConvSub">Mídia, imagens, docs e fontes</span>
+
+        <!-- Card Central: Painel com gráfico SVG -->
+        <div class="fan-card center" data-jump="bgCard">
+          <div class="fan-label">
+            <span class="fan-label-dot" id="fanCenterTitle">Estúdio ativo</span>
+            <span class="score-chip" id="fanCenterBadge">Recorte PNG</span>
           </div>
-          <div class="preview-tile" data-jump="bgCard">
-            <div class="preview-badge">✦</div>
-            <strong id="tileBgTitle">Tirar fundo</strong>
-            <span id="tileBgSub">Recorte rápido em PNG</span>
+          <div class="score-head">
+            <div>
+              <span class="score-big">100%</span>
+              <span class="score-sub" id="fanCenterSub">/ no navegador</span>
+            </div>
           </div>
-          <div class="preview-tile" data-jump="compressCard">
-            <div class="preview-badge">⤢</div>
-            <strong id="tileCompTitle">Compactar foto</strong>
-            <span id="tileCompSub">Ajuste de tamanho e peso</span>
-          </div>
-          <div class="preview-tile" data-jump="recentSection">
-            <div class="preview-badge">◫</div>
-            <strong id="tileRecentTitle">Recentes</strong>
-            <span id="tileRecentSub">Grade estilo Canva após login</span>
+          <div class="chart-svg-wrap">
+            <svg viewBox="0 0 280 78" width="100%" height="78" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="areaWarm" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#18181b" stop-opacity="0.18"/>
+                  <stop offset="100%" stop-color="#18181b" stop-opacity="0.01"/>
+                </linearGradient>
+              </defs>
+              <path d="M 4 64 L 50 56 L 96 44 L 142 48 L 188 28 L 234 22 L 276 10 L 276 74 L 4 74 Z" fill="url(#areaWarm)"/>
+              <path d="M 4 64 L 50 56 L 96 44 L 142 48 L 188 28 L 234 22 L 276 10" fill="none" stroke="#18181b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="276" cy="10" r="3.5" fill="#18181b"/>
+            </svg>
+            <div class="chart-days">
+              <span>DIA 1</span>
+              <span>DIA 2</span>
+              <span>DIA 3</span>
+              <span>DIA 4</span>
+              <span>DIA 5</span>
+            </div>
           </div>
         </div>
-        <div class="preview-footer-note">
-          <span id="previewNoteText">Cota de 750 MB · Expira em 5 dias</span>
-          <strong id="previewReadyBadge">Pronto</strong>
+
+        <!-- Card Direito: Timeline de retenção -->
+        <div class="fan-card right" data-jump="compressCard">
+          <div class="fan-label">
+            <span class="fan-label-dot" id="fanRightTitle">Retenção</span>
+            <span>750 MB</span>
+          </div>
+          <div class="timeline-hours">
+            <span>01d</span>
+            <span>02d</span>
+            <span>03d</span>
+            <span>05d</span>
+          </div>
+          <div class="timeline-bars">
+            <div class="timeline-cursor"></div>
+            <div class="t-bar" style="width:68%;"></div>
+            <div class="t-bar dark" style="width:54%;margin-left:18%;"></div>
+            <div class="t-bar warm" style="width:76%;margin-left:10%;"></div>
+            <div class="t-bar" style="width:48%;margin-left:34%;"></div>
+          </div>
         </div>
+
       </div>
     </section>
 
@@ -1060,7 +1415,7 @@
           </div>
 
           <div class="field-group">
-            <label id="convFileLabel">Arquivo</label>
+            <label id="convFileLabel">Formato de destino</label>
             <select id="convFormatSelect" class="field-control" disabled>
               <option value="">Envie um arquivo primeiro</option>
             </select>
@@ -1244,22 +1599,20 @@
         navRecent: 'Recentes',
         openLogin: 'Entrar',
         logout: 'Sair',
-        homeEyebrow: 'TyueWorkspace · Até 40 MB por arquivo · 750 MB na conta',
-        homeTitle: 'Seu estúdio rápido para arquivos e imagens.',
-        homeDesc: 'Comece direto sem cadastro: converta formatos, remova o fundo de fotos e compacte imagens no navegador com histórico salvo por 5 dias ao entrar na sua conta.',
+        homeEyebrow: 'TyueWorkspace · Sem cadastro obrigatório',
+        homeTitleHtml: 'Converta <em>mais rápido</em> e recorte <em>sem fundo.</em>',
+        homeDesc: 'Transforme formatos, remova fundos de fotos e compacte imagens direto no navegador, com seus arquivos recentes salvos por 5 dias ao entrar.',
         startNow: 'Comece agora',
         heroAccount: 'Acessar conta e recentes',
-        previewTag: 'Fluxo direto',
-        tileConvTitle: 'Conversor',
-        tileConvSub: 'Mídia, imagens, docs e fontes',
-        tileBgTitle: 'Tirar fundo',
-        tileBgSub: 'Recorte rápido em PNG',
-        tileCompTitle: 'Compactar foto',
-        tileCompSub: 'Ajuste de tamanho e peso',
-        tileRecentTitle: 'Recentes',
-        tileRecentSub: 'Grade estilo Canva após login',
-        previewNote: 'Cota de 750 MB · Expira em 5 dias',
-        previewReady: 'Pronto',
+        metricLeft1: 'LIMITE POR ENVIO',
+        metricLeft2: 'ESPAÇO NA CONTA',
+        metricRight1: 'HISTÓRICO NA NUVEM',
+        metricRight2: 'IDIOMAS NATIVOS',
+        fanLeftTitle: 'Conversões',
+        fanCenterTitle: 'Estúdio ativo',
+        fanCenterBadge: 'Recorte PNG',
+        fanCenterSub: '/ no navegador',
+        fanRightTitle: 'Retenção',
         quotaLabel: 'Espaço usado na conta',
         quotaText: (mb) => `${mb} MB de 750 MB usados`,
         metaMaxFile: 'Máximo por arquivo: 40 MB',
@@ -1318,22 +1671,20 @@
         navRecent: 'Recent',
         openLogin: 'Sign in',
         logout: 'Sign out',
-        homeEyebrow: 'TyueWorkspace · Up to 40 MB per file · 750 MB quota',
-        homeTitle: 'Your fast studio for files and images.',
-        homeDesc: 'Start right away with no sign-up: convert formats, remove photo backgrounds, and compress images in your browser with 5-day recent history after sign-in.',
+        homeEyebrow: 'TyueWorkspace · No sign-up required',
+        homeTitleHtml: 'Convert <em>faster</em> and cut out <em>backgrounds.</em>',
+        homeDesc: 'Transform formats, remove photo backgrounds, and compress images right in your browser, with recent files saved for 5 days after sign-in.',
         startNow: 'Start now',
         heroAccount: 'Open account & recent',
-        previewTag: 'Direct flow',
-        tileConvTitle: 'Converter',
-        tileConvSub: 'Media, images, docs & fonts',
-        tileBgTitle: 'Remove BG',
-        tileBgSub: 'Quick PNG cutout',
-        tileCompTitle: 'Compress',
-        tileCompSub: 'Resize & reduce weight',
-        tileRecentTitle: 'Recent',
-        tileRecentSub: 'Canva-style grid after sign-in',
-        previewNote: '750 MB quota · Expires in 5 days',
-        previewReady: 'Ready',
+        metricLeft1: 'MAX PER UPLOAD',
+        metricLeft2: 'ACCOUNT QUOTA',
+        metricRight1: 'CLOUD HISTORY',
+        metricRight2: 'NATIVE LANGUAGES',
+        fanLeftTitle: 'Conversions',
+        fanCenterTitle: 'Active studio',
+        fanCenterBadge: 'PNG Cutout',
+        fanCenterSub: '/ in browser',
+        fanRightTitle: 'Retention',
         quotaLabel: 'Account storage used',
         quotaText: (mb) => `${mb} MB of 750 MB used`,
         metaMaxFile: 'Max per file: 40 MB',
@@ -1392,22 +1743,20 @@
         navRecent: 'Recientes',
         openLogin: 'Entrar',
         logout: 'Salir',
-        homeEyebrow: 'TyueWorkspace · Hasta 40 MB por archivo · 750 MB de cuota',
-        homeTitle: 'Tu estudio rápido para archivos e imágenes.',
-        homeDesc: 'Empieza al instante sin registro: convierte formatos, quita el fondo de fotos y comprime imágenes con historial de 5 días al iniciar sesión.',
+        homeEyebrow: 'TyueWorkspace · Sin registro obligatorio',
+        homeTitleHtml: 'Convierte <em>más rápido</em> y recorta <em>sin fondo.</em>',
+        homeDesc: 'Transforma formatos, quita fondos de fotos y comprime imágenes en el navegador, con historial de 5 días al iniciar sesión.',
         startNow: 'Empieza ahora',
         heroAccount: 'Abrir cuenta y recientes',
-        previewTag: 'Flujo directo',
-        tileConvTitle: 'Convertidor',
-        tileConvSub: 'Medios, imágenes, docs y fuentes',
-        tileBgTitle: 'Quitar fondo',
-        tileBgSub: 'Recorte rápido en PNG',
-        tileCompTitle: 'Comprimir',
-        tileCompSub: 'Ajusta tamaño y peso',
-        tileRecentTitle: 'Recientes',
-        tileRecentSub: 'Cuadrícula tipo Canva tras entrar',
-        previewNote: 'Cuota de 750 MB · Caduca en 5 días',
-        previewReady: 'Listo',
+        metricLeft1: 'LÍMITE POR ENVÍO',
+        metricLeft2: 'CUOTA DE CUENTA',
+        metricRight1: 'HISTORIAL NUBE',
+        metricRight2: 'IDIOMAS NATIVOS',
+        fanLeftTitle: 'Conversiones',
+        fanCenterTitle: 'Estudio activo',
+        fanCenterBadge: 'Recorte PNG',
+        fanCenterSub: '/ en navegador',
+        fanRightTitle: 'Retención',
         quotaLabel: 'Espacio usado en la cuenta',
         quotaText: (mb) => `${mb} MB de 750 MB usados`,
         metaMaxFile: 'Máximo por archivo: 40 MB',
@@ -1466,22 +1815,20 @@
         navRecent: 'Récents',
         openLogin: 'Connexion',
         logout: 'Déconnexion',
-        homeEyebrow: 'TyueWorkspace · Jusqu’à 40 Mo par fichier · Quota 750 Mo',
-        homeTitle: 'Votre studio rapide pour fichiers et images.',
-        homeDesc: 'Démarrez sans inscription : convertissez vos fichiers, détourer vos photos et compressez vos images avec historique de 5 jours après connexion.',
+        homeEyebrow: 'TyueWorkspace · Sans inscription requise',
+        homeTitleHtml: 'Convertissez <em>plus vite</em> et détourer <em>sans fond.</em>',
+        homeDesc: 'Transformez vos formats, retirez l’arrière-plan des photos et compressez vos images avec historique de 5 jours après connexion.',
         startNow: 'Commencer maintenant',
         heroAccount: 'Compte et récents',
-        previewTag: 'Accès direct',
-        tileConvTitle: 'Convertisseur',
-        tileConvSub: 'Médias, images, docs et polices',
-        tileBgTitle: 'Sans fond',
-        tileBgSub: 'Détourage rapide PNG',
-        tileCompTitle: 'Compresser',
-        tileCompSub: 'Taille et poids optimisés',
-        tileRecentTitle: 'Récents',
-        tileRecentSub: 'Grille type Canva après connexion',
-        previewNote: 'Quota 750 Mo · Expire sous 5 jours',
-        previewReady: 'Prêt',
+        metricLeft1: 'MAX PAR ENVOI',
+        metricLeft2: 'QUOTA COMPTE',
+        metricRight1: 'HISTORIQUE CLOUD',
+        metricRight2: 'LANGUES NATIVES',
+        fanLeftTitle: 'Conversions',
+        fanCenterTitle: 'Studio actif',
+        fanCenterBadge: 'Détourage PNG',
+        fanCenterSub: '/ navigateur',
+        fanRightTitle: 'Rétention',
         quotaLabel: 'Stockage utilisé',
         quotaText: (mb) => `${mb} Mo sur 750 Mo utilisés`,
         metaMaxFile: 'Max par fichier : 40 Mo',
@@ -1540,22 +1887,20 @@
         navRecent: 'Recenti',
         openLogin: 'Accedi',
         logout: 'Esci',
-        homeEyebrow: 'TyueWorkspace · Fino a 40 MB per file · Quota 750 MB',
-        homeTitle: 'Il tuo studio veloce per file e immagini.',
-        homeDesc: 'Inizia subito senza registrazione: converti formati, rimuovi sfondi foto e comprimi immagini con cronologia di 5 giorni dopo l’accesso.',
+        homeEyebrow: 'TyueWorkspace · Senza registrazione obbligatoria',
+        homeTitleHtml: 'Converti <em>più veloce</em> e scontorna <em>senza sfondo.</em>',
+        homeDesc: 'Trasforma formati, rimuovi sfondi foto e comprimi immagini nel browser, con cronologia di 5 giorni dopo l’accesso.',
         startNow: 'Inizia ora',
         heroAccount: 'Account e recenti',
-        previewTag: 'Accesso diretto',
-        tileConvTitle: 'Convertitore',
-        tileConvSub: 'Media, immagini, doc e font',
-        tileBgTitle: 'Senza sfondo',
-        tileBgSub: 'Scorporo rapido PNG',
-        tileCompTitle: 'Comprimi',
-        tileCompSub: 'Riduci peso e dimensioni',
-        tileRecentTitle: 'Recenti',
-        tileRecentSub: 'Griglia stile Canva dopo accesso',
-        previewNote: 'Quota 750 MB · Scade in 5 giorni',
-        previewReady: 'Pronto',
+        metricLeft1: 'MAX PER FILE',
+        metricLeft2: 'QUOTA ACCOUNT',
+        metricRight1: 'STORICO CLOUD',
+        metricRight2: 'LINGUE NATIVE',
+        fanLeftTitle: 'Conversioni',
+        fanCenterTitle: 'Studio attivo',
+        fanCenterBadge: 'Scontorno PNG',
+        fanCenterSub: '/ nel browser',
+        fanRightTitle: 'Scadenza',
         quotaLabel: 'Spazio usato sull’account',
         quotaText: (mb) => `${mb} MB su 750 MB usati`,
         metaMaxFile: 'Max per file: 40 MB',
@@ -1614,22 +1959,20 @@
         navRecent: 'Zuletzt',
         openLogin: 'Anmelden',
         logout: 'Abmelden',
-        homeEyebrow: 'TyueWorkspace · Bis zu 40 MB pro Datei · 750 MB Kontingent',
-        homeTitle: 'Dein schnelles Studio für Dateien und Bilder.',
-        homeDesc: 'Direkt ohne Registrierung starten: Formate wandeln, Fotohintergrund entfernen und Bilder komprimieren mit 5-Tage-Verlauf nach Login.',
+        homeEyebrow: 'TyueWorkspace · Direkt ohne Registrierung',
+        homeTitleHtml: 'Wandle <em>schneller</em> um und schneide <em>ohne Hintergrund.</em>',
+        homeDesc: 'Formate konvertieren, Fotohintergründe entfernen und Bilder komprimieren – mit 5-Tage-Verlauf nach dem Login.',
         startNow: 'Jetzt starten',
         heroAccount: 'Konto & Zuletzt',
-        previewTag: 'Direktstart',
-        tileConvTitle: 'Konverter',
-        tileConvSub: 'Medien, Bilder, Doku & Schriften',
-        tileBgTitle: 'Freistellen',
-        tileBgSub: 'Schnelles PNG ohne BG',
-        tileCompTitle: 'Komprimieren',
-        tileCompSub: 'Größe & Gewicht anpassen',
-        tileRecentTitle: 'Zuletzt',
-        tileRecentSub: 'Canva-Raster nach Login',
-        previewNote: '750 MB Kontingent · Läuft in 5 Tagen ab',
-        previewReady: 'Bereit',
+        metricLeft1: 'MAX PRO DATEI',
+        metricLeft2: 'KONTOKONTINGENT',
+        metricRight1: 'CLOUD-VERLAUF',
+        metricRight2: 'SPRACHEN',
+        fanLeftTitle: 'Konvertiert',
+        fanCenterTitle: 'Aktives Studio',
+        fanCenterBadge: 'PNG Freistellen',
+        fanCenterSub: '/ im Browser',
+        fanRightTitle: 'Aufbewahrung',
         quotaLabel: 'Belegter Kontospeicher',
         quotaText: (mb) => `${mb} MB von 750 MB belegt`,
         metaMaxFile: 'Max. pro Datei: 40 MB',
@@ -1688,22 +2031,20 @@
         navRecent: '最近',
         openLogin: '登录',
         logout: '退出',
-        homeEyebrow: 'TyueWorkspace · 单文件上限 40 MB · 账户配额 750 MB',
-        homeTitle: '你的高效文件与图像处理工作台。',
-        homeDesc: '无需注册即可开始：转换格式、抠图去背景、压缩图片，登录后可查看 5 天内的最近记录。',
+        homeEyebrow: 'TyueWorkspace · 无需注册即可开始',
+        homeTitleHtml: '转换<em>更迅速</em>，抠图<em>去背景。</em>',
+        homeDesc: '在浏览器中直接转换格式、去除照片背景并压缩图片，登录后保留 5 天最近记录。',
         startNow: '立即开始',
         heroAccount: '账户与最近文件',
-        previewTag: '快速开始',
-        tileConvTitle: '格式转换',
-        tileConvSub: '媒体、图片、文档与字体',
-        tileBgTitle: '去除背景',
-        tileBgSub: '快速导出透明 PNG',
-        tileCompTitle: '图片压缩',
-        tileCompSub: '调整尺寸与体积',
-        tileRecentTitle: '最近',
-        tileRecentSub: '登录后展示 Canva 风格网格',
-        previewNote: '750 MB 配额 · 5 天后过期',
-        previewReady: '就绪',
+        metricLeft1: '单文件上限',
+        metricLeft2: '账户配额',
+        metricRight1: '云端保留',
+        metricRight2: '内置语言',
+        fanLeftTitle: '格式转换',
+        fanCenterTitle: '在线工作室',
+        fanCenterBadge: '透明 PNG',
+        fanCenterSub: '/ 浏览器本地处理',
+        fanRightTitle: '保留周期',
         quotaLabel: '账户已用空间',
         quotaText: (mb) => `已用 ${mb} MB / 共 750 MB`,
         metaMaxFile: '单文件上限：40 MB',
@@ -1762,22 +2103,20 @@
         navRecent: '最近',
         openLogin: 'ログイン',
         logout: 'ログアウト',
-        homeEyebrow: 'TyueWorkspace · 1ファイル最大40 MB · 上限750 MB',
-        homeTitle: 'ファイルと画像をすばやく扱うスタジオ。',
-        homeDesc: '登録なしですぐ開始：形式変換、写真背景削除、画像圧縮に対応し、ログイン後は5日間保存される最近一覧を確認できます。',
+        homeEyebrow: 'TyueWorkspace · 登録不要ですぐ利用可能',
+        homeTitleHtml: '<em>より速く</em>変換し、背景を<em>自在にカット。</em>',
+        homeDesc: 'ブラウザ上で形式変換、写真背景削除、画像圧縮を完結。ログイン後は5日間保存される最近一覧を確認できます。',
         startNow: '今すぐ始める',
         heroAccount: 'アカウントと最近',
-        previewTag: 'すぐ使える',
-        tileConvTitle: '形式変換',
-        tileConvSub: 'メディア・画像・文書・フォント',
-        tileBgTitle: '背景削除',
-        tileBgSub: 'PNGで透過切り抜き',
-        tileCompTitle: '画像圧縮',
-        tileCompSub: 'サイズと容量を調整',
-        tileRecentTitle: '最近',
-        tileRecentSub: 'ログイン後にCanva風グリッド表示',
-        previewNote: '上限750 MB · 5日で期限切れ',
-        previewReady: '準備完了',
+        metricLeft1: '1ファイル上限',
+        metricLeft2: 'アカウント容量',
+        metricRight1: 'クラウド保存',
+        metricRight2: '対応言語',
+        fanLeftTitle: '形式変換',
+        fanCenterTitle: 'スタジオ稼働中',
+        fanCenterBadge: 'PNG切り抜き',
+        fanCenterSub: '/ ブラウザ処理',
+        fanRightTitle: '保持期間',
         quotaLabel: 'アカウント使用容量',
         quotaText: (mb) => `${mb} MB / 750 MB 使用中`,
         metaMaxFile: '1ファイル上限：40 MB',
@@ -1877,6 +2216,8 @@
       document.getElementById('langSelect').value = lang;
       localStorage.setItem('tyue_lang', lang);
 
+      document.getElementById('homeTitle').innerHTML = t.homeTitleHtml;
+
       const mapText = {
         sloganTop: t.slogan,
         navHome: t.navHome,
@@ -1885,22 +2226,19 @@
         openLoginBtn: t.openLogin,
         logoutBtn: t.logout,
         homeEyebrow: t.homeEyebrow,
-        homeTitle: t.homeTitle,
         homeSlogan: t.slogan,
         homeDesc: t.homeDesc,
         startNowBtn: t.startNow,
         heroAccountBtn: t.heroAccount,
-        previewTag: t.previewTag,
-        tileConvTitle: t.tileConvTitle,
-        tileConvSub: t.tileConvSub,
-        tileBgTitle: t.tileBgTitle,
-        tileBgSub: t.tileBgSub,
-        tileCompTitle: t.tileCompTitle,
-        tileCompSub: t.tileCompSub,
-        tileRecentTitle: t.tileRecentTitle,
-        tileRecentSub: t.tileRecentSub,
-        previewNoteText: t.previewNote,
-        previewReadyBadge: t.previewReady,
+        metricLeft1: t.metricLeft1,
+        metricLeft2: t.metricLeft2,
+        metricRight1: t.metricRight1,
+        metricRight2: t.metricRight2,
+        fanLeftTitle: t.fanLeftTitle,
+        fanCenterTitle: t.fanCenterTitle,
+        fanCenterBadge: t.fanCenterBadge,
+        fanCenterSub: t.fanCenterSub,
+        fanRightTitle: t.fanRightTitle,
         quotaLabel: t.quotaLabel,
         metaMaxFile: t.metaMaxFile,
         metaQuota: t.metaQuota,
@@ -1937,10 +2275,7 @@
         tabConvert: t.tabConvert,
         tabNobg: t.tabNobg,
         tabCompress: t.tabCompress,
-        modalLoginTitle: t.openLogin + ' — TyueWorkspace',
-        modalGoogleLabel: document.getElementById('modalGoogleLabel').textContent,
-        modalEmailLabel: document.getElementById('modalEmailLabel').textContent,
-        modalGuestLabel: t.openLogin.includes('Entrar') ? 'Entrar como Convidado' : t.heroAccount
+        modalLoginTitle: t.openLogin + ' — TyueWorkspace'
       };
 
       Object.entries(mapText).forEach(([id, val]) => {
@@ -1983,14 +2318,10 @@
       else openLoginModal();
     });
 
-    document.querySelectorAll('.preview-tile').forEach((tile) => {
-      tile.addEventListener('click', () => {
-        const dest = tile.dataset.jump;
-        if (dest === 'recentSection' && !activeAccount) {
-          openLoginModal();
-          return;
-        }
-        scrollToId(dest);
+    document.querySelectorAll('.fan-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        const dest = card.dataset.jump;
+        if (dest) scrollToId(dest);
       });
     });
 
@@ -2280,7 +2611,6 @@
       await refreshAccountUI();
     });
 
-    // Helper: load image element
     function readImage(file) {
       return new Promise((resolve, reject) => {
         const url = URL.createObjectURL(file);
@@ -2431,7 +2761,6 @@
       const h = canvas.height;
       const tol = Number(bgTolerance.value);
 
-      // Amostra das bordas para estimar cor de fundo
       const corners = [
         [0, 0],
         [w - 1, 0],
