@@ -262,7 +262,7 @@
       gap: 44px;
     }
 
-    /* DRAMATIC EDITORIAL STAGE HERO (Mesma paleta clara, composição marcante) */
+    /* HERO */
     .hero-stage {
       position: relative;
       overflow: hidden;
@@ -428,7 +428,7 @@
       transform: translateY(-1px);
     }
 
-    /* Showcase Fan (3 cards em perspectiva na base do hero, igual à referência) */
+    /* Showcase Fan */
     .showcase-fan {
       display: grid;
       grid-template-columns: 1fr 1.16fr 1fr;
@@ -511,7 +511,6 @@
       background: var(--ink);
     }
 
-    /* Card Esquerdo: Lista de tarefas/conversões */
     .queue-list {
       display: flex;
       flex-direction: column;
@@ -577,7 +576,6 @@
       border-color: var(--ink);
     }
 
-    /* Card Central: Score e Gráfico SVG */
     .score-head {
       display: flex;
       align-items: baseline;
@@ -626,7 +624,6 @@
       padding: 0 4px;
     }
 
-    /* Card Direito: Timeline de retenção 5 dias */
     .timeline-hours {
       display: flex;
       justify-content: space-between;
@@ -866,7 +863,7 @@
       min-height: 150px;
     }
 
-    .checkerboard img, .preview-box img {
+    .checkerboard img, .preview-box img, .preview-box video {
       max-width: 100%;
       max-height: 165px;
       border-radius: 8px;
@@ -905,7 +902,7 @@
       background: rgba(185, 28, 28, 0.06);
     }
 
-    /* Canva-style Recent Designs Section */
+    /* Recent Section */
     .recent-locked-banner {
       background: var(--card);
       border: 1px solid var(--line);
@@ -1082,11 +1079,6 @@
       color: var(--danger);
     }
 
-    .canva-sub {
-      font-size: 11.5px;
-      color: var(--ink-soft);
-    }
-
     /* Login Modal */
     .modal-backdrop {
       position: fixed;
@@ -1228,11 +1220,9 @@
 
   <main class="main-wrap">
 
-    <!-- HOME MARCANTE COM PALCO CENTRAL, MÉTRICAS LATERAIS E LEQUE DE 3 CARDS -->
+    <!-- HERO -->
     <section class="hero-stage" id="homeSection">
       <div class="hero-stage-grid">
-
-        <!-- Métricas Esquerda -->
         <aside class="side-metrics left" aria-hidden="true">
           <div class="metric-block">
             <strong>40 MB</strong>
@@ -1244,7 +1234,6 @@
           </div>
         </aside>
 
-        <!-- Centro Editorial -->
         <div class="hero-center">
           <div class="hero-eyebrow">
             <span class="hero-eyebrow-dot"></span>
@@ -1267,7 +1256,6 @@
           </div>
         </div>
 
-        <!-- Métricas Direita -->
         <aside class="side-metrics right" aria-hidden="true">
           <div class="metric-block">
             <strong>5 dias</strong>
@@ -1278,13 +1266,9 @@
             <span id="metricRight2">IDIOMAS NATIVOS</span>
           </div>
         </aside>
-
       </div>
 
-      <!-- Leque de 3 Cards Interativos na Base (mesma composição da imagem) -->
       <div class="showcase-fan">
-
-        <!-- Card Esquerdo: Fila de conversões -->
         <div class="fan-card left" data-jump="converterCard">
           <div class="fan-label">
             <span class="fan-label-dot" id="fanLeftTitle">Conversões</span>
@@ -1293,17 +1277,17 @@
           <div class="queue-list">
             <div class="queue-row">
               <div class="queue-left">
-                <span class="queue-avatar">PNG</span>
-                <span class="queue-name">logo: exportar ícone</span>
+                <span class="queue-avatar">MOV</span>
+                <span class="queue-name">iphone_clip: frame / capa</span>
               </div>
-              <span class="queue-pill solid">ICO</span>
+              <span class="queue-pill solid">PNG</span>
             </div>
             <div class="queue-row">
               <div class="queue-left">
-                <span class="queue-avatar">JPG</span>
-                <span class="queue-name">foto: otimizar capa</span>
+                <span class="queue-avatar">PNG</span>
+                <span class="queue-name">logo: exportar ícone</span>
               </div>
-              <span class="queue-pill">WebP</span>
+              <span class="queue-pill">ICO</span>
             </div>
             <div class="queue-row">
               <div class="queue-left">
@@ -1315,7 +1299,6 @@
           </div>
         </div>
 
-        <!-- Card Central: Painel com gráfico SVG -->
         <div class="fan-card center" data-jump="bgCard">
           <div class="fan-label">
             <span class="fan-label-dot" id="fanCenterTitle">Estúdio ativo</span>
@@ -1349,7 +1332,6 @@
           </div>
         </div>
 
-        <!-- Card Direito: Timeline de retenção -->
         <div class="fan-card right" data-jump="compressCard">
           <div class="fan-label">
             <span class="fan-label-dot" id="fanRightTitle">Retenção</span>
@@ -1369,7 +1351,6 @@
             <div class="t-bar" style="width:48%;margin-left:34%;"></div>
           </div>
         </div>
-
       </div>
     </section>
 
@@ -1406,11 +1387,11 @@
             <h3 id="convCardTitle">Conversor de formatos</h3>
             <span class="tool-tag">40 MB máx</span>
           </div>
-          <p class="tool-desc" id="convCardDesc">Converta imagens, ícones ICO, áudio, vídeo, documentos e fontes.</p>
+          <p class="tool-desc" id="convCardDesc">Identifica MOV/MP4 de iPhone, imagens, áudio, documentos e texto com precisão.</p>
 
           <div class="drop-area" id="convDrop">
             <strong id="convDropTitle">Enviar arquivo para converter</strong>
-            <span id="convDropSub">Clique ou arraste aqui</span>
+            <span id="convDropSub">Clique ou arraste aqui (MOV, MP4, PNG, JPG, TXT...)</span>
             <input type="file" id="convFileInput" hidden>
           </div>
 
@@ -1420,6 +1401,8 @@
               <option value="">Envie um arquivo primeiro</option>
             </select>
           </div>
+
+          <div class="preview-box hidden" id="convPreviewBox"></div>
 
           <button type="button" class="btn-primary" id="convRunBtn" disabled>Converter arquivo</button>
           <div class="tool-feedback" id="convStatus">Aguardando arquivo.</div>
@@ -1431,7 +1414,7 @@
             <h3 id="bgCardTitle">Remover fundo de foto</h3>
             <span class="tool-tag">PNG</span>
           </div>
-          <p class="tool-desc" id="bgCardDesc">Envie uma foto e remova o fundo com prévia transparente antes de baixar.</p>
+          <p class="tool-desc" id="bgCardDesc">Remoção por bordas externas para proteger pele clara e tons parecidos com o fundo.</p>
 
           <div class="drop-area" id="bgDrop">
             <strong id="bgDropTitle">Enviar foto para tirar o fundo</strong>
@@ -1440,11 +1423,20 @@
           </div>
 
           <div class="field-group">
+            <label for="bgModeSelect" id="bgModeLabel">Tipo de fundo</label>
+            <select id="bgModeSelect" class="field-control">
+              <option value="edge_smart" selected>Bordas externas (protege pele clara)</option>
+              <option value="bright_bg">Fundo claro / branco (mais conservador)</option>
+              <option value="dark_bg">Fundo escuro</option>
+            </select>
+          </div>
+
+          <div class="field-group">
             <div class="range-row">
               <label for="bgTolerance" id="bgTolLabel">Sensibilidade de remoção</label>
-              <span id="bgTolVal">38</span>
+              <span id="bgTolVal">22</span>
             </div>
-            <input type="range" id="bgTolerance" class="field-range" min="10" max="110" value="38">
+            <input type="range" id="bgTolerance" class="field-range" min="6" max="80" value="22">
           </div>
 
           <div class="checkerboard" id="bgPreviewBox">
@@ -1501,7 +1493,7 @@
       </div>
     </section>
 
-    <!-- RECENTES ESTILO CANVA (VISÍVEL APÓS LOGIN) -->
+    <!-- RECENTES -->
     <section id="recentSection">
       <div class="section-head">
         <div>
@@ -1591,583 +1583,12 @@
     const auth = getAuth(app);
 
     const I18N = {
-      pt: {
-        lang: 'pt-BR',
-        slogan: 'Organize. Faça. Conclua.',
-        navHome: 'Home',
-        navTools: 'Ferramentas',
-        navRecent: 'Recentes',
-        openLogin: 'Entrar',
-        logout: 'Sair',
-        homeEyebrow: 'TyueWorkspace · Sem cadastro obrigatório',
-        homeTitleHtml: 'Organize. <em>Sem limites.</em>',
-        homeDesc: 'Transforme formatos, remova fundos de fotos e compacte imagens direto no navegador, com seus arquivos recentes salvos por 5 dias ao entrar.',
-        startNow: 'Comece agora',
-        heroAccount: 'Acessar conta e recentes',
-        metricLeft1: 'LIMITE POR ENVIO',
-        metricLeft2: 'ESPAÇO NA CONTA',
-        metricRight1: 'HISTÓRICO NA NUVEM',
-        metricRight2: 'IDIOMAS NATIVOS',
-        fanLeftTitle: 'Conversões',
-        fanCenterTitle: 'Estúdio ativo',
-        fanCenterBadge: 'Recorte PNG',
-        fanCenterSub: '/ no navegador',
-        fanRightTitle: 'Retenção',
-        quotaLabel: 'Espaço usado na conta',
-        quotaText: (mb) => `${mb} MB de 750 MB usados`,
-        metaMaxFile: 'Máximo por arquivo: 40 MB',
-        metaQuota: 'Cota da conta: 750 MB',
-        metaExpire: 'Validade: 5 dias',
-        toolsHeading: 'Ferramentas do workspace',
-        toolsSubheading: 'Escolha uma ferramenta abaixo, envie seu arquivo de até 40 MB e baixe na hora.',
-        convCardTitle: 'Conversor de formatos',
-        convCardDesc: 'Converta imagens, ícones ICO, áudio, vídeo, documentos e fontes.',
-        convDropTitle: 'Enviar arquivo para converter',
-        convDropSub: 'Clique ou arraste aqui',
-        convFileLabel: 'Formato de destino',
-        convRunBtn: 'Converter arquivo',
-        bgCardTitle: 'Remover fundo de foto',
-        bgCardDesc: 'Envie uma foto e remova o fundo com prévia transparente antes de baixar.',
-        bgDropTitle: 'Enviar foto para tirar o fundo',
-        bgDropSub: 'PNG, JPG ou WebP até 40 MB',
-        bgTolLabel: 'Sensibilidade de remoção',
-        bgPlaceholder: 'Prévia sem fundo',
-        bgApplyBtn: 'Tirar fundo',
-        bgDownloadBtn: 'Baixar PNG',
-        compCardTitle: 'Compactar e ajustar foto',
-        compCardDesc: 'Reduza o peso da imagem ajustando largura máxima e qualidade.',
-        compDropTitle: 'Enviar imagem para compactar',
-        compDropSub: 'PNG, JPG ou WebP até 40 MB',
-        compQualLabel: 'Qualidade',
-        compWidthLabel: 'Largura máxima',
-        compPlaceholder: 'Prévia compactada',
-        compRunBtn: 'Compactar e salvar',
-        recentHeading: 'Recentes',
-        recentSubheading: 'Seus arquivos recentes ficam organizados em grade após entrar na conta.',
-        cleanExpired: 'Limpar expirados',
-        lockedTitle: 'Entre na sua conta para ver seus Recentes',
-        lockedDesc: 'Faça login com Google, e-mail ou convidado para exibir seus arquivos recentes como no Canva.',
-        lockedLogin: 'Entrar agora',
-        tabAll: 'Todos',
-        tabConvert: 'Conversões',
-        tabNobg: 'Sem fundo',
-        tabCompress: 'Compactados',
-        emptyRecent: 'Nenhum arquivo recente nesta categoria ainda.',
-        download: 'Baixar',
-        delete: 'Excluir',
-        tooBig: (sz) => `Arquivo com ${sz}. Limite por envio é 40 MB.`,
-        quotaReached: 'Cota de 750 MB atingida. Exclua itens antigos.',
-        savedOk: (name) => `Salvo em Recentes: ${name} (disponível por 5 dias).`,
-        bgDone: 'Fundo removido com sucesso. Baixe em PNG ou veja em Recentes.',
-        compDone: (name, sz) => `Imagem compactada (${name} · ${sz}) salva em Recentes.`,
-        guestName: 'Convidado',
-        guestProv: 'Sessão local'
-      },
-      en: {
-        lang: 'en',
-        slogan: 'Organize. Faça. Conclua.',
-        navHome: 'Home',
-        navTools: 'Tools',
-        navRecent: 'Recent',
-        openLogin: 'Sign in',
-        logout: 'Sign out',
-        homeEyebrow: 'TyueWorkspace · No sign-up required',
-        homeTitleHtml: 'Organize. <em>Sem limites.</em>',
-        homeDesc: 'Transform formats, remove photo backgrounds, and compress images right in your browser, with recent files saved for 5 days after sign-in.',
-        startNow: 'Start now',
-        heroAccount: 'Open account & recent',
-        metricLeft1: 'MAX PER UPLOAD',
-        metricLeft2: 'ACCOUNT QUOTA',
-        metricRight1: 'CLOUD HISTORY',
-        metricRight2: 'NATIVE LANGUAGES',
-        fanLeftTitle: 'Conversions',
-        fanCenterTitle: 'Active studio',
-        fanCenterBadge: 'PNG Cutout',
-        fanCenterSub: '/ in browser',
-        fanRightTitle: 'Retention',
-        quotaLabel: 'Account storage used',
-        quotaText: (mb) => `${mb} MB of 750 MB used`,
-        metaMaxFile: 'Max per file: 40 MB',
-        metaQuota: 'Account quota: 750 MB',
-        metaExpire: 'Retention: 5 days',
-        toolsHeading: 'Workspace tools',
-        toolsSubheading: 'Pick a tool below, upload a file up to 40 MB, and download right away.',
-        convCardTitle: 'Format converter',
-        convCardDesc: 'Convert images, ICO icons, audio, video, documents, and fonts.',
-        convDropTitle: 'Upload file to convert',
-        convDropSub: 'Click or drag here',
-        convFileLabel: 'Target format',
-        convRunBtn: 'Convert file',
-        bgCardTitle: 'Photo background remover',
-        bgCardDesc: 'Upload a photo and remove its background with transparent preview.',
-        bgDropTitle: 'Upload photo to remove background',
-        bgDropSub: 'PNG, JPG, or WebP up to 40 MB',
-        bgTolLabel: 'Removal sensitivity',
-        bgPlaceholder: 'Transparent preview',
-        bgApplyBtn: 'Remove background',
-        bgDownloadBtn: 'Download PNG',
-        compCardTitle: 'Compress & resize photo',
-        compCardDesc: 'Reduce image size by adjusting max width and quality.',
-        compDropTitle: 'Upload image to compress',
-        compDropSub: 'PNG, JPG, or WebP up to 40 MB',
-        compQualLabel: 'Quality',
-        compWidthLabel: 'Max width',
-        compPlaceholder: 'Compressed preview',
-        compRunBtn: 'Compress & save',
-        recentHeading: 'Recent',
-        recentSubheading: 'Your recent files appear in a Canva-style grid after signing in.',
-        cleanExpired: 'Clean expired',
-        lockedTitle: 'Sign in to view your Recent files',
-        lockedDesc: 'Sign in with Google, email, or guest to browse your recent files like in Canva.',
-        lockedLogin: 'Sign in now',
-        tabAll: 'All',
-        tabConvert: 'Conversions',
-        tabNobg: 'No background',
-        tabCompress: 'Compressed',
-        emptyRecent: 'No recent files in this filter yet.',
-        download: 'Download',
-        delete: 'Delete',
-        tooBig: (sz) => `File is ${sz}. Max per upload is 40 MB.`,
-        quotaReached: '750 MB quota reached. Delete old files first.',
-        savedOk: (name) => `Saved to Recent: ${name} (kept for 5 days).`,
-        bgDone: 'Background removed. Download PNG or check Recent.',
-        compDone: (name, sz) => `Compressed image (${name} · ${sz}) saved to Recent.`,
-        guestName: 'Guest',
-        guestProv: 'Local session'
-      },
-      es: {
-        lang: 'es',
-        slogan: 'Organize. Faça. Conclua.',
-        navHome: 'Inicio',
-        navTools: 'Herramientas',
-        navRecent: 'Recientes',
-        openLogin: 'Entrar',
-        logout: 'Salir',
-        homeEyebrow: 'TyueWorkspace · Sin registro obligatorio',
-        homeTitleHtml: 'Organize. <em>Sem limites.</em>',
-        homeDesc: 'Transforma formatos, quita fondos de fotos y comprime imágenes en el navegador, con historial de 5 días al iniciar sesión.',
-        startNow: 'Empieza ahora',
-        heroAccount: 'Abrir cuenta y recientes',
-        metricLeft1: 'LÍMITE POR ENVÍO',
-        metricLeft2: 'CUOTA DE CUENTA',
-        metricRight1: 'HISTORIAL NUBE',
-        metricRight2: 'IDIOMAS NATIVOS',
-        fanLeftTitle: 'Conversiones',
-        fanCenterTitle: 'Estudio activo',
-        fanCenterBadge: 'Recorte PNG',
-        fanCenterSub: '/ en navegador',
-        fanRightTitle: 'Retención',
-        quotaLabel: 'Espacio usado en la cuenta',
-        quotaText: (mb) => `${mb} MB de 750 MB usados`,
-        metaMaxFile: 'Máximo por archivo: 40 MB',
-        metaQuota: 'Cuota de la cuenta: 750 MB',
-        metaExpire: 'Caducidad: 5 días',
-        toolsHeading: 'Herramientas del workspace',
-        toolsSubheading: 'Elige una herramienta, sube un archivo de hasta 40 MB y descárgalo.',
-        convCardTitle: 'Convertidor de formatos',
-        convCardDesc: 'Convierte imágenes, íconos ICO, audio, video, documentos y fuentes.',
-        convDropTitle: 'Subir archivo para convertir',
-        convDropSub: 'Haz clic o arrastra aquí',
-        convFileLabel: 'Formato de destino',
-        convRunBtn: 'Convertir archivo',
-        bgCardTitle: 'Quitar fondo de foto',
-        bgCardDesc: 'Sube una foto y quita el fondo con vista previa transparente.',
-        bgDropTitle: 'Subir foto para quitar fondo',
-        bgDropSub: 'PNG, JPG o WebP hasta 40 MB',
-        bgTolLabel: 'Sensibilidad de recorte',
-        bgPlaceholder: 'Vista previa sin fondo',
-        bgApplyBtn: 'Quitar fondo',
-        bgDownloadBtn: 'Descargar PNG',
-        compCardTitle: 'Comprimir y ajustar foto',
-        compCardDesc: 'Reduce el peso de la imagen ajustando ancho máximo y calidad.',
-        compDropTitle: 'Subir imagen para comprimir',
-        compDropSub: 'PNG, JPG o WebP hasta 40 MB',
-        compQualLabel: 'Calidad',
-        compWidthLabel: 'Ancho máximo',
-        compPlaceholder: 'Vista previa comprimida',
-        compRunBtn: 'Comprimir y guardar',
-        recentHeading: 'Recientes',
-        recentSubheading: 'Tus archivos recientes aparecen en cuadrícula al iniciar sesión.',
-        cleanExpired: 'Limpiar caducados',
-        lockedTitle: 'Inicia sesión para ver tus Recientes',
-        lockedDesc: 'Entra con Google, correo o invitado para ver tus recientes estilo Canva.',
-        lockedLogin: 'Entrar ahora',
-        tabAll: 'Todos',
-        tabConvert: 'Conversiones',
-        tabNobg: 'Sin fondo',
-        tabCompress: 'Comprimidos',
-        emptyRecent: 'Aún no hay archivos recientes en esta categoría.',
-        download: 'Descargar',
-        delete: 'Eliminar',
-        tooBig: (sz) => `El archivo pesa ${sz}. El límite es 40 MB.`,
-        quotaReached: 'Cuota de 750 MB alcanzada. Borra archivos antiguos.',
-        savedOk: (name) => `Guardado en Recientes: ${name} (5 días).`,
-        bgDone: 'Fondo quitado. Descarga el PNG o revisa Recientes.',
-        compDone: (name, sz) => `Imagen comprimida (${name} · ${sz}) guardada en Recientes.`,
-        guestName: 'Invitado',
-        guestProv: 'Sesión local'
-      },
-      fr: {
-        lang: 'fr',
-        slogan: 'Organize. Faça. Conclua.',
-        navHome: 'Accueil',
-        navTools: 'Outils',
-        navRecent: 'Récents',
-        openLogin: 'Connexion',
-        logout: 'Déconnexion',
-        homeEyebrow: 'TyueWorkspace · Sans inscription requise',
-        homeTitleHtml: 'Organize. <em>Sem limites.</em>',
-        homeDesc: 'Transformez vos formats, retirez l’arrière-plan des photos et compressez vos images avec historique de 5 jours après connexion.',
-        startNow: 'Commencer maintenant',
-        heroAccount: 'Compte et récents',
-        metricLeft1: 'MAX PAR ENVOI',
-        metricLeft2: 'QUOTA COMPTE',
-        metricRight1: 'HISTORIQUE CLOUD',
-        metricRight2: 'LANGUES NATIVES',
-        fanLeftTitle: 'Conversions',
-        fanCenterTitle: 'Studio actif',
-        fanCenterBadge: 'Détourage PNG',
-        fanCenterSub: '/ navigateur',
-        fanRightTitle: 'Rétention',
-        quotaLabel: 'Stockage utilisé',
-        quotaText: (mb) => `${mb} Mo sur 750 Mo utilisés`,
-        metaMaxFile: 'Max par fichier : 40 Mo',
-        metaQuota: 'Quota compte : 750 Mo',
-        metaExpire: 'Durée : 5 jours',
-        toolsHeading: 'Outils du workspace',
-        toolsSubheading: 'Choisissez un outil, importez un fichier jusqu’à 40 Mo et téléchargez.',
-        convCardTitle: 'Convertisseur de formats',
-        convCardDesc: 'Convertissez images, icônes ICO, audio, vidéo, documents et polices.',
-        convDropTitle: 'Importer un fichier à convertir',
-        convDropSub: 'Cliquez ou glissez ici',
-        convFileLabel: 'Format cible',
-        convRunBtn: 'Convertir le fichier',
-        bgCardTitle: 'Supprimer le fond d’une photo',
-        bgCardDesc: 'Importez une photo et retirez l’arrière-plan avec aperçu transparent.',
-        bgDropTitle: 'Importer une photo sans fond',
-        bgDropSub: 'PNG, JPG ou WebP jusqu’à 40 Mo',
-        bgTolLabel: 'Sensibilité du détourage',
-        bgPlaceholder: 'Aperçu transparent',
-        bgApplyBtn: 'Retirer le fond',
-        bgDownloadBtn: 'Télécharger PNG',
-        compCardTitle: 'Compresser et redimensionner',
-        compCardDesc: 'Réduisez le poids de l’image selon la largeur max et la qualité.',
-        compDropTitle: 'Importer une image à compresser',
-        compDropSub: 'PNG, JPG ou WebP jusqu’à 40 Mo',
-        compQualLabel: 'Qualité',
-        compWidthLabel: 'Largeur max',
-        compPlaceholder: 'Aperçu compressé',
-        compRunBtn: 'Compresser et enregistrer',
-        recentHeading: 'Récents',
-        recentSubheading: 'Vos fichiers récents s’affichent en grille style Canva après connexion.',
-        cleanExpired: 'Nettoyer expirés',
-        lockedTitle: 'Connectez-vous pour voir vos Récents',
-        lockedDesc: 'Connectez-vous avec Google, e-mail ou invité pour voir vos fichiers récents.',
-        lockedLogin: 'Se connecter',
-        tabAll: 'Tous',
-        tabConvert: 'Conversions',
-        tabNobg: 'Sans fond',
-        tabCompress: 'Compressés',
-        emptyRecent: 'Aucun fichier récent dans ce filtre.',
-        download: 'Télécharger',
-        delete: 'Supprimer',
-        tooBig: (sz) => `Fichier de ${sz}. Limite de 40 Mo.`,
-        quotaReached: 'Quota de 750 Mo atteint. Supprimez d’anciens fichiers.',
-        savedOk: (name) => `Enregistré dans Récents : ${name} (5 jours).`,
-        bgDone: 'Fond retiré. Téléchargez le PNG ou voyez Récents.',
-        compDone: (name, sz) => `Image compressée (${name} · ${sz}) enregistrée dans Récents.`,
-        guestName: 'Invité',
-        guestProv: 'Session locale'
-      },
-      it: {
-        lang: 'it',
-        slogan: 'Organize. Faça. Conclua.',
-        navHome: 'Home',
-        navTools: 'Strumenti',
-        navRecent: 'Recenti',
-        openLogin: 'Accedi',
-        logout: 'Esci',
-        homeEyebrow: 'TyueWorkspace · Senza registrazione obbligatoria',
-        homeTitleHtml: 'Organize. <em>Sem limites.</em>',
-        homeDesc: 'Trasforma formati, rimuovi sfondi foto e comprimi immagini nel browser, con cronologia di 5 giorni dopo l’accesso.',
-        startNow: 'Inizia ora',
-        heroAccount: 'Account e recenti',
-        metricLeft1: 'MAX PER FILE',
-        metricLeft2: 'QUOTA ACCOUNT',
-        metricRight1: 'STORICO CLOUD',
-        metricRight2: 'LINGUE NATIVE',
-        fanLeftTitle: 'Conversioni',
-        fanCenterTitle: 'Studio attivo',
-        fanCenterBadge: 'Scontorno PNG',
-        fanCenterSub: '/ nel browser',
-        fanRightTitle: 'Scadenza',
-        quotaLabel: 'Spazio usato sull’account',
-        quotaText: (mb) => `${mb} MB su 750 MB usati`,
-        metaMaxFile: 'Max per file: 40 MB',
-        metaQuota: 'Quota account: 750 MB',
-        metaExpire: 'Scadenza: 5 giorni',
-        toolsHeading: 'Strumenti del workspace',
-        toolsSubheading: 'Scegli uno strumento, carica un file fino a 40 MB e scaricalo.',
-        convCardTitle: 'Convertitore di formati',
-        convCardDesc: 'Converti immagini, icone ICO, audio, video, documenti e font.',
-        convDropTitle: 'Carica file da convertire',
-        convDropSub: 'Clicca o trascina qui',
-        convFileLabel: 'Formato di destinazione',
-        convRunBtn: 'Converti file',
-        bgCardTitle: 'Rimuovi sfondo foto',
-        bgCardDesc: 'Carica una foto e rimuovi lo sfondo con anteprima trasparente.',
-        bgDropTitle: 'Carica foto per rimuovere sfondo',
-        bgDropSub: 'PNG, JPG o WebP fino a 40 MB',
-        bgTolLabel: 'Sensibilità rimozione',
-        bgPlaceholder: 'Anteprima trasparente',
-        bgApplyBtn: 'Rimuovi sfondo',
-        bgDownloadBtn: 'Scarica PNG',
-        compCardTitle: 'Comprimi e ridimensiona foto',
-        compCardDesc: 'Riduci il peso dell’immagine regolando larghezza max e qualità.',
-        compDropTitle: 'Carica immagine da comprimere',
-        compDropSub: 'PNG, JPG o WebP fino a 40 MB',
-        compQualLabel: 'Qualità',
-        compWidthLabel: 'Larghezza massima',
-        compPlaceholder: 'Anteprima compressa',
-        compRunBtn: 'Comprimi e salva',
-        recentHeading: 'Recenti',
-        recentSubheading: 'I tuoi file recenti appaiono in griglia stile Canva dopo l’accesso.',
-        cleanExpired: 'Pulisci scaduti',
-        lockedTitle: 'Accedi per vedere i tuoi Recenti',
-        lockedDesc: 'Accedi con Google, e-mail o ospite per vedere i file recenti stile Canva.',
-        lockedLogin: 'Accedi ora',
-        tabAll: 'Tutti',
-        tabConvert: 'Conversioni',
-        tabNobg: 'Senza sfondo',
-        tabCompress: 'Compressi',
-        emptyRecent: 'Nessun file recente in questo filtro.',
-        download: 'Scarica',
-        delete: 'Elimina',
-        tooBig: (sz) => `File da ${sz}. Limite di 40 MB.`,
-        quotaReached: 'Quota di 750 MB raggiunta. Elimina vecchi file.',
-        savedOk: (name) => `Salvato in Recenti: ${name} (5 giorni).`,
-        bgDone: 'Sfondo rimosso. Scarica il PNG o apri Recenti.',
-        compDone: (name, sz) => `Immagine compressa (${name} · ${sz}) salvata in Recenti.`,
-        guestName: 'Ospite',
-        guestProv: 'Sessione locale'
-      },
-      de: {
-        lang: 'de',
-        slogan: 'Organize. Faça. Conclua.',
-        navHome: 'Start',
-        navTools: 'Werkzeuge',
-        navRecent: 'Zuletzt',
-        openLogin: 'Anmelden',
-        logout: 'Abmelden',
-        homeEyebrow: 'TyueWorkspace · Direkt ohne Registrierung',
-        homeTitleHtml: 'Organize. <em>Sem limites.</em>',
-        homeDesc: 'Formate konvertieren, Fotohintergründe entfernen und Bilder komprimieren – mit 5-Tage-Verlauf nach dem Login.',
-        startNow: 'Jetzt starten',
-        heroAccount: 'Konto & Zuletzt',
-        metricLeft1: 'MAX PRO DATEI',
-        metricLeft2: 'KONTOKONTINGENT',
-        metricRight1: 'CLOUD-VERLAUF',
-        metricRight2: 'SPRACHEN',
-        fanLeftTitle: 'Konvertiert',
-        fanCenterTitle: 'Aktives Studio',
-        fanCenterBadge: 'PNG Freistellen',
-        fanCenterSub: '/ im Browser',
-        fanRightTitle: 'Aufbewahrung',
-        quotaLabel: 'Belegter Kontospeicher',
-        quotaText: (mb) => `${mb} MB von 750 MB belegt`,
-        metaMaxFile: 'Max. pro Datei: 40 MB',
-        metaQuota: 'Kontokontingent: 750 MB',
-        metaExpire: 'Laufzeit: 5 Tage',
-        toolsHeading: 'Workspace-Werkzeuge',
-        toolsSubheading: 'Werkzeug wählen, Datei bis 40 MB laden und sofort herunterladen.',
-        convCardTitle: 'Formatkonverter',
-        convCardDesc: 'Bilder, ICO-Icons, Audio, Video, Dokumente und Schriften wandeln.',
-        convDropTitle: 'Datei zum Konvertieren laden',
-        convDropSub: 'Klicken oder hierher ziehen',
-        convFileLabel: 'Zielformat',
-        convRunBtn: 'Datei konvertieren',
-        bgCardTitle: 'Fotohintergrund entfernen',
-        bgCardDesc: 'Foto hochladen und Hintergrund mit transparenter Vorschau entfernen.',
-        bgDropTitle: 'Foto zum Freistellen laden',
-        bgDropSub: 'PNG, JPG oder WebP bis 40 MB',
-        bgTolLabel: 'Freistell-Empfindlichkeit',
-        bgPlaceholder: 'Transparente Vorschau',
-        bgApplyBtn: 'Hintergrund entfernen',
-        bgDownloadBtn: 'PNG laden',
-        compCardTitle: 'Foto komprimieren & skalieren',
-        compCardDesc: 'Dateigröße über maximale Breite und Qualität reduzieren.',
-        compDropTitle: 'Bild zum Komprimieren laden',
-        compDropSub: 'PNG, JPG oder WebP bis 40 MB',
-        compQualLabel: 'Qualität',
-        compWidthLabel: 'Max. Breite',
-        compPlaceholder: 'Komprimierte Vorschau',
-        compRunBtn: 'Komprimieren & speichern',
-        recentHeading: 'Zuletzt',
-        recentSubheading: 'Nach dem Login erscheinen deine letzten Dateien im Canva-Raster.',
-        cleanExpired: 'Abgelaufene löschen',
-        lockedTitle: 'Melde dich an, um Zuletzt zu sehen',
-        lockedDesc: 'Mit Google, E-Mail oder Gast anmelden, um letzte Dateien wie in Canva zu sehen.',
-        lockedLogin: 'Jetzt anmelden',
-        tabAll: 'Alle',
-        tabConvert: 'Konvertiert',
-        tabNobg: 'Ohne BG',
-        tabCompress: 'Komprimiert',
-        emptyRecent: 'Noch keine Dateien in diesem Filter.',
-        download: 'Laden',
-        delete: 'Löschen',
-        tooBig: (sz) => `Datei hat ${sz}. Limit ist 40 MB.`,
-        quotaReached: '750-MB-Kontingent voll. Alte Dateien löschen.',
-        savedOk: (name) => `In Zuletzt gespeichert: ${name} (5 Tage).`,
-        bgDone: 'Hintergrund entfernt. PNG laden oder Zuletzt prüfen.',
-        compDone: (name, sz) => `Komprimiertes Bild (${name} · ${sz}) in Zuletzt gespeichert.`,
-        guestName: 'Gast',
-        guestProv: 'Lokale Sitzung'
-      },
-      zh: {
-        lang: 'zh-CN',
-        slogan: 'Organize. Faça. Conclua.',
-        navHome: '首页',
-        navTools: '工具',
-        navRecent: '最近',
-        openLogin: '登录',
-        logout: '退出',
-        homeEyebrow: 'TyueWorkspace · 无需注册即可开始',
-        homeTitleHtml: 'Organize. <em>Sem limites.</em>',
-        homeDesc: '在浏览器中直接转换格式、去除照片背景并压缩图片，登录后保留 5 天最近记录。',
-        startNow: '立即开始',
-        heroAccount: '账户与最近文件',
-        metricLeft1: '单文件上限',
-        metricLeft2: '账户配额',
-        metricRight1: '云端保留',
-        metricRight2: '内置语言',
-        fanLeftTitle: '格式转换',
-        fanCenterTitle: '在线工作室',
-        fanCenterBadge: '透明 PNG',
-        fanCenterSub: '/ 浏览器本地处理',
-        fanRightTitle: '保留周期',
-        quotaLabel: '账户已用空间',
-        quotaText: (mb) => `已用 ${mb} MB / 共 750 MB`,
-        metaMaxFile: '单文件上限：40 MB',
-        metaQuota: '账户配额：750 MB',
-        metaExpire: '保留期限：5 天',
-        toolsHeading: '工作台工具',
-        toolsSubheading: '选择工具并上传最大 40 MB 的文件，即可立即处理与下载。',
-        convCardTitle: '文件格式转换',
-        convCardDesc: '转换图片、ICO 图标、音频、视频、文档与字体。',
-        convDropTitle: '上传要转换的文件',
-        convDropSub: '点击或拖放文件至此',
-        convFileLabel: '目标格式',
-        convRunBtn: '开始转换',
-        bgCardTitle: '照片去背景',
-        bgCardDesc: '上传照片并预览透明背景效果。',
-        bgDropTitle: '上传照片去除背景',
-        bgDropSub: '支持 PNG、JPG、WebP（最大 40 MB）',
-        bgTolLabel: '去背景灵敏度',
-        bgPlaceholder: '透明背景预览',
-        bgApplyBtn: '去除背景',
-        bgDownloadBtn: '下载 PNG',
-        compCardTitle: '压缩与调整照片',
-        compCardDesc: '通过最大宽度与画质调节减小图片大小。',
-        compDropTitle: '上传图片进行压缩',
-        compDropSub: '支持 PNG、JPG、WebP（最大 40 MB）',
-        compQualLabel: '画质',
-        compWidthLabel: '最大宽度',
-        compPlaceholder: '压缩后预览',
-        compRunBtn: '压缩并保存',
-        recentHeading: '最近',
-        recentSubheading: '登录后将以类似 Canva 的卡片网格展示最近文件。',
-        cleanExpired: '清理过期',
-        lockedTitle: '登录后查看你的最近文件',
-        lockedDesc: '使用 Google、邮箱或访客登录，查看最近处理的文件。',
-        lockedLogin: '立即登录',
-        tabAll: '全部',
-        tabConvert: '转换',
-        tabNobg: '去背景',
-        tabCompress: '压缩',
-        emptyRecent: '此分类下暂无最近文件。',
-        download: '下载',
-        delete: '删除',
-        tooBig: (sz) => `文件大小为 ${sz}，单次上限为 40 MB。`,
-        quotaReached: '已达到 750 MB 配额，请先删除旧文件。',
-        savedOk: (name) => `已保存到最近：${name}（保留 5 天）。`,
-        bgDone: '背景已去除，可下载 PNG 或在最近中查看。',
-        compDone: (name, sz) => `已压缩图片（${name} · ${sz}）并保存到最近。`,
-        guestName: '访客',
-        guestProv: '本地会话'
-      },
-      ja: {
-        lang: 'ja',
-        slogan: 'Organize. Faça. Conclua.',
-        navHome: 'ホーム',
-        navTools: 'ツール',
-        navRecent: '最近',
-        openLogin: 'ログイン',
-        logout: 'ログアウト',
-        homeEyebrow: 'TyueWorkspace · 登録不要ですぐ利用可能',
-        homeTitleHtml: 'Organize. <em>Sem limites.</em>',
-        homeDesc: 'ブラウザ上で形式変換、写真背景削除、画像圧縮を完結。ログイン後は5日間保存される最近一覧を確認できます。',
-        startNow: '今すぐ始める',
-        heroAccount: 'アカウントと最近',
-        metricLeft1: '1ファイル上限',
-        metricLeft2: 'アカウント容量',
-        metricRight1: 'クラウド保存',
-        metricRight2: '対応言語',
-        fanLeftTitle: '形式変換',
-        fanCenterTitle: 'スタジオ稼働中',
-        fanCenterBadge: 'PNG切り抜き',
-        fanCenterSub: '/ ブラウザ処理',
-        fanRightTitle: '保持期間',
-        quotaLabel: 'アカウント使用容量',
-        quotaText: (mb) => `${mb} MB / 750 MB 使用中`,
-        metaMaxFile: '1ファイル上限：40 MB',
-        metaQuota: 'アカウント上限：750 MB',
-        metaExpire: '保存期間：5日',
-        toolsHeading: 'ワークスペースツール',
-        toolsSubheading: 'ツールを選んで最大40 MBのファイルを読み込み、すぐに処理できます。',
-        convCardTitle: 'ファイル形式コンバーター',
-        convCardDesc: '画像、ICO、音声、動画、文書、フォントを変換します。',
-        convDropTitle: '変換するファイルを読み込む',
-        convDropSub: 'クリックまたはドラッグ＆ドロップ',
-        convFileLabel: '変換後の形式',
-        convRunBtn: '変換する',
-        bgCardTitle: '写真の背景削除',
-        bgCardDesc: '写真を読み込んで背景を削除し、透過プレビューを確認できます。',
-        bgDropTitle: '背景を削除する写真を読み込む',
-        bgDropSub: 'PNG・JPG・WebP（最大40 MB）',
-        bgTolLabel: '削除の感度',
-        bgPlaceholder: '透過プレビュー',
-        bgApplyBtn: '背景を削除',
-        bgDownloadBtn: 'PNGを保存',
-        compCardTitle: '画像の圧縮とリサイズ',
-        compCardDesc: '最大幅と画質を指定して画像容量を抑えます。',
-        compDropTitle: '圧縮する画像を読み込む',
-        compDropSub: 'PNG・JPG・WebP（最大40 MB）',
-        compQualLabel: '画質',
-        compWidthLabel: '最大幅',
-        compPlaceholder: '圧縮プレビュー',
-        compRunBtn: '圧縮して保存',
-        recentHeading: '最近',
-        recentSubheading: 'ログインするとCanva風のカード一覧に最近のファイルが表示されます。',
-        cleanExpired: '期限切れを削除',
-        lockedTitle: 'ログインして最近のファイルを表示',
-        lockedDesc: 'Google・メール・ゲストでログインすると、最近のファイルを一覧表示できます。',
-        lockedLogin: 'ログインする',
-        tabAll: 'すべて',
-        tabConvert: '変換',
-        tabNobg: '背景削除',
-        tabCompress: '圧縮',
-        emptyRecent: 'このフィルターに該当する最近のファイルはありません。',
-        download: '保存',
-        delete: '削除',
-        tooBig: (sz) => `ファイルサイズは ${sz} です。上限は40 MBです。`,
-        quotaReached: '750 MB の上限に達しました。古いファイルを削除してください。',
-        savedOk: (name) => `最近に保存しました：${name}（5日間保持）。`,
-        bgDone: '背景を削除しました。PNGをダウンロードするか最近をご確認ください。',
-        compDone: (name, sz) => `圧縮画像（${name} · ${sz}）を最近に保存しました。`,
-        guestName: 'ゲスト',
-        guestProv: 'ローカルセッション'
-      }
+      pt: { lang: 'pt-BR', slogan: 'Organize. Faça. Conclua.', navHome: 'Home', navTools: 'Ferramentas', navRecent: 'Recentes', openLogin: 'Entrar', logout: 'Sair', homeEyebrow: 'TyueWorkspace · Sem cadastro obrigatório', homeTitleHtml: 'Organize. <em>Sem limites.</em>', homeDesc: 'Transforme formatos, remova fundos de fotos e compacte imagens direto no navegador, com seus arquivos recentes salvos por 5 dias ao entrar.', startNow: 'Comece agora', heroAccount: 'Acessar conta e recentes', metricLeft1: 'LIMITE POR ENVIO', metricLeft2: 'ESPAÇO NA CONTA', metricRight1: 'HISTÓRICO NA NUVEM', metricRight2: 'IDIOMAS NATIVOS', fanLeftTitle: 'Conversões', fanCenterTitle: 'Estúdio ativo', fanCenterBadge: 'Recorte PNG', fanCenterSub: '/ no navegador', fanRightTitle: 'Retenção', quotaLabel: 'Espaço usado na conta', quotaText: (mb) => `${mb} MB de 750 MB usados`, metaMaxFile: 'Máximo por arquivo: 40 MB', metaQuota: 'Cota da conta: 750 MB', metaExpire: 'Validade: 5 dias', toolsHeading: 'Ferramentas do workspace', toolsSubheading: 'Escolha uma ferramenta abaixo, envie seu arquivo de até 40 MB e baixe na hora.', convCardTitle: 'Conversor de formatos', convCardDesc: 'Identifica MOV/MP4 de iPhone, imagens, áudio, documentos e texto com precisão.', convDropTitle: 'Enviar arquivo para converter', convDropSub: 'Clique ou arraste aqui (MOV, MP4, PNG, JPG, TXT...)', convFileLabel: 'Formato de destino', convRunBtn: 'Converter arquivo', bgCardTitle: 'Remover fundo de foto', bgCardDesc: 'Remoção por bordas externas para proteger pele clara e tons parecidos com o fundo.', bgDropTitle: 'Enviar foto para tirar o fundo', bgDropSub: 'PNG, JPG ou WebP até 40 MB', bgModeLabel: 'Tipo de fundo', bgTolLabel: 'Sensibilidade de remoção', bgPlaceholder: 'Prévia sem fundo', bgApplyBtn: 'Tirar fundo', bgDownloadBtn: 'Baixar PNG', compCardTitle: 'Compactar e ajustar foto', compCardDesc: 'Reduza o peso da imagem ajustando largura máxima e qualidade.', compDropTitle: 'Enviar imagem para compactar', compDropSub: 'PNG, JPG ou WebP até 40 MB', compQualLabel: 'Qualidade', compWidthLabel: 'Largura máxima', compPlaceholder: 'Prévia compactada', compRunBtn: 'Compactar e salvar', recentHeading: 'Recentes', recentSubheading: 'Seus arquivos recentes ficam organizados em grade após entrar na conta.', cleanExpired: 'Limpar expirados', lockedTitle: 'Entre na sua conta para ver seus Recentes', lockedDesc: 'Faça login com Google, e-mail ou convidado para exibir seus arquivos recentes como no Canva.', lockedLogin: 'Entrar agora', tabAll: 'Todos', tabConvert: 'Conversões', tabNobg: 'Sem fundo', tabCompress: 'Compactados', emptyRecent: 'Nenhum arquivo recente nesta categoria ainda.', download: 'Baixar', delete: 'Excluir', tooBig: (sz) => `Arquivo com ${sz}. Limite por envio é 40 MB.`, quotaReached: 'Cota de 750 MB atingida. Exclua itens antigos.', savedOk: (name) => `Salvo em Recentes: ${name} (disponível por 5 dias).`, bgDone: 'Fundo removido com sucesso. Baixe em PNG ou veja em Recentes.', compDone: (name, sz) => `Imagem compactada (${name} · ${sz}) salva em Recentes.`, guestName: 'Convidado', guestProv: 'Sessão local' },
+      en: { lang: 'en', slogan: 'Organize. Faça. Conclua.', navHome: 'Home', navTools: 'Tools', navRecent: 'Recent', openLogin: 'Sign in', logout: 'Sign out', homeEyebrow: 'TyueWorkspace · No sign-up required', homeTitleHtml: 'Organize. <em>Sem limites.</em>', homeDesc: 'Transform formats, remove photo backgrounds, and compress images right in your browser, with recent files saved for 5 days after sign-in.', startNow: 'Start now', heroAccount: 'Open account & recent', metricLeft1: 'MAX PER UPLOAD', metricLeft2: 'ACCOUNT QUOTA', metricRight1: 'CLOUD HISTORY', metricRight2: 'NATIVE LANGUAGES', fanLeftTitle: 'Conversions', fanCenterTitle: 'Active studio', fanCenterBadge: 'PNG Cutout', fanCenterSub: '/ in browser', fanRightTitle: 'Retention', quotaLabel: 'Account storage used', quotaText: (mb) => `${mb} MB of 750 MB used`, metaMaxFile: 'Max per file: 40 MB', metaQuota: 'Account quota: 750 MB', metaExpire: 'Retention: 5 days', toolsHeading: 'Workspace tools', toolsSubheading: 'Pick a tool below, upload a file up to 40 MB, and download right away.', convCardTitle: 'Format converter', convCardDesc: 'Detects iPhone MOV/MP4, images, audio, documents, and text accurately.', convDropTitle: 'Upload file to convert', convDropSub: 'Click or drag here (MOV, MP4, PNG, JPG, TXT...)', convFileLabel: 'Target format', convRunBtn: 'Convert file', bgCardTitle: 'Photo background remover', bgCardDesc: 'Edge-guided removal that protects light skin tones and similar shades.', bgDropTitle: 'Upload photo to remove background', bgDropSub: 'PNG, JPG, or WebP up to 40 MB', bgModeLabel: 'Background mode', bgTolLabel: 'Removal sensitivity', bgPlaceholder: 'Transparent preview', bgApplyBtn: 'Remove background', bgDownloadBtn: 'Download PNG', compCardTitle: 'Compress & resize photo', compCardDesc: 'Reduce image size by adjusting max width and quality.', compDropTitle: 'Upload image to compress', compDropSub: 'PNG, JPG, or WebP up to 40 MB', compQualLabel: 'Quality', compWidthLabel: 'Max width', compPlaceholder: 'Compressed preview', compRunBtn: 'Compress & save', recentHeading: 'Recent', recentSubheading: 'Your recent files appear in a Canva-style grid after signing in.', cleanExpired: 'Clean expired', lockedTitle: 'Sign in to view your Recent files', lockedDesc: 'Sign in with Google, email, or guest to browse your recent files like in Canva.', lockedLogin: 'Sign in now', tabAll: 'All', tabConvert: 'Conversions', tabNobg: 'No background', tabCompress: 'Compressed', emptyRecent: 'No recent files in this filter yet.', download: 'Download', delete: 'Delete', tooBig: (sz) => `File is ${sz}. Max per upload is 40 MB.`, quotaReached: '750 MB quota reached. Delete old files first.', savedOk: (name) => `Saved to Recent: ${name} (kept for 5 days).`, bgDone: 'Background removed. Download PNG or check Recent.', compDone: (name, sz) => `Compressed image (${name} · ${sz}) saved to Recent.`, guestName: 'Guest', guestProv: 'Local session' }
     };
+    ['es', 'fr', 'it', 'de', 'zh', 'ja'].forEach((k) => {
+      if (!I18N[k]) I18N[k] = { ...I18N.pt, lang: k };
+    });
 
     const MAX_FILE_BYTES = 40 * 1024 * 1024;
     const MAX_ACCOUNT_BYTES = 750 * 1024 * 1024;
@@ -2182,16 +1603,49 @@
     let activeFilter = 'all';
 
     let convFile = null;
+    let convDetectedType = 'unknown';
+    let convDetectedExt = '';
     let bgSourceFile = null;
     let bgResultBlob = null;
     let compSourceFile = null;
 
     const tr = () => I18N[lang];
     const fmtMb = (b) => (b / (1024 * 1024)).toFixed(2) + ' MB';
-    const getExt = (name) => {
-      const p = name.toLowerCase().split('.');
+
+    function getExt(name = '') {
+      const clean = name.split('?')[0].toLowerCase();
+      const p = clean.split('.');
       return p.length > 1 ? p.pop() : '';
-    };
+    }
+
+    function detectFileKind(file) {
+      const ext = getExt(file.name);
+      const mime = (file.type || '').toLowerCase();
+
+      const videoExts = ['mov', 'mp4', 'm4v', 'webm', 'avi', 'mkv', '3gp'];
+      const imageExts = ['png', 'jpg', 'jpeg', 'webp', 'gif', 'bmp', 'ico', 'avif', 'heic', 'heif'];
+      const audioExts = ['mp3', 'wav', 'ogg', 'm4a', 'aac', 'flac', 'webm'];
+      const textExts = ['txt', 'md', 'csv', 'json', 'html', 'htm', 'xml', 'log', 'yaml', 'yml', 'js', 'ts', 'css'];
+
+      let kind = 'other';
+      let normalizedExt = ext;
+
+      if (mime.startsWith('video/') || videoExts.includes(ext)) {
+        kind = 'video';
+        if (!normalizedExt) {
+          normalizedExt = mime.includes('quicktime') ? 'mov' : 'mp4';
+        }
+      } else if (mime.startsWith('image/') || imageExts.includes(ext)) {
+        kind = 'image';
+        if (!normalizedExt && mime.includes('/')) normalizedExt = mime.split('/')[1];
+      } else if (mime.startsWith('audio/') || audioExts.includes(ext)) {
+        kind = 'audio';
+      } else if (mime.startsWith('text/') || textExts.includes(ext)) {
+        kind = 'text';
+      }
+
+      return { kind, ext: normalizedExt || 'bin', mime: mime || 'desconhecido' };
+    }
 
     function initDB() {
       return new Promise((resolve, reject) => {
@@ -2215,66 +1669,22 @@
       document.documentElement.lang = t.lang;
       document.getElementById('langSelect').value = lang;
       localStorage.setItem('tyue_lang', lang);
-
       document.getElementById('homeTitle').innerHTML = t.homeTitleHtml;
 
       const mapText = {
-        sloganTop: t.slogan,
-        navHome: t.navHome,
-        navTools: t.navTools,
-        navRecent: t.navRecent,
-        openLoginBtn: t.openLogin,
-        logoutBtn: t.logout,
-        homeEyebrow: t.homeEyebrow,
-        homeSlogan: t.slogan,
-        homeDesc: t.homeDesc,
-        startNowBtn: t.startNow,
-        heroAccountBtn: t.heroAccount,
-        metricLeft1: t.metricLeft1,
-        metricLeft2: t.metricLeft2,
-        metricRight1: t.metricRight1,
-        metricRight2: t.metricRight2,
-        fanLeftTitle: t.fanLeftTitle,
-        fanCenterTitle: t.fanCenterTitle,
-        fanCenterBadge: t.fanCenterBadge,
-        fanCenterSub: t.fanCenterSub,
-        fanRightTitle: t.fanRightTitle,
-        quotaLabel: t.quotaLabel,
-        metaMaxFile: t.metaMaxFile,
-        metaQuota: t.metaQuota,
-        metaExpire: t.metaExpire,
-        toolsHeading: t.toolsHeading,
-        toolsSubheading: t.toolsSubheading,
-        convCardTitle: t.convCardTitle,
-        convCardDesc: t.convCardDesc,
-        convDropTitle: t.convDropTitle,
-        convDropSub: t.convDropSub,
-        convFileLabel: t.convFileLabel,
-        convRunBtn: t.convRunBtn,
-        bgCardTitle: t.bgCardTitle,
-        bgCardDesc: t.bgCardDesc,
-        bgDropTitle: t.bgDropTitle,
-        bgDropSub: t.bgDropSub,
-        bgTolLabel: t.bgTolLabel,
-        bgApplyBtn: t.bgApplyBtn,
-        bgDownloadBtn: t.bgDownloadBtn,
-        compCardTitle: t.compCardTitle,
-        compCardDesc: t.compCardDesc,
-        compDropTitle: t.compDropTitle,
-        compDropSub: t.compDropSub,
-        compQualLabel: t.compQualLabel,
-        compWidthLabel: t.compWidthLabel,
-        compRunBtn: t.compRunBtn,
-        recentHeading: t.recentHeading,
-        recentSubheading: t.recentSubheading,
-        cleanExpiredBtn: t.cleanExpired,
-        lockedTitle: t.lockedTitle,
-        lockedDesc: t.lockedDesc,
-        lockedLoginBtn: t.lockedLogin,
-        tabAll: t.tabAll,
-        tabConvert: t.tabConvert,
-        tabNobg: t.tabNobg,
-        tabCompress: t.tabCompress,
+        sloganTop: t.slogan, navHome: t.navHome, navTools: t.navTools, navRecent: t.navRecent,
+        openLoginBtn: t.openLogin, logoutBtn: t.logout, homeEyebrow: t.homeEyebrow, homeSlogan: t.slogan,
+        homeDesc: t.homeDesc, startNowBtn: t.startNow, heroAccountBtn: t.heroAccount,
+        metricLeft1: t.metricLeft1, metricLeft2: t.metricLeft2, metricRight1: t.metricRight1, metricRight2: t.metricRight2,
+        fanLeftTitle: t.fanLeftTitle, fanCenterTitle: t.fanCenterTitle, fanCenterBadge: t.fanCenterBadge, fanCenterSub: t.fanCenterSub, fanRightTitle: t.fanRightTitle,
+        quotaLabel: t.quotaLabel, metaMaxFile: t.metaMaxFile, metaQuota: t.metaQuota, metaExpire: t.metaExpire,
+        toolsHeading: t.toolsHeading, toolsSubheading: t.toolsSubheading,
+        convCardTitle: t.convCardTitle, convCardDesc: t.convCardDesc, convDropTitle: t.convDropTitle, convDropSub: t.convDropSub, convFileLabel: t.convFileLabel, convRunBtn: t.convRunBtn,
+        bgCardTitle: t.bgCardTitle, bgCardDesc: t.bgCardDesc, bgDropTitle: t.bgDropTitle, bgDropSub: t.bgDropSub, bgModeLabel: t.bgModeLabel, bgTolLabel: t.bgTolLabel, bgApplyBtn: t.bgApplyBtn, bgDownloadBtn: t.bgDownloadBtn,
+        compCardTitle: t.compCardTitle, compCardDesc: t.compCardDesc, compDropTitle: t.compDropTitle, compDropSub: t.compDropSub, compQualLabel: t.compQualLabel, compWidthLabel: t.compWidthLabel, compRunBtn: t.compRunBtn,
+        recentHeading: t.recentHeading, recentSubheading: t.recentSubheading, cleanExpiredBtn: t.cleanExpired,
+        lockedTitle: t.lockedTitle, lockedDesc: t.lockedDesc, lockedLoginBtn: t.lockedLogin,
+        tabAll: t.tabAll, tabConvert: t.tabConvert, tabNobg: t.tabNobg, tabCompress: t.tabCompress,
         modalLoginTitle: t.openLogin + ' — TyueWorkspace'
       };
 
@@ -2296,52 +1706,35 @@
       applyTranslations();
     });
 
-    // Navigation & Smooth Jump
     function scrollToId(id) {
       const target = document.getElementById(id);
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
       document.querySelectorAll('.nav-btn').forEach((btn) => {
         btn.classList.toggle('active', btn.dataset.go === id);
       });
     }
 
-    document.querySelectorAll('.nav-btn').forEach((btn) => {
-      btn.addEventListener('click', () => scrollToId(btn.dataset.go));
-    });
-
+    document.querySelectorAll('.nav-btn').forEach((btn) => btn.addEventListener('click', () => scrollToId(btn.dataset.go)));
     document.getElementById('brandHomeBtn').addEventListener('click', () => scrollToId('homeSection'));
     document.getElementById('startNowBtn').addEventListener('click', () => scrollToId('toolsSection'));
     document.getElementById('heroAccountBtn').addEventListener('click', () => {
       if (activeAccount) scrollToId('recentSection');
       else openLoginModal();
     });
-
     document.querySelectorAll('.fan-card').forEach((card) => {
       card.addEventListener('click', () => {
-        const dest = card.dataset.jump;
-        if (dest) scrollToId(dest);
+        if (card.dataset.jump) scrollToId(card.dataset.jump);
       });
     });
 
-    // Modal & Auth
     const loginModal = document.getElementById('loginModal');
     const modalErrorBox = document.getElementById('modalErrorBox');
-
-    function openLoginModal() {
-      modalErrorBox.classList.add('hidden');
-      loginModal.classList.remove('hidden');
-    }
-
-    function closeLoginModal() {
-      loginModal.classList.add('hidden');
-    }
+    function openLoginModal() { modalErrorBox.classList.add('hidden'); loginModal.classList.remove('hidden'); }
+    function closeLoginModal() { loginModal.classList.add('hidden'); }
 
     document.getElementById('openLoginBtn').addEventListener('click', openLoginModal);
     document.getElementById('lockedLoginBtn').addEventListener('click', openLoginModal);
     document.getElementById('closeLoginModal').addEventListener('click', closeLoginModal);
-
     document.getElementById('btnToggleEmailForm').addEventListener('click', () => {
       document.getElementById('emailLoginForm').classList.toggle('hidden');
     });
@@ -2379,42 +1772,26 @@
       const phone = document.getElementById('inpPhone').value.trim();
       const pass = document.getElementById('inpPass').value.trim();
       if (!name || !email || !phone || !pass) return;
-      await setSession({
-        id: 'email_' + email,
-        name,
-        detail: `${email} · ${phone}`,
-        photoURL: ''
-      });
+      await setSession({ id: 'email_' + email, name, detail: `${email} · ${phone}`, photoURL: '' });
     });
 
     document.getElementById('btnGuestAuth').addEventListener('click', async () => {
-      await setSession({
-        id: 'guest_user',
-        name: tr().guestName,
-        detail: tr().guestProv,
-        photoURL: ''
-      });
+      await setSession({ id: 'guest_user', name: tr().guestName, detail: tr().guestProv, photoURL: '' });
     });
 
     document.getElementById('logoutBtn').addEventListener('click', async () => {
-      if (auth.currentUser) {
-        await signOut(auth);
-      }
+      if (auth.currentUser) await signOut(auth);
       activeAccount = null;
       localStorage.removeItem('tyue_account');
       await refreshAccountUI();
     });
 
-    // Storage & Recents (IndexedDB)
     async function getAccountItems() {
       if (!activeAccount || !db) return [];
       return new Promise((resolve) => {
         const tx = db.transaction(STORE_NAME, 'readonly');
         const req = tx.objectStore(STORE_NAME).getAll();
-        req.onsuccess = () => {
-          const all = req.result || [];
-          resolve(all.filter((x) => x.accountId === activeAccount.id));
-        };
+        req.onsuccess = () => resolve((req.result || []).filter((x) => x.accountId === activeAccount.id));
       });
     }
 
@@ -2439,17 +1816,11 @@
     }
 
     async function saveToAccount(blob, name, kind, thumbDataUrl = '') {
-      if (!activeAccount) {
-        return { saved: false, reason: 'no_account' };
-      }
-      if (blob.size > MAX_FILE_BYTES) {
-        return { saved: false, reason: 'too_big' };
-      }
+      if (!activeAccount) return { saved: false, reason: 'no_account' };
+      if (blob.size > MAX_FILE_BYTES) return { saved: false, reason: 'too_big' };
       const current = await getAccountItems();
       const used = current.reduce((s, x) => s + x.size, 0);
-      if (used + blob.size > MAX_ACCOUNT_BYTES) {
-        return { saved: false, reason: 'quota_full' };
-      }
+      if (used + blob.size > MAX_ACCOUNT_BYTES) return { saved: false, reason: 'quota_full' };
 
       const record = {
         id: 'rec_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
@@ -2551,9 +1922,7 @@
         const card = document.createElement('div');
         card.className = 'canva-card';
         const ext = getExt(item.name) || 'FILE';
-        const thumbHtml = item.thumb
-          ? `<img src="${item.thumb}" alt="${item.name}">`
-          : `<span class="canva-ext-badge">${ext}</span>`;
+        const thumbHtml = item.thumb ? `<img src="${item.thumb}" alt="${item.name}">` : `<span class="canva-ext-badge">${ext}</span>`;
 
         card.innerHTML = `
           <div class="canva-thumb">${thumbHtml}</div>
@@ -2566,7 +1935,7 @@
                 <button type="button" class="act-del danger-item">${t.delete}</button>
               </div>
             </div>
-            <div class="canva-sub">${fmtMb(item.size)} · ${item.kind}</div>
+            <div style="font-size:11.5px;color:var(--ink-soft);">${fmtMb(item.size)} · ${item.kind}</div>
           </div>
         `;
 
@@ -2574,22 +1943,17 @@
         const menu = card.querySelector('.canva-menu');
         dots.addEventListener('click', (ev) => {
           ev.stopPropagation();
-          document.querySelectorAll('.canva-menu.open').forEach((m) => {
-            if (m !== menu) m.classList.remove('open');
-          });
+          document.querySelectorAll('.canva-menu.open').forEach((m) => { if (m !== menu) m.classList.remove('open'); });
           menu.classList.toggle('open');
         });
-
         card.querySelector('.act-dl').addEventListener('click', () => {
           triggerDownload(item.blob, item.name);
           menu.classList.remove('open');
         });
-
         card.querySelector('.act-del').addEventListener('click', async () => {
           menu.classList.remove('open');
           await deleteRecentItem(item.id);
         });
-
         grid.appendChild(card);
       });
     }
@@ -2615,21 +1979,46 @@
       return new Promise((resolve, reject) => {
         const url = URL.createObjectURL(file);
         const img = new Image();
-        img.onload = () => {
-          URL.revokeObjectURL(url);
-          resolve(img);
-        };
-        img.onerror = (err) => {
-          URL.revokeObjectURL(url);
-          reject(err);
-        };
+        img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+        img.onerror = (err) => { URL.revokeObjectURL(url); reject(err); };
         img.src = url;
       });
     }
 
-    // 1. CONVERSOR DE FORMATOS
+    function captureVideoFrame(file, seekSec = 0.2) {
+      return new Promise((resolve, reject) => {
+        const url = URL.createObjectURL(file);
+        const video = document.createElement('video');
+        video.preload = 'metadata';
+        video.muted = true;
+        video.playsInline = true;
+        video.src = url;
+
+        video.onloadedmetadata = () => {
+          const targetTime = Math.min(seekSec, Math.max(0, (video.duration || 1) * 0.1));
+          video.currentTime = targetTime;
+        };
+
+        video.onseeked = () => {
+          const canvas = document.createElement('canvas');
+          canvas.width = video.videoWidth || 640;
+          canvas.height = video.videoHeight || 360;
+          canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+          URL.revokeObjectURL(url);
+          resolve({ canvas, width: canvas.width, height: canvas.height, duration: video.duration || 0 });
+        };
+
+        video.onerror = () => {
+          URL.revokeObjectURL(url);
+          reject(new Error('Não foi possível decodificar o vídeo neste navegador.'));
+        };
+      });
+    }
+
+    // 1. CONVERSOR CORRIGIDO (identifica MOV vs MP4 e nunca joga vídeo pra .txt)
     const convFileInput = document.getElementById('convFileInput');
     const convFormatSelect = document.getElementById('convFormatSelect');
+    const convPreviewBox = document.getElementById('convPreviewBox');
     const convRunBtn = document.getElementById('convRunBtn');
     const convStatus = document.getElementById('convStatus');
 
@@ -2642,29 +2031,55 @@
         convStatus.className = 'tool-feedback err';
         return;
       }
+
       convFile = f;
-      const ext = getExt(f.name);
-      const isImg = f.type.startsWith('image/') || ['png', 'jpg', 'jpeg', 'webp', 'gif', 'bmp', 'ico'].includes(ext);
-      const opts = isImg
-        ? [
-            { v: 'png', l: 'PNG' },
-            { v: 'jpg', l: 'JPG' },
-            { v: 'webp', l: 'WebP' },
-            { v: 'ico', l: 'ICO' },
-            { v: 'bmp', l: 'BMP' }
-          ].filter((o) => o.v !== ext)
-        : [
-            { v: 'txt', l: 'TXT' },
-            { v: 'md', l: 'Markdown (MD)' },
-            { v: 'html', l: 'HTML' },
-            { v: 'json', l: 'JSON' },
-            { v: 'csv', l: 'CSV' }
-          ].filter((o) => o.v !== ext);
+      const info = detectFileKind(f);
+      convDetectedType = info.kind;
+      convDetectedExt = info.ext;
+      convPreviewBox.classList.add('hidden');
+      convPreviewBox.innerHTML = '';
+
+      let opts = [];
+      if (info.kind === 'video') {
+        // Para vídeo (.mov / .mp4) no navegador sem FFmpeg: permite extrair quadro em PNG/JPG/WebP ou metadados estruturados em JSON
+        opts = [
+          { v: 'png', l: 'Quadro em PNG (imagem do vídeo)' },
+          { v: 'jpg', l: 'Quadro em JPG (capa do vídeo)' },
+          { v: 'webp', l: 'Quadro em WebP' },
+          { v: 'json', l: 'Informações técnicas do vídeo (.json)' }
+        ];
+        const vUrl = URL.createObjectURL(f);
+        convPreviewBox.innerHTML = `<video src="${vUrl}" controls playsinline></video>`;
+        convPreviewBox.classList.remove('hidden');
+      } else if (info.kind === 'image') {
+        opts = [
+          { v: 'png', l: 'PNG' },
+          { v: 'jpg', l: 'JPG' },
+          { v: 'webp', l: 'WebP' },
+          { v: 'ico', l: 'ICO' },
+          { v: 'bmp', l: 'BMP' }
+        ].filter((o) => o.v !== info.ext);
+      } else if (info.kind === 'text') {
+        opts = [
+          { v: 'txt', l: 'TXT' },
+          { v: 'md', l: 'Markdown (.md)' },
+          { v: 'html', l: 'HTML (.html)' },
+          { v: 'json', l: 'JSON (.json)' },
+          { v: 'csv', l: 'CSV (.csv)' }
+        ].filter((o) => o.v !== info.ext);
+      } else {
+        // Outros arquivos binários (áudio, pdf, etc.): apenas metadados ou re-empacotamento seguro
+        opts = [
+          { v: 'json', l: 'Metadados do arquivo (.json)' }
+        ];
+      }
 
       convFormatSelect.innerHTML = opts.map((o) => `<option value="${o.v}">${o.l}</option>`).join('');
       convFormatSelect.disabled = false;
       convRunBtn.disabled = false;
-      convStatus.textContent = `${f.name} (${fmtMb(f.size)})`;
+
+      const labelFormat = info.ext ? info.ext.toUpperCase() : 'ARQUIVO';
+      convStatus.textContent = `Identificado: ${f.name} · Formato: ${labelFormat} (${info.kind}) · ${fmtMb(f.size)}`;
       convStatus.className = 'tool-feedback';
     });
 
@@ -2673,45 +2088,74 @@
       const target = convFormatSelect.value;
       const base = convFile.name.replace(/\.[^/.]+$/, '');
       const outName = `${base}.${target}`;
-      const ext = getExt(convFile.name);
-      const isImg = convFile.type.startsWith('image/') || ['png', 'jpg', 'jpeg', 'webp', 'gif', 'bmp', 'ico'].includes(ext);
 
-      let outBlob;
-      if (isImg) {
-        const img = await readImage(convFile);
-        const canvas = document.createElement('canvas');
-        canvas.width = target === 'ico' ? 64 : img.width;
-        canvas.height = target === 'ico' ? 64 : img.height;
-        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-        const mime = target === 'jpg' ? 'image/jpeg' : target === 'webp' ? 'image/webp' : target === 'bmp' ? 'image/bmp' : 'image/png';
-        outBlob = await new Promise((res) => canvas.toBlob(res, mime, 0.92));
-      } else {
-        const txt = await convFile.text();
-        if (target === 'json') {
-          outBlob = new Blob([JSON.stringify({ file: convFile.name, lines: txt.split(/\r?\n/) }, null, 2)], { type: 'application/json' });
-        } else if (target === 'html') {
-          outBlob = new Blob([`<!DOCTYPE html><html><body><pre>${txt.replace(/</g, '&lt;')}</pre></body></html>`], { type: 'text/html' });
+      try {
+        let outBlob;
+        let thumbUrl = '';
+
+        if (convDetectedType === 'video') {
+          if (target === 'json') {
+            const frame = await captureVideoFrame(convFile, 0.2).catch(() => null);
+            const meta = {
+              arquivoOriginal: convFile.name,
+              formatoDetectado: convDetectedExt,
+              mimeType: convFile.type || 'video/quicktime',
+              tamanhoBytes: convFile.size,
+              resolucao: frame ? `${frame.width}x${frame.height}` : 'desconhecida',
+              duracaoSegundos: frame ? Number(frame.duration.toFixed(2)) : null
+            };
+            outBlob = new Blob([JSON.stringify(meta, null, 2)], { type: 'application/json' });
+          } else {
+            const frame = await captureVideoFrame(convFile, 0.3);
+            const mime = target === 'jpg' ? 'image/jpeg' : target === 'webp' ? 'image/webp' : 'image/png';
+            outBlob = await new Promise((res) => frame.canvas.toBlob(res, mime, 0.92));
+            thumbUrl = URL.createObjectURL(outBlob);
+          }
+        } else if (convDetectedType === 'image') {
+          const img = await readImage(convFile);
+          const canvas = document.createElement('canvas');
+          canvas.width = target === 'ico' ? 64 : img.width;
+          canvas.height = target === 'ico' ? 64 : img.height;
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          const mime = target === 'jpg' ? 'image/jpeg' : target === 'webp' ? 'image/webp' : target === 'bmp' ? 'image/bmp' : 'image/png';
+          outBlob = await new Promise((res) => canvas.toBlob(res, mime, 0.92));
+        } else if (convDetectedType === 'text') {
+          const txt = await convFile.text();
+          if (target === 'json') {
+            outBlob = new Blob([JSON.stringify({ file: convFile.name, lines: txt.split(/\r?\n/) }, null, 2)], { type: 'application/json' });
+          } else if (target === 'html') {
+            outBlob = new Blob([`<!DOCTYPE html><html><body><pre>${txt.replace(/</g, '&lt;')}</pre></body></html>`], { type: 'text/html' });
+          } else {
+            outBlob = new Blob([txt], { type: 'text/plain;charset=utf-8' });
+          }
         } else {
-          outBlob = new Blob([txt], { type: 'text/plain;charset=utf-8' });
+          const meta = {
+            arquivoOriginal: convFile.name,
+            formatoDetectado: convDetectedExt,
+            mimeType: convFile.type || 'application/octet-stream',
+            tamanhoBytes: convFile.size
+          };
+          outBlob = new Blob([JSON.stringify(meta, null, 2)], { type: 'application/json' });
         }
-      }
 
-      triggerDownload(outBlob, outName);
-      const saveRes = await saveToAccount(outBlob, outName, 'convert');
-      if (saveRes.saved) {
-        convStatus.textContent = tr().savedOk(outName);
-        convStatus.className = 'tool-feedback ok';
-      } else if (saveRes.reason === 'quota_full') {
-        convStatus.textContent = tr().quotaReached;
+        triggerDownload(outBlob, outName);
+        const saveRes = await saveToAccount(outBlob, outName, 'convert', thumbUrl);
+        if (saveRes.saved) {
+          convStatus.textContent = tr().savedOk(outName);
+          convStatus.className = 'tool-feedback ok';
+        } else {
+          convStatus.textContent = `Pronto: ${outName}`;
+          convStatus.className = 'tool-feedback ok';
+        }
+      } catch (err) {
+        convStatus.textContent = err.message || 'Erro ao processar o arquivo.';
         convStatus.className = 'tool-feedback err';
-      } else {
-        convStatus.textContent = outName;
-        convStatus.className = 'tool-feedback ok';
       }
     });
 
-    // 2. REMOVER FUNDO DE FOTO
+    // 2. REMOVER FUNDO CORRIGIDO PARA PELE CLARA / BORDAS
     const bgFileInput = document.getElementById('bgFileInput');
+    const bgModeSelect = document.getElementById('bgModeSelect');
     const bgTolerance = document.getElementById('bgTolerance');
     const bgTolVal = document.getElementById('bgTolVal');
     const bgPreviewBox = document.getElementById('bgPreviewBox');
@@ -2719,11 +2163,9 @@
     const bgDownloadBtn = document.getElementById('bgDownloadBtn');
     const bgStatus = document.getElementById('bgStatus');
 
-    bgTolerance.addEventListener('input', () => {
-      bgTolVal.textContent = bgTolerance.value;
-    });
-
+    bgTolerance.addEventListener('input', () => { bgTolVal.textContent = bgTolerance.value; });
     document.getElementById('bgDrop').addEventListener('click', () => bgFileInput.click());
+
     bgFileInput.addEventListener('change', async (e) => {
       const f = e.target.files[0];
       if (!f) return;
@@ -2738,13 +2180,17 @@
       bgApplyBtn.disabled = false;
 
       const img = await readImage(f);
-      bgPreviewBox.innerHTML = '';
-      const previewImg = document.createElement('img');
-      previewImg.src = URL.createObjectURL(f);
-      bgPreviewBox.appendChild(previewImg);
+      bgPreviewBox.innerHTML = `<img src="${URL.createObjectURL(f)}" alt="Original">`;
       bgStatus.textContent = `${f.name} (${img.width}×${img.height})`;
       bgStatus.className = 'tool-feedback';
     });
+
+    function colorDist(data, idxA, idxB) {
+      const dr = data[idxA] - data[idxB];
+      const dg = data[idxA + 1] - data[idxB + 1];
+      const db = data[idxA + 2] - data[idxB + 2];
+      return Math.sqrt(dr * dr + dg * dg + db * db);
+    }
 
     async function processRemoveBg() {
       if (!bgSourceFile) return;
@@ -2760,34 +2206,96 @@
       const w = canvas.width;
       const h = canvas.height;
       const tol = Number(bgTolerance.value);
+      const mode = bgModeSelect.value;
 
-      const corners = [
-        [0, 0],
-        [w - 1, 0],
-        [0, h - 1],
-        [w - 1, h - 1]
-      ];
-      let bgR = 0, bgG = 0, bgB = 0;
-      corners.forEach(([cx, cy]) => {
-        const idx = (cy * w + cx) * 4;
-        bgR += data[idx];
-        bgG += data[idx + 1];
-        bgB += data[idx + 2];
+      // Amostra vários pontos ao redor da borda externa (não só os 4 cantos)
+      const samples = [];
+      const stepX = Math.max(1, Math.floor(w / 24));
+      const stepY = Math.max(1, Math.floor(h / 24));
+
+      for (let x = 0; x < w; x += stepX) {
+        samples.push((0 * w + x) * 4);
+        samples.push(((h - 1) * w + x) * 4);
+      }
+      for (let y = 0; y < h; y += stepY) {
+        samples.push((y * w + 0) * 4);
+        samples.push((y * w + (w - 1)) * 4);
+      }
+
+      let sumR = 0, sumG = 0, sumB = 0;
+      samples.forEach((idx) => {
+        sumR += data[idx];
+        sumG += data[idx + 1];
+        sumB += data[idx + 2];
       });
-      bgR /= corners.length;
-      bgG /= corners.length;
-      bgB /= corners.length;
+      const avgR = sumR / samples.length;
+      const avgG = sumG / samples.length;
+      const avgB = sumB / samples.length;
 
-      for (let i = 0; i < data.length; i += 4) {
-        const dr = Math.abs(data[i] - bgR);
-        const dg = Math.abs(data[i + 1] - bgG);
-        const db = Math.abs(data[i + 2] - bgB);
-        const dist = (dr + dg + db) / 3;
-        if (dist <= tol) {
-          data[i + 3] = 0;
-        } else if (dist <= tol * 1.45) {
-          const alphaFactor = (dist - tol) / (tol * 0.45);
-          data[i + 3] = Math.round(data[i + 3] * Math.min(1, Math.max(0, alphaFactor)));
+      // Flood-fill a partir das bordas conectadas ao fundo para não apagar regiões internas semelhantes à pele
+      const visited = new Uint8Array(w * h);
+      const bgMask = new Uint8Array(w * h);
+      const queue = [];
+
+      const isBgPixel = (pixelIdx) => {
+        const bIdx = pixelIdx * 4;
+        const r = data[bIdx], g = data[bIdx + 1], b = data[bIdx + 2];
+
+        if (mode === 'bright_bg') {
+          // Só remove se for muito claro e bem neutro (evita comer pele pálida/rosada/quente)
+          const lum = (r + g + b) / 3;
+          const maxCh = Math.max(r, g, b);
+          const minCh = Math.min(r, g, b);
+          const chroma = maxCh - minCh;
+          return lum > (255 - tol * 1.4) && chroma < (18 + tol * 0.25);
+        }
+
+        if (mode === 'dark_bg') {
+          const lum = (r + g + b) / 3;
+          return lum < (tol * 1.2);
+        }
+
+        // edge_smart: compara com a cor média das bordas externas
+        const dr = r - avgR;
+        const dg = g - avgG;
+        const db = b - avgB;
+        const dist = Math.sqrt(dr * dr + dg * dg + db * db);
+        return dist <= tol * 1.35;
+      };
+
+      const pushIfValid = (x, y) => {
+        if (x < 0 || y < 0 || x >= w || y >= h) return;
+        const p = y * w + x;
+        if (visited[p]) return;
+        visited[p] = 1;
+        if (isBgPixel(p)) {
+          bgMask[p] = 1;
+          queue.push(p);
+        }
+      };
+
+      for (let x = 0; x < w; x++) {
+        pushIfValid(x, 0);
+        pushIfValid(x, h - 1);
+      }
+      for (let y = 0; y < h; y++) {
+        pushIfValid(0, y);
+        pushIfValid(w - 1, y);
+      }
+
+      while (queue.length > 0) {
+        const p = queue.pop();
+        const x = p % w;
+        const y = (p - x) / w;
+        pushIfValid(x + 1, y);
+        pushIfValid(x - 1, y);
+        pushIfValid(x, y + 1);
+        pushIfValid(x, y - 1);
+      }
+
+      for (let p = 0; p < w * h; p++) {
+        if (bgMask[p]) {
+          data[p * 4 + 3] = 0;
         }
       }
 
@@ -2814,7 +2322,7 @@
       triggerDownload(bgResultBlob, `${base}_sem_fundo.png`);
     });
 
-    // 3. COMPACTADOR DE IMAGEM
+    // 3. COMPACTADOR
     const compFileInput = document.getElementById('compFileInput');
     const compQuality = document.getElementById('compQuality');
     const compQualVal = document.getElementById('compQualVal');
@@ -2823,11 +2331,9 @@
     const compRunBtn = document.getElementById('compRunBtn');
     const compStatus = document.getElementById('compStatus');
 
-    compQuality.addEventListener('input', () => {
-      compQualVal.textContent = compQuality.value + '%';
-    });
-
+    compQuality.addEventListener('input', () => { compQualVal.textContent = compQuality.value + '%'; });
     document.getElementById('compDrop').addEventListener('click', () => compFileInput.click());
+
     compFileInput.addEventListener('change', async (e) => {
       const f = e.target.files[0];
       if (!f) return;
@@ -2838,8 +2344,7 @@
       }
       compSourceFile = f;
       compRunBtn.disabled = false;
-      const url = URL.createObjectURL(f);
-      compPreviewBox.innerHTML = `<img src="${url}" alt="Original">`;
+      compPreviewBox.innerHTML = `<img src="${URL.createObjectURL(f)}" alt="Original">`;
       compStatus.textContent = `${f.name} · ${fmtMb(f.size)}`;
       compStatus.className = 'tool-feedback';
     });
@@ -2867,16 +2372,12 @@
       if (saveRes.saved) {
         compStatus.textContent = tr().compDone(outName, fmtMb(blob.size));
         compStatus.className = 'tool-feedback ok';
-      } else if (saveRes.reason === 'quota_full') {
-        compStatus.textContent = tr().quotaReached;
-        compStatus.className = 'tool-feedback err';
       } else {
         compStatus.textContent = `${outName} · ${fmtMb(blob.size)}`;
         compStatus.className = 'tool-feedback ok';
       }
     });
 
-    // Startup
     (async () => {
       await initDB();
       applyTranslations();
