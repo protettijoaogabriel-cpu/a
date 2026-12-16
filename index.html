@@ -3,273 +3,234 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TyueConvert — Conversor na Nuvem</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffffff'/%3E%3Cstop offset='100%25' stop-color='%2371717a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%2309090b'/%3E%3Crect x='4' y='4' width='56' height='56' rx='13' fill='url(%23g)'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='26' fill='%2309090b'%3ETC%3C/text%3E%3C/svg%3E">
+  <title>TyueWorkspace — Organize. Faça. Conclua.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2318181b'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='25' fill='%23faf9f6'%3ETW%3C/text%3E%3C/svg%3E">
   <style>
     :root {
-      --bg: #09090b;
-      --surface: #121215;
-      --surface-hover: #18181c;
-      --border: #27272a;
-      --border-strong: #3f3f46;
-      --text: #fafafa;
-      --text-muted: #a1a1aa;
-      --accent: #ffffff;
-      --accent-text: #09090b;
-      --danger: #ef4444;
-      --ok: #22c55e;
-      --radius: 16px;
+      --paper: #faf9f6;
+      --paper-soft: #f2f0ea;
+      --card: #ffffff;
+      --ink: #18181b;
+      --ink-muted: #52525b;
+      --ink-soft: #71717a;
+      --line: #e4e2dc;
+      --line-strong: #d4d0c7;
+      --accent: #18181b;
+      --accent-hover: #27272a;
+      --accent-text: #ffffff;
+      --warm: #eae6dc;
+      --ok: #15803d;
+      --danger: #b91c1c;
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-sm: 0 2px 10px rgba(24, 24, 27, 0.04);
+      --shadow-md: 0 14px 36px rgba(24, 24, 27, 0.08);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
     }
 
     body {
-      background-color: var(--bg);
-      color: var(--text);
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 24px 16px 64px;
       line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-serif-display {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-weight: 400;
+      letter-spacing: -0.02em;
     }
 
     .hidden {
       display: none !important;
     }
 
-    .lang-bar {
-      width: 100%;
-      max-width: 900px;
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(250, 249, 246, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 14px 20px;
       display: flex;
-      justify-content: flex-end;
       align-items: center;
-      gap: 8px;
-      margin-bottom: 12px;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      background: transparent;
+      border: none;
+      color: var(--ink);
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--ink);
+      color: var(--paper);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: -0.03em;
+    }
+
+    .brand-name {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      display: block;
+    }
+
+    .brand-slogan {
+      font-size: 11.5px;
+      color: var(--ink-soft);
+      display: block;
+    }
+
+    .nav-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--paper-soft);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--ink-muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .nav-btn.active {
+      background: var(--card);
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     .lang-select {
-      width: auto;
-      min-width: 165px;
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      color: var(--text);
-      border-radius: 10px;
-      padding: 7px 12px;
-      font-size: 12px;
-      font-weight: 500;
-      cursor: pointer;
-    }
-
-    .login-screen {
-      width: 100%;
-      min-height: calc(100vh - 120px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .login-card {
-      width: 100%;
-      max-width: 410px;
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      border-radius: 22px;
-      padding: 30px 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
-    }
-
-    .login-header {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 10px;
-      margin-bottom: 4px;
-    }
-
-    .logo-mark {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #ffffff 0%, #71717a 100%);
-      color: #09090b;
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 18px;
-      letter-spacing: -0.04em;
-    }
-
-    .logo-mark.small {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      font-size: 15px;
-    }
-
-    .login-header h1 {
-      font-size: 21px;
+      background: var(--card);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      border-radius: var(--radius-sm);
+      padding: 8px 11px;
+      font-size: 12.5px;
       font-weight: 600;
-      letter-spacing: -0.02em;
-    }
-
-    .login-header p {
-      font-size: 13px;
-      color: var(--text-muted);
-    }
-
-    .auth-btn {
-      width: 100%;
-      padding: 12px 16px;
-      border-radius: 12px;
-      background: #18181b;
-      border: 1px solid var(--border-strong);
-      color: var(--text);
-      font-size: 14px;
-      font-weight: 500;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
       cursor: pointer;
-      transition: all 0.18s ease;
-    }
-
-    .auth-btn:hover {
-      background: #222227;
-      border-color: #52525b;
-      transform: translateY(-1px);
-    }
-
-    .auth-icon {
-      width: 19px;
-      height: 19px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .divider {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      color: var(--text-muted);
-      font-size: 12px;
-      margin: 2px 0;
-    }
-
-    .divider::before,
-    .divider::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: var(--border);
-    }
-
-    .email-form {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      background: #16161a;
-      border: 1px solid var(--border);
-      padding: 14px;
-      border-radius: 14px;
-    }
-
-    .input-dark {
-      width: 100%;
-      background: #0e0e11;
-      border: 1px solid var(--border-strong);
-      color: var(--text);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 13px;
       outline: none;
     }
 
-    .input-dark:focus {
-      border-color: var(--accent);
-    }
-
-    .login-note {
-      font-size: 12px;
-      color: var(--text-muted);
-      text-align: center;
-      margin-top: 2px;
-    }
-
-    .login-error {
-      font-size: 12px;
-      color: #fca5a5;
-      background: rgba(239, 68, 68, 0.12);
-      border: 1px solid rgba(239, 68, 68, 0.35);
-      padding: 10px 12px;
-      border-radius: 10px;
-      text-align: center;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 900px;
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-    }
-
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 16px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .brand-title h1 {
-      font-size: 18px;
+    button {
+      font-family: inherit;
+      font-size: 13px;
       font-weight: 600;
-      letter-spacing: -0.02em;
+      border-radius: var(--radius-sm);
+      border: none;
+      cursor: pointer;
+      transition: all 0.16s ease;
     }
 
-    .brand-title p {
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-text);
+      padding: 10px 18px;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: var(--card);
+      color: var(--ink);
+      border: 1px solid var(--line-strong);
+      padding: 9px 15px;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--paper-soft);
+    }
+
+    .btn-subtle {
+      background: var(--paper-soft);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      padding: 8px 13px;
+    }
+
+    .btn-subtle:hover {
+      background: var(--warm);
+    }
+
+    .btn-danger-ghost {
+      background: transparent;
+      color: var(--danger);
+      border: 1px solid rgba(185, 28, 28, 0.25);
+      padding: 7px 12px;
       font-size: 12px;
-      color: var(--text-muted);
     }
 
-    .user-area {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
+    .btn-danger-ghost:hover {
+      background: rgba(185, 28, 28, 0.07);
     }
 
-    .badge-user {
+    .user-chip {
       display: flex;
       align-items: center;
       gap: 8px;
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: var(--card);
+      border: 1px solid var(--line-strong);
       padding: 5px 12px;
       border-radius: 999px;
-      font-size: 13px;
-      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
     }
 
     .user-avatar {
@@ -279,74 +240,212 @@
       object-fit: cover;
     }
 
-    .dot {
+    .status-dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
       background: var(--ok);
     }
 
-    button {
-      cursor: pointer;
-      border: none;
-      font-size: 13px;
-      font-weight: 500;
-      border-radius: 10px;
-      padding: 9px 14px;
-      transition: all 0.18s ease;
+    /* Main Layout */
+    .main-wrap {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 32px 20px 84px;
+      display: flex;
+      flex-direction: column;
+      gap: 44px;
     }
 
-    .btn-primary {
-      background: var(--accent);
-      color: var(--accent-text);
+    /* Hero Home */
+    .hero-section {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 40px 36px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    @media (max-width: 900px) {
+      .hero-section {
+        grid-template-columns: 1fr;
+        padding: 28px 22px;
+      }
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
       font-weight: 600;
+      color: var(--ink-muted);
+      background: var(--paper-soft);
+      border: 1px solid var(--line);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
     }
 
-    .btn-primary:hover {
-      opacity: 0.9;
+    .hero-title {
+      font-size: clamp(42px, 6vw, 68px);
+      line-height: 1.02;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .hero-slogan-inline {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-desc {
+      font-size: 15px;
+      color: var(--ink-muted);
+      max-width: 520px;
+      margin-bottom: 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-cta {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 13px 24px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .btn-cta:hover {
+      background: #27272a;
       transform: translateY(-1px);
     }
 
-    .btn-primary:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-      transform: none;
+    /* Editorial Preview Card (inspirado na estética limpa da referência) */
+    .editorial-preview {
+      background: var(--paper-soft);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
     }
 
-    .btn-ghost {
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
+    .preview-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      color: var(--ink-soft);
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 10px;
     }
 
-    .btn-ghost:hover {
-      background: var(--surface-hover);
-      border-color: var(--border-strong);
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
     }
 
-    .btn-danger {
-      background: transparent;
-      color: var(--danger);
-      border: 1px solid rgba(239, 68, 68, 0.3);
-      padding: 7px 11px;
+    .preview-tile {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .preview-tile:hover {
+      border-color: var(--ink);
+      transform: translateY(-2px);
+    }
+
+    .preview-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--paper-soft);
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .preview-tile strong {
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+
+    .preview-tile span {
+      font-size: 11.5px;
+      color: var(--ink-soft);
+    }
+
+    .preview-footer-note {
       font-size: 12px;
+      color: var(--ink-muted);
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 10px 14px;
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
     }
 
-    .btn-danger:hover {
-      background: rgba(239, 68, 68, 0.12);
+    /* Section Headers */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
     }
 
-    .quota-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
+    .section-head h2 {
+      font-size: clamp(28px, 3.6vw, 40px);
+      line-height: 1.08;
+    }
+
+    .section-head p {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      max-width: 520px;
+    }
+
+    /* Quota Strip */
+    .quota-strip {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
       padding: 16px 20px;
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
 
-    .quota-top {
+    .quota-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -355,394 +454,769 @@
       gap: 8px;
     }
 
-    .quota-top span {
-      color: var(--text-muted);
-    }
-
-    .quota-top strong {
-      color: var(--text);
-      font-weight: 600;
-    }
-
-    .progress-track {
-      width: 100%;
-      height: 6px;
-      background: #1f1f23;
+    .quota-track {
+      height: 7px;
+      background: var(--paper-soft);
       border-radius: 999px;
       overflow: hidden;
+      border: 1px solid var(--line);
     }
 
-    .progress-fill {
+    .quota-fill {
       height: 100%;
       width: 0%;
-      background: #fafafa;
-      border-radius: 999px;
-      transition: width 0.3s ease;
+      background: var(--ink);
+      transition: width 0.25s ease;
     }
 
-    .quota-rules {
+    .quota-meta {
       display: flex;
-      gap: 16px;
+      gap: 18px;
       flex-wrap: wrap;
       font-size: 12px;
-      color: var(--text-muted);
+      color: var(--ink-soft);
     }
 
-    .converter-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-
-    .dropzone {
-      border: 1.5px dashed var(--border-strong);
-      border-radius: 14px;
-      padding: 36px 20px;
-      text-align: center;
-      background: rgba(255, 255, 255, 0.01);
-      transition: all 0.2s ease;
-      cursor: pointer;
-    }
-
-    .dropzone:hover, .dropzone.dragover {
-      border-color: var(--accent);
-      background: rgba(255, 255, 255, 0.03);
-    }
-
-    .dropzone-icon {
-      font-size: 28px;
-      margin-bottom: 10px;
-      display: block;
-      color: var(--text-muted);
-    }
-
-    .dropzone h2 {
-      font-size: 16px;
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-
-    .dropzone p {
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-bottom: 16px;
-    }
-
-    .category-pills {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 6px;
-      margin-bottom: 16px;
-    }
-
-    .pill-tag {
-      font-size: 11px;
-      color: var(--text-muted);
-      background: #18181b;
-      border: 1px solid var(--border);
-      padding: 3px 9px;
-      border-radius: 999px;
-    }
-
-    .controls-row {
+    /* Tools Grid */
+    .tools-grid {
       display: grid;
-      grid-template-columns: 1fr 1.2fr auto;
-      gap: 12px;
-      align-items: end;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      align-items: start;
     }
 
-    @media (max-width: 720px) {
-      .controls-row {
+    @media (max-width: 1020px) {
+      .tools-grid {
         grid-template-columns: 1fr;
       }
     }
 
-    .field {
+    .tool-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tool-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tool-top h3 {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .tool-tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      background: var(--paper-soft);
+      border: 1px solid var(--line);
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .tool-desc {
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .drop-area {
+      border: 1.5px dashed var(--line-strong);
+      background: var(--paper);
+      border-radius: var(--radius-md);
+      padding: 20px 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .drop-area:hover, .drop-area.dragover {
+      border-color: var(--ink);
+      background: var(--paper-soft);
+    }
+
+    .drop-area strong {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 3px;
+    }
+
+    .drop-area span {
+      font-size: 11.5px;
+      color: var(--ink-soft);
+    }
+
+    .field-group {
       display: flex;
       flex-direction: column;
       gap: 6px;
     }
 
-    .field label {
+    .field-group label {
       font-size: 12px;
-      color: var(--text-muted);
-      font-weight: 500;
+      font-weight: 600;
+      color: var(--ink-muted);
     }
 
-    select, .file-pill {
-      background: #18181b;
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 13px;
-      outline: none;
+    select.field-control, input[type="range"].field-range {
       width: 100%;
     }
 
-    select:focus {
-      border-color: var(--border-strong);
-    }
-
-    .file-pill {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      color: var(--text-muted);
-    }
-
-    .file-pill.active {
-      color: var(--text);
-    }
-
-    .status-bar {
+    select.field-control {
+      background: var(--paper);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
       font-size: 13px;
-      padding: 12px 14px;
-      border-radius: 10px;
-      background: #18181b;
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      display: none;
+      outline: none;
     }
 
-    .status-bar.visible {
-      display: block;
-    }
-
-    .status-bar.error {
-      border-color: rgba(239, 68, 68, 0.4);
-      color: #fca5a5;
-    }
-
-    .status-bar.success {
-      border-color: rgba(34, 197, 94, 0.4);
-      color: #86efac;
-    }
-
-    .recent-section {
+    .range-row {
       display: flex;
-      flex-direction: column;
-      gap: 14px;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--ink-soft);
     }
 
-    .recent-header {
+    .checkerboard {
+      background-image:
+        linear-gradient(45deg, #e5e5e5 25%, transparent 25%),
+        linear-gradient(-45deg, #e5e5e5 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #e5e5e5 75%),
+        linear-gradient(-45deg, transparent 75%, #e5e5e5 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 150px;
+    }
+
+    .checkerboard img, .preview-box img {
+      max-width: 100%;
+      max-height: 165px;
+      border-radius: 8px;
+      object-fit: contain;
+    }
+
+    .preview-box {
+      background: var(--paper-soft);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 150px;
+    }
+
+    .tool-feedback {
+      font-size: 12.5px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--paper-soft);
+      border: 1px solid var(--line);
+      color: var(--ink-muted);
+    }
+
+    .tool-feedback.ok {
+      border-color: rgba(21, 128, 61, 0.35);
+      color: var(--ok);
+      background: rgba(21, 128, 61, 0.06);
+    }
+
+    .tool-feedback.err {
+      border-color: rgba(185, 28, 28, 0.35);
+      color: var(--danger);
+      background: rgba(185, 28, 28, 0.06);
+    }
+
+    /* Canva-style Recent Designs Section */
+    .recent-locked-banner {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-    }
-
-    .recent-header h3 {
-      font-size: 15px;
-      font-weight: 600;
-    }
-
-    .recent-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .recent-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
+      gap: 18px;
       flex-wrap: wrap;
     }
 
-    .item-info {
+    .canva-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .filter-tab {
+      background: var(--card);
+      border: 1px solid var(--line);
+      color: var(--ink-muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-tab.active {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+
+    .canva-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    @media (max-width: 1040px) {
+      .canva-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .canva-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .canva-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      gap: 3px;
-      min-width: 200px;
+      transition: all 0.16s ease;
+      box-shadow: var(--shadow-sm);
     }
 
-    .item-name {
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--text);
-      word-break: break-all;
+    .canva-card:hover {
+      border-color: var(--line-strong);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
     }
 
-    .item-meta {
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    .item-actions {
+    .canva-thumb {
+      height: 132px;
+      background: var(--paper-soft);
+      border-bottom: 1px solid var(--line);
       display: flex;
       align-items: center;
-      gap: 8px;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
     }
 
-    .empty-state {
-      text-align: center;
-      padding: 32px 16px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      color: var(--text-muted);
+    .canva-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .canva-ext-badge {
+      background: var(--card);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      font-weight: 700;
       font-size: 13px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .canva-body {
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .canva-title-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 6px;
+      position: relative;
+    }
+
+    .canva-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      word-break: break-word;
+      line-height: 1.35;
+    }
+
+    .dots-btn {
+      background: transparent;
+      border: none;
+      color: var(--ink-muted);
+      padding: 2px 7px;
+      border-radius: 8px;
+      font-size: 15px;
+      line-height: 1;
+    }
+
+    .dots-btn:hover {
+      background: var(--paper-soft);
+      color: var(--ink);
+    }
+
+    .canva-menu {
+      position: absolute;
+      right: 0;
+      top: 24px;
+      z-index: 15;
+      background: var(--card);
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      box-shadow: var(--shadow-md);
+      padding: 4px;
+      display: none;
+      flex-direction: column;
+      min-width: 132px;
+    }
+
+    .canva-menu.open {
+      display: flex;
+    }
+
+    .canva-menu button {
+      background: transparent;
+      text-align: left;
+      padding: 7px 10px;
+      font-size: 12px;
+      border-radius: 7px;
+      color: var(--ink);
+    }
+
+    .canva-menu button:hover {
+      background: var(--paper-soft);
+    }
+
+    .canva-menu button.danger-item {
+      color: var(--danger);
+    }
+
+    .canva-sub {
+      font-size: 11.5px;
+      color: var(--ink-soft);
+    }
+
+    /* Login Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(24, 24, 27, 0.45);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card);
+      border: 1px solid var(--line-strong);
+      border-radius: 22px;
+      padding: 26px 22px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      right: 16px;
+      top: 14px;
+      background: var(--paper-soft);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-size: 15px;
+      display: grid;
+      place-items: center;
+    }
+
+    .auth-option-btn {
+      width: 100%;
+      background: var(--paper);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      padding: 11px 14px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .auth-option-btn:hover {
+      background: var(--paper-soft);
+    }
+
+    .email-box {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 12px;
+      border-radius: 14px;
+    }
+
+    .input-light {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .input-light:focus {
+      border-color: var(--ink);
+    }
+
+    .modal-error {
+      font-size: 12px;
+      color: var(--danger);
+      background: rgba(185, 28, 28, 0.08);
+      border: 1px solid rgba(185, 28, 28, 0.25);
+      padding: 9px 11px;
+      border-radius: 10px;
+      text-align: center;
     }
   </style>
 </head>
 <body>
 
-  <div class="lang-bar">
-    <select id="langSelect" class="lang-select" aria-label="Idioma">
-      <option value="pt">Português (BR)</option>
-      <option value="en">English</option>
-      <option value="es">Español</option>
-      <option value="fr">Français</option>
-      <option value="it">Italiano</option>
-      <option value="de">Deutsch</option>
-      <option value="zh">中文 (Mandarim)</option>
-      <option value="ja">日本語</option>
-    </select>
-  </div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button type="button" class="brand-link" id="brandHomeBtn">
+        <div class="brand-mark">TW</div>
+        <div>
+          <span class="brand-name">TyueWorkspace</span>
+          <span class="brand-slogan" id="sloganTop">Organize. Faça. Conclua.</span>
+        </div>
+      </button>
 
-  <section class="login-screen" id="loginScreen">
-    <div class="login-card">
-      <div class="login-header">
-        <div class="logo-mark">TC</div>
-        <h1 id="loginTitle">Entrar no TyueConvert</h1>
-        <p id="loginSubtitle">Acesse sua nuvem para salvar conversões por 5 dias com até 750 MB de espaço</p>
+      <nav class="nav-pills" aria-label="Navegação">
+        <button type="button" class="nav-btn active" data-go="homeSection" id="navHome">Home</button>
+        <button type="button" class="nav-btn" data-go="toolsSection" id="navTools">Ferramentas</button>
+        <button type="button" class="nav-btn" data-go="recentSection" id="navRecent">Recentes</button>
+      </nav>
+
+      <div class="topbar-right">
+        <select id="langSelect" class="lang-select" aria-label="Idioma">
+          <option value="pt">Português (BR)</option>
+          <option value="en">English</option>
+          <option value="es">Español</option>
+          <option value="fr">Français</option>
+          <option value="it">Italiano</option>
+          <option value="de">Deutsch</option>
+          <option value="zh">中文 (Mandarim)</option>
+          <option value="ja">日本語</option>
+        </select>
+
+        <div class="user-chip hidden" id="loggedChip">
+          <img id="userAvatar" class="user-avatar hidden" alt="Avatar">
+          <span class="status-dot" id="userDot"></span>
+          <span id="userChipLabel">Conta</span>
+          <button type="button" class="btn-danger-ghost" id="logoutBtn">Sair</button>
+        </div>
+
+        <button type="button" class="btn-secondary" id="openLoginBtn">Entrar</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+
+    <!-- HOME -->
+    <section class="hero-section" id="homeSection">
+      <div>
+        <div class="hero-eyebrow" id="homeEyebrow">Workspace criativo · Até 40 MB por arquivo · 750 MB na conta</div>
+        <h1 class="hero-title font-serif-display" id="homeTitle">Seu estúdio rápido para arquivos e imagens.</h1>
+        <p class="hero-slogan-inline" id="homeSlogan">Organize. Faça. Conclua.</p>
+        <p class="hero-desc" id="homeDesc">
+          Comece direto sem cadastro: converta formatos, remova o fundo de fotos e compacte imagens no navegador com histórico salvo por 5 dias ao entrar na sua conta.
+        </p>
+        <div class="hero-actions">
+          <button type="button" class="btn-cta" id="startNowBtn">Comece agora</button>
+          <button type="button" class="btn-secondary" id="heroAccountBtn">Acessar conta e recentes</button>
+        </div>
       </div>
 
-      <button type="button" class="auth-btn" id="btnLoginGoogle">
-        <span class="auth-icon">
-          <svg viewBox="0 0 24 24" width="18" height="18">
-            <path fill="#EA4335" d="M12 5c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 1.09 14.97 0 12 0 7.31 0 3.25 2.69 1.28 6.61l3.67 2.84C5.82 6.86 8.66 5 12 5z"/>
-            <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
-            <path fill="#FBBC05" d="M4.95 14.55c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.53H1.28C.47 9.14 0 10.97 0 12.91s.47 3.77 1.28 5.38l3.67-2.84z"/>
-            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.34 0-6.18-1.86-7.05-4.45l-3.67 2.84C3.25 21.31 7.31 24 12 24z"/>
-          </svg>
-        </span>
-        <span id="btnGoogleText">Continuar com Google</span>
+      <div class="editorial-preview">
+        <div class="preview-topbar">
+          <span>TyueWorkspace</span>
+          <span id="previewTag">Fluxo direto</span>
+        </div>
+        <div class="preview-grid">
+          <div class="preview-tile" data-jump="converterCard">
+            <div class="preview-badge">⇄</div>
+            <strong id="tileConvTitle">Conversor</strong>
+            <span id="tileConvSub">Mídia, imagens, docs e fontes</span>
+          </div>
+          <div class="preview-tile" data-jump="bgCard">
+            <div class="preview-badge">✦</div>
+            <strong id="tileBgTitle">Tirar fundo</strong>
+            <span id="tileBgSub">Recorte rápido em PNG</span>
+          </div>
+          <div class="preview-tile" data-jump="compressCard">
+            <div class="preview-badge">⤢</div>
+            <strong id="tileCompTitle">Compactar foto</strong>
+            <span id="tileCompSub">Ajuste de tamanho e peso</span>
+          </div>
+          <div class="preview-tile" data-jump="recentSection">
+            <div class="preview-badge">◫</div>
+            <strong id="tileRecentTitle">Recentes</strong>
+            <span id="tileRecentSub">Grade estilo Canva após login</span>
+          </div>
+        </div>
+        <div class="preview-footer-note">
+          <span id="previewNoteText">Cota de 750 MB · Expira em 5 dias</span>
+          <strong id="previewReadyBadge">Pronto</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUOTA BAR -->
+    <section class="quota-strip" id="quotaSection">
+      <div class="quota-row">
+        <span id="quotaLabel">Espaço usado na conta</span>
+        <strong id="quotaText"><span id="usedMbVal">0.00</span> MB de 750 MB usados</strong>
+      </div>
+      <div class="quota-track">
+        <div class="quota-fill" id="quotaFill"></div>
+      </div>
+      <div class="quota-meta">
+        <span id="metaMaxFile">Máximo por arquivo: 40 MB</span>
+        <span id="metaQuota">Cota da conta: 750 MB</span>
+        <span id="metaExpire">Validade: 5 dias</span>
+      </div>
+    </section>
+
+    <!-- TOOLS -->
+    <section id="toolsSection">
+      <div class="section-head">
+        <div>
+          <h2 class="font-serif-display" id="toolsHeading">Ferramentas do workspace</h2>
+          <p id="toolsSubheading">Escolha uma ferramenta abaixo, envie seu arquivo de até 40 MB e baixe na hora.</p>
+        </div>
+      </div>
+
+      <div class="tools-grid">
+
+        <!-- 1. CONVERSOR -->
+        <article class="tool-card" id="converterCard">
+          <div class="tool-top">
+            <h3 id="convCardTitle">Conversor de formatos</h3>
+            <span class="tool-tag">40 MB máx</span>
+          </div>
+          <p class="tool-desc" id="convCardDesc">Converta imagens, ícones ICO, áudio, vídeo, documentos e fontes.</p>
+
+          <div class="drop-area" id="convDrop">
+            <strong id="convDropTitle">Enviar arquivo para converter</strong>
+            <span id="convDropSub">Clique ou arraste aqui</span>
+            <input type="file" id="convFileInput" hidden>
+          </div>
+
+          <div class="field-group">
+            <label id="convFileLabel">Arquivo</label>
+            <select id="convFormatSelect" class="field-control" disabled>
+              <option value="">Envie um arquivo primeiro</option>
+            </select>
+          </div>
+
+          <button type="button" class="btn-primary" id="convRunBtn" disabled>Converter arquivo</button>
+          <div class="tool-feedback" id="convStatus">Aguardando arquivo.</div>
+        </article>
+
+        <!-- 2. REMOVER FUNDO DE FOTO -->
+        <article class="tool-card" id="bgCard">
+          <div class="tool-top">
+            <h3 id="bgCardTitle">Remover fundo de foto</h3>
+            <span class="tool-tag">PNG</span>
+          </div>
+          <p class="tool-desc" id="bgCardDesc">Envie uma foto e remova o fundo com prévia transparente antes de baixar.</p>
+
+          <div class="drop-area" id="bgDrop">
+            <strong id="bgDropTitle">Enviar foto para tirar o fundo</strong>
+            <span id="bgDropSub">PNG, JPG ou WebP até 40 MB</span>
+            <input type="file" id="bgFileInput" accept="image/*" hidden>
+          </div>
+
+          <div class="field-group">
+            <div class="range-row">
+              <label for="bgTolerance" id="bgTolLabel">Sensibilidade de remoção</label>
+              <span id="bgTolVal">38</span>
+            </div>
+            <input type="range" id="bgTolerance" class="field-range" min="10" max="110" value="38">
+          </div>
+
+          <div class="checkerboard" id="bgPreviewBox">
+            <span style="font-size:12px;color:var(--ink-soft);" id="bgPlaceholder">Prévia sem fundo</span>
+          </div>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn-primary" id="bgApplyBtn" disabled style="flex:1;">Tirar fundo</button>
+            <button type="button" class="btn-secondary" id="bgDownloadBtn" disabled>Baixar PNG</button>
+          </div>
+          <div class="tool-feedback" id="bgStatus">Envie uma foto para começar.</div>
+        </article>
+
+        <!-- 3. COMPACTADOR DE IMAGEM -->
+        <article class="tool-card" id="compressCard">
+          <div class="tool-top">
+            <h3 id="compCardTitle">Compactar e ajustar foto</h3>
+            <span class="tool-tag">JPG / WebP</span>
+          </div>
+          <p class="tool-desc" id="compCardDesc">Reduza o peso da imagem ajustando largura máxima e qualidade.</p>
+
+          <div class="drop-area" id="compDrop">
+            <strong id="compDropTitle">Enviar imagem para compactar</strong>
+            <span id="compDropSub">PNG, JPG ou WebP até 40 MB</span>
+            <input type="file" id="compFileInput" accept="image/*" hidden>
+          </div>
+
+          <div class="field-group">
+            <div class="range-row">
+              <label for="compQuality" id="compQualLabel">Qualidade</label>
+              <span id="compQualVal">80%</span>
+            </div>
+            <input type="range" id="compQuality" class="field-range" min="25" max="98" value="80">
+          </div>
+
+          <div class="field-group">
+            <label for="compMaxWidth" id="compWidthLabel">Largura máxima</label>
+            <select id="compMaxWidth" class="field-control">
+              <option value="1920">1920 px (Full HD)</option>
+              <option value="1280" selected>1280 px (HD)</option>
+              <option value="800">800 px (Web leve)</option>
+              <option value="512">512 px (Miniatura)</option>
+            </select>
+          </div>
+
+          <div class="preview-box" id="compPreviewBox">
+            <span style="font-size:12px;color:var(--ink-soft);" id="compPlaceholder">Prévia compactada</span>
+          </div>
+
+          <button type="button" class="btn-primary" id="compRunBtn" disabled>Compactar e salvar</button>
+          <div class="tool-feedback" id="compStatus">Envie uma imagem para compactar.</div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- RECENTES ESTILO CANVA (VISÍVEL APÓS LOGIN) -->
+    <section id="recentSection">
+      <div class="section-head">
+        <div>
+          <h2 class="font-serif-display" id="recentHeading">Recentes</h2>
+          <p id="recentSubheading">Seus arquivos recentes ficam organizados em grade após entrar na conta.</p>
+        </div>
+        <button type="button" class="btn-subtle hidden" id="cleanExpiredBtn">Limpar expirados</button>
+      </div>
+
+      <div class="recent-locked-banner" id="recentLockedBox">
+        <div>
+          <strong style="display:block;font-size:15px;margin-bottom:3px;" id="lockedTitle">Entre na sua conta para ver seus Recentes</strong>
+          <span style="font-size:13px;color:var(--ink-muted);" id="lockedDesc">Faça login com Google, e-mail ou convidado para exibir seus arquivos recentes como no Canva.</span>
+        </div>
+        <button type="button" class="btn-primary" id="lockedLoginBtn">Entrar agora</button>
+      </div>
+
+      <div id="recentUnlockedArea" class="hidden">
+        <div class="canva-tabs" id="recentTabs">
+          <button type="button" class="filter-tab active" data-filter="all" id="tabAll">Todos</button>
+          <button type="button" class="filter-tab" data-filter="convert" id="tabConvert">Conversões</button>
+          <button type="button" class="filter-tab" data-filter="nobg" id="tabNobg">Sem fundo</button>
+          <button type="button" class="filter-tab" data-filter="compress" id="tabCompress">Compactados</button>
+        </div>
+
+        <div class="canva-grid" id="canvaRecentGrid"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- LOGIN MODAL -->
+  <div class="modal-backdrop hidden" id="loginModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="closeLoginModal" aria-label="Fechar">✕</button>
+
+      <div style="text-align:center;margin-bottom:4px;">
+        <div class="brand-mark" style="margin:0 auto 10px;">TW</div>
+        <h3 style="font-size:19px;font-weight:700;" id="modalLoginTitle">Entrar no TyueWorkspace</h3>
+        <p style="font-size:12.5px;color:var(--ink-muted);" id="modalLoginSub">Organize. Faça. Conclua. · 750 MB · 5 dias</p>
+      </div>
+
+      <button type="button" class="auth-option-btn" id="btnGoogleAuth">
+        <svg viewBox="0 0 24 24" width="17" height="17">
+          <path fill="#EA4335" d="M12 5c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 1.09 14.97 0 12 0 7.31 0 3.25 2.69 1.28 6.61l3.67 2.84C5.82 6.86 8.66 5 12 5z"/>
+          <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+          <path fill="#FBBC05" d="M4.95 14.55c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.53H1.28C.47 9.14 0 10.97 0 12.91s.47 3.77 1.28 5.38l3.67-2.84z"/>
+          <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.34 0-6.18-1.86-7.05-4.45l-3.67 2.84C3.25 21.31 7.31 24 12 24z"/>
+        </svg>
+        <span id="modalGoogleLabel">Continuar com Google</span>
       </button>
 
-      <button type="button" class="auth-btn" id="btnToggleEmail">
-        <span class="auth-icon">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fafafa" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="2" y="4" width="20" height="16" rx="3"/>
-            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
-          </svg>
-        </span>
-        <span id="btnEmailToggleText">Continuar com E-mail</span>
+      <button type="button" class="auth-option-btn" id="btnToggleEmailForm">
+        <span id="modalEmailLabel">Continuar com E-mail</span>
       </button>
 
-      <form class="email-form hidden" id="emailForm">
-        <input type="text" id="emailNameInput" class="input-dark" placeholder="Seu nome ou apelido" required>
-        <input type="email" id="emailAddrInput" class="input-dark" placeholder="seuemail@exemplo.com" required>
-        <input type="tel" id="emailPhoneInput" class="input-dark" placeholder="Seu número de celular" required>
-        <input type="password" id="emailPassInput" class="input-dark" placeholder="Sua senha" required>
-        <button type="submit" class="btn-primary" id="btnEmailSubmitText">Entrar na conta de e-mail</button>
+      <form class="email-box hidden" id="emailLoginForm">
+        <input type="text" id="inpName" class="input-light" placeholder="Seu nome ou apelido" required>
+        <input type="email" id="inpEmail" class="input-light" placeholder="seuemail@exemplo.com" required>
+        <input type="tel" id="inpPhone" class="input-light" placeholder="Seu número de celular" required>
+        <input type="password" id="inpPass" class="input-light" placeholder="Sua senha" required>
+        <button type="submit" class="btn-primary" id="modalEmailSubmit">Entrar na conta</button>
       </form>
 
-      <div class="divider" id="dividerText">ou acesse sem cadastro</div>
-
-      <button type="button" class="auth-btn" id="btnLoginGuest">
-        <span class="auth-icon">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#a1a1aa" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="8" r="4"/>
-            <path d="M5 20a7 7 0 0 1 14 0"/>
-          </svg>
-        </span>
-        <span id="btnGuestText">Entrar como Convidado</span>
+      <button type="button" class="auth-option-btn" id="btnGuestAuth">
+        <span id="modalGuestLabel">Entrar como Convidado</span>
       </button>
 
-      <div class="login-error hidden" id="loginErrorBox"></div>
-
-      <p class="login-note" id="loginNoteText">Limite de 40 MB por arquivo · 750 MB na conta · Expira em 5 dias</p>
+      <div class="modal-error hidden" id="modalErrorBox"></div>
     </div>
-  </section>
-
-  <div class="container hidden" id="appContainer">
-    <header>
-      <div class="brand">
-        <div class="logo-mark small">TC</div>
-        <div class="brand-title">
-          <h1>TyueConvert</h1>
-          <p id="appSubtitle">Conversão profunda de mídia, ícones, documentos e fontes</p>
-        </div>
-      </div>
-
-      <div class="user-area">
-        <div class="badge-user">
-          <img id="userAvatar" class="user-avatar hidden" alt="Foto">
-          <span class="dot" id="userDot"></span>
-          <span id="userLabel">Conta</span>
-        </div>
-        <button type="button" class="btn-danger" id="logoutBtn">Sair da conta</button>
-      </div>
-    </header>
-
-    <section class="quota-card">
-      <div class="quota-top">
-        <span id="storageLabel">Armazenamento na conta</span>
-        <strong id="quotaSummary"><span id="usedMb">0.00</span> MB de 750 MB usados</strong>
-      </div>
-      <div class="progress-track">
-        <div class="progress-fill" id="quotaFill"></div>
-      </div>
-      <div class="quota-rules">
-        <span id="rulePerFile">Limite por envio: 40 MB</span>
-        <span id="ruleTotalQuota">Cota vitalícia da conta: 750 MB</span>
-        <span id="ruleExpiry">Exclusão automática após 5 dias</span>
-      </div>
-    </section>
-
-    <main class="converter-box">
-      <div class="dropzone" id="dropzone">
-        <span class="dropzone-icon">↑</span>
-        <h2 id="dropTitle">Importar arquivo para conversão</h2>
-        <p id="dropDesc">Selecione mídia, imagem, GIF, documento, planilha, código ou fonte até 40 MB</p>
-        <div class="category-pills">
-          <span class="pill-tag" id="pillVideo">Vídeo: MP4 · WebM · MOV · MKV · AVI · FLV · WMV · 3GP</span>
-          <span class="pill-tag" id="pillAudio">Áudio: MP3 · WAV · OGG · FLAC · AAC · M4A · OPUS · AIFF</span>
-          <span class="pill-tag" id="pillImage">Imagem e GIF: PNG · JPG · WebP · GIF · ICO · SVG · BMP · AVIF · HEIC</span>
-          <span class="pill-tag" id="pillDocs">Docs e Dados: PDF · DOCX · RTF · MD · HTML · CSV · JSON · XML</span>
-          <span class="pill-tag" id="pillFonts">Fontes: TTF · OTF · WOFF · WOFF2</span>
-        </div>
-        <button type="button" class="btn-primary" id="pickFileBtn">Escolher arquivo</button>
-        <input type="file" id="fileInput" hidden>
-      </div>
-
-      <div class="controls-row">
-        <div class="field">
-          <label id="labelSelectedFile">Arquivo selecionado</label>
-          <div class="file-pill" id="selectedFileName">Nenhum arquivo importado</div>
-        </div>
-
-        <div class="field">
-          <label id="labelTargetFormat">Converter para formato compatível</label>
-          <select id="targetFormat" disabled>
-            <option value="" id="optImportFirst">Importe um arquivo primeiro</option>
-          </select>
-        </div>
-
-        <button type="button" class="btn-primary" id="convertBtn" disabled>Converter agora</button>
-      </div>
-
-      <div class="status-bar" id="statusBar"></div>
-    </main>
-
-    <section class="recent-section">
-      <div class="recent-header">
-        <h3 id="recentTitle">Arquivos recentes na conta</h3>
-        <button type="button" class="btn-ghost" id="cleanExpiredBtn">Limpar expirados</button>
-      </div>
-      <div class="recent-list" id="recentList"></div>
-    </section>
   </div>
 
   <script type="module">
@@ -761,1173 +1235,1334 @@
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
 
-    const TRANSLATIONS = {
+    const I18N = {
       pt: {
-        htmlLang: 'pt-BR',
-        loginTitle: 'Entrar no TyueConvert',
-        loginSubtitle: 'Acesse sua nuvem para salvar conversões por 5 dias com até 750 MB de espaço',
-        btnGoogle: 'Continuar com Google',
-        btnEmailToggle: 'Continuar com E-mail',
-        phName: 'Seu nome ou apelido',
-        phEmail: 'seuemail@exemplo.com',
-        phPhone: 'Seu número de celular',
-        phPass: 'Sua senha',
-        btnEmailSubmit: 'Entrar na conta de e-mail',
-        divider: 'ou acesse sem cadastro',
-        btnGuest: 'Entrar como Convidado',
-        loginNote: 'Limite de 40 MB por arquivo · 750 MB na conta · Expira em 5 dias',
-        appSubtitle: 'Conversão profunda de mídia, ícones, documentos e fontes',
-        logout: 'Sair da conta',
-        storageLabel: 'Armazenamento na conta',
-        quotaSummary: (used) => `${used} MB de 750 MB usados`,
-        rulePerFile: 'Limite por envio: 40 MB',
-        ruleTotalQuota: 'Cota vitalícia da conta: 750 MB',
-        ruleExpiry: 'Exclusão automática após 5 dias',
-        dropTitle: 'Importar arquivo para conversão',
-        dropDesc: 'Selecione mídia, imagem, GIF, documento, planilha, código ou fonte até 40 MB',
-        pillVideo: 'Vídeo: MP4 · WebM · MOV · MKV · AVI · FLV · WMV · 3GP',
-        pillAudio: 'Áudio: MP3 · WAV · OGG · FLAC · AAC · M4A · OPUS · AIFF',
-        pillImage: 'Imagem e GIF: PNG · JPG · WebP · GIF · ICO · SVG · BMP · AVIF · HEIC',
-        pillDocs: 'Docs e Dados: PDF · DOCX · RTF · MD · HTML · CSV · JSON · XML',
-        pillFonts: 'Fontes: TTF · OTF · WOFF · WOFF2',
-        pickFile: 'Escolher arquivo',
-        labelSelectedFile: 'Arquivo selecionado',
-        noFileImported: 'Nenhum arquivo importado',
-        labelTargetFormat: 'Converter para formato compatível',
-        importFirst: 'Importe um arquivo primeiro',
-        convertNow: 'Converter agora',
-        recentTitle: 'Arquivos recentes na conta',
+        lang: 'pt-BR',
+        slogan: 'Organize. Faça. Conclua.',
+        navHome: 'Home',
+        navTools: 'Ferramentas',
+        navRecent: 'Recentes',
+        openLogin: 'Entrar',
+        logout: 'Sair',
+        homeEyebrow: 'TyueWorkspace · Até 40 MB por arquivo · 750 MB na conta',
+        homeTitle: 'Seu estúdio rápido para arquivos e imagens.',
+        homeDesc: 'Comece direto sem cadastro: converta formatos, remova o fundo de fotos e compacte imagens no navegador com histórico salvo por 5 dias ao entrar na sua conta.',
+        startNow: 'Comece agora',
+        heroAccount: 'Acessar conta e recentes',
+        previewTag: 'Fluxo direto',
+        tileConvTitle: 'Conversor',
+        tileConvSub: 'Mídia, imagens, docs e fontes',
+        tileBgTitle: 'Tirar fundo',
+        tileBgSub: 'Recorte rápido em PNG',
+        tileCompTitle: 'Compactar foto',
+        tileCompSub: 'Ajuste de tamanho e peso',
+        tileRecentTitle: 'Recentes',
+        tileRecentSub: 'Grade estilo Canva após login',
+        previewNote: 'Cota de 750 MB · Expira em 5 dias',
+        previewReady: 'Pronto',
+        quotaLabel: 'Espaço usado na conta',
+        quotaText: (mb) => `${mb} MB de 750 MB usados`,
+        metaMaxFile: 'Máximo por arquivo: 40 MB',
+        metaQuota: 'Cota da conta: 750 MB',
+        metaExpire: 'Validade: 5 dias',
+        toolsHeading: 'Ferramentas do workspace',
+        toolsSubheading: 'Escolha uma ferramenta abaixo, envie seu arquivo de até 40 MB e baixe na hora.',
+        convCardTitle: 'Conversor de formatos',
+        convCardDesc: 'Converta imagens, ícones ICO, áudio, vídeo, documentos e fontes.',
+        convDropTitle: 'Enviar arquivo para converter',
+        convDropSub: 'Clique ou arraste aqui',
+        convFileLabel: 'Formato de destino',
+        convRunBtn: 'Converter arquivo',
+        bgCardTitle: 'Remover fundo de foto',
+        bgCardDesc: 'Envie uma foto e remova o fundo com prévia transparente antes de baixar.',
+        bgDropTitle: 'Enviar foto para tirar o fundo',
+        bgDropSub: 'PNG, JPG ou WebP até 40 MB',
+        bgTolLabel: 'Sensibilidade de remoção',
+        bgPlaceholder: 'Prévia sem fundo',
+        bgApplyBtn: 'Tirar fundo',
+        bgDownloadBtn: 'Baixar PNG',
+        compCardTitle: 'Compactar e ajustar foto',
+        compCardDesc: 'Reduza o peso da imagem ajustando largura máxima e qualidade.',
+        compDropTitle: 'Enviar imagem para compactar',
+        compDropSub: 'PNG, JPG ou WebP até 40 MB',
+        compQualLabel: 'Qualidade',
+        compWidthLabel: 'Largura máxima',
+        compPlaceholder: 'Prévia compactada',
+        compRunBtn: 'Compactar e salvar',
+        recentHeading: 'Recentes',
+        recentSubheading: 'Seus arquivos recentes ficam organizados em grade após entrar na conta.',
         cleanExpired: 'Limpar expirados',
-        emptyRecent: 'Nenhum arquivo convertido salvo nesta conta ainda.',
+        lockedTitle: 'Entre na sua conta para ver seus Recentes',
+        lockedDesc: 'Faça login com Google, e-mail ou convidado para exibir seus arquivos recentes como no Canva.',
+        lockedLogin: 'Entrar agora',
+        tabAll: 'Todos',
+        tabConvert: 'Conversões',
+        tabNobg: 'Sem fundo',
+        tabCompress: 'Compactados',
+        emptyRecent: 'Nenhum arquivo recente nesta categoria ainda.',
         download: 'Baixar',
         delete: 'Excluir',
-        fileTooBig: (size) => `Este arquivo tem ${size}. O máximo permitido por envio é 40 MB.`,
-        fileReady: 'Arquivo compatível detectado. Selecione o formato de destino e clique em Converter agora.',
-        processing: (name, ext) => `Processando conversão de ${name} para ${ext}...`,
-        quotaFull: 'Cota de 750 MB da conta atingida. Exclua arquivos antigos para liberar espaço.',
-        convertedOk: (name) => `Conversão concluída. O arquivo ${name} ficará disponível por 5 dias.`,
-        codecErr: 'Este codec específico não pôde ser decodificado pelo navegador do aparelho. Tente outro formato.',
-        googleErr: (msg) => `Não foi possível concluir o login com Google: ${msg}`,
-        removedExpired: (n) => n > 0 ? `${n} arquivo expirado removido.` : 'Nenhum arquivo expirado encontrado.',
-        expiringNow: 'Expirando agora',
-        expiresDays: (d) => `Expira em ${d} ${d > 1 ? 'dias' : 'dia'}`,
-        expiresHours: (h) => `Expira em ${h}h`,
+        tooBig: (sz) => `Arquivo com ${sz}. Limite por envio é 40 MB.`,
+        quotaReached: 'Cota de 750 MB atingida. Exclua itens antigos.',
+        savedOk: (name) => `Salvo em Recentes: ${name} (disponível por 5 dias).`,
+        bgDone: 'Fundo removido com sucesso. Baixe em PNG ou veja em Recentes.',
+        compDone: (name, sz) => `Imagem compactada (${name} · ${sz}) salva em Recentes.`,
         guestName: 'Convidado',
-        guestProvider: 'Sessão Local'
+        guestProv: 'Sessão local'
       },
       en: {
-        htmlLang: 'en',
-        loginTitle: 'Sign in to TyueConvert',
-        loginSubtitle: 'Access your cloud to save conversions for 5 days with up to 750 MB of space',
-        btnGoogle: 'Continue with Google',
-        btnEmailToggle: 'Continue with Email',
-        phName: 'Your name or nickname',
-        phEmail: 'youremail@example.com',
-        phPhone: 'Your mobile phone number',
-        phPass: 'Your password',
-        btnEmailSubmit: 'Sign in with email account',
-        divider: 'or continue without an account',
-        btnGuest: 'Continue as Guest',
-        loginNote: '40 MB per file limit · 750 MB account quota · Expires in 5 days',
-        appSubtitle: 'Deep conversion for media, icons, documents, and fonts',
+        lang: 'en',
+        slogan: 'Organize. Faça. Conclua.',
+        navHome: 'Home',
+        navTools: 'Tools',
+        navRecent: 'Recent',
+        openLogin: 'Sign in',
         logout: 'Sign out',
-        storageLabel: 'Account storage',
-        quotaSummary: (used) => `${used} MB of 750 MB used`,
-        rulePerFile: 'Per-file limit: 40 MB',
-        ruleTotalQuota: 'Account quota: 750 MB',
-        ruleExpiry: 'Auto-deleted after 5 days',
-        dropTitle: 'Import file for conversion',
-        dropDesc: 'Select media, image, GIF, document, sheet, code, or font up to 40 MB',
-        pillVideo: 'Video: MP4 · WebM · MOV · MKV · AVI · FLV · WMV · 3GP',
-        pillAudio: 'Audio: MP3 · WAV · OGG · FLAC · AAC · M4A · OPUS · AIFF',
-        pillImage: 'Image & GIF: PNG · JPG · WebP · GIF · ICO · SVG · BMP · AVIF · HEIC',
-        pillDocs: 'Docs & Data: PDF · DOCX · RTF · MD · HTML · CSV · JSON · XML',
-        pillFonts: 'Fonts: TTF · OTF · WOFF · WOFF2',
-        pickFile: 'Choose file',
-        labelSelectedFile: 'Selected file',
-        noFileImported: 'No file imported',
-        labelTargetFormat: 'Convert to compatible format',
-        importFirst: 'Import a file first',
-        convertNow: 'Convert now',
-        recentTitle: 'Recent files in account',
+        homeEyebrow: 'TyueWorkspace · Up to 40 MB per file · 750 MB quota',
+        homeTitle: 'Your fast studio for files and images.',
+        homeDesc: 'Start right away with no sign-up: convert formats, remove photo backgrounds, and compress images in your browser with 5-day recent history after sign-in.',
+        startNow: 'Start now',
+        heroAccount: 'Open account & recent',
+        previewTag: 'Direct flow',
+        tileConvTitle: 'Converter',
+        tileConvSub: 'Media, images, docs & fonts',
+        tileBgTitle: 'Remove BG',
+        tileBgSub: 'Quick PNG cutout',
+        tileCompTitle: 'Compress',
+        tileCompSub: 'Resize & reduce weight',
+        tileRecentTitle: 'Recent',
+        tileRecentSub: 'Canva-style grid after sign-in',
+        previewNote: '750 MB quota · Expires in 5 days',
+        previewReady: 'Ready',
+        quotaLabel: 'Account storage used',
+        quotaText: (mb) => `${mb} MB of 750 MB used`,
+        metaMaxFile: 'Max per file: 40 MB',
+        metaQuota: 'Account quota: 750 MB',
+        metaExpire: 'Retention: 5 days',
+        toolsHeading: 'Workspace tools',
+        toolsSubheading: 'Pick a tool below, upload a file up to 40 MB, and download right away.',
+        convCardTitle: 'Format converter',
+        convCardDesc: 'Convert images, ICO icons, audio, video, documents, and fonts.',
+        convDropTitle: 'Upload file to convert',
+        convDropSub: 'Click or drag here',
+        convFileLabel: 'Target format',
+        convRunBtn: 'Convert file',
+        bgCardTitle: 'Photo background remover',
+        bgCardDesc: 'Upload a photo and remove its background with transparent preview.',
+        bgDropTitle: 'Upload photo to remove background',
+        bgDropSub: 'PNG, JPG, or WebP up to 40 MB',
+        bgTolLabel: 'Removal sensitivity',
+        bgPlaceholder: 'Transparent preview',
+        bgApplyBtn: 'Remove background',
+        bgDownloadBtn: 'Download PNG',
+        compCardTitle: 'Compress & resize photo',
+        compCardDesc: 'Reduce image size by adjusting max width and quality.',
+        compDropTitle: 'Upload image to compress',
+        compDropSub: 'PNG, JPG, or WebP up to 40 MB',
+        compQualLabel: 'Quality',
+        compWidthLabel: 'Max width',
+        compPlaceholder: 'Compressed preview',
+        compRunBtn: 'Compress & save',
+        recentHeading: 'Recent',
+        recentSubheading: 'Your recent files appear in a Canva-style grid after signing in.',
         cleanExpired: 'Clean expired',
-        emptyRecent: 'No converted files saved in this account yet.',
+        lockedTitle: 'Sign in to view your Recent files',
+        lockedDesc: 'Sign in with Google, email, or guest to browse your recent files like in Canva.',
+        lockedLogin: 'Sign in now',
+        tabAll: 'All',
+        tabConvert: 'Conversions',
+        tabNobg: 'No background',
+        tabCompress: 'Compressed',
+        emptyRecent: 'No recent files in this filter yet.',
         download: 'Download',
         delete: 'Delete',
-        fileTooBig: (size) => `This file is ${size}. The maximum per upload is 40 MB.`,
-        fileReady: 'Compatible file detected. Pick a target format and click Convert now.',
-        processing: (name, ext) => `Converting ${name} to ${ext}...`,
-        quotaFull: '750 MB account quota reached. Delete old files to free up space.',
-        convertedOk: (name) => `Conversion complete. ${name} will stay available for 5 days.`,
-        codecErr: 'This codec could not be decoded by your browser. Try another format.',
-        googleErr: (msg) => `Could not complete Google sign-in: ${msg}`,
-        removedExpired: (n) => n > 0 ? `${n} expired file(s) removed.` : 'No expired files found.',
-        expiringNow: 'Expiring now',
-        expiresDays: (d) => `Expires in ${d} day${d > 1 ? 's' : ''}`,
-        expiresHours: (h) => `Expires in ${h}h`,
+        tooBig: (sz) => `File is ${sz}. Max per upload is 40 MB.`,
+        quotaReached: '750 MB quota reached. Delete old files first.',
+        savedOk: (name) => `Saved to Recent: ${name} (kept for 5 days).`,
+        bgDone: 'Background removed. Download PNG or check Recent.',
+        compDone: (name, sz) => `Compressed image (${name} · ${sz}) saved to Recent.`,
         guestName: 'Guest',
-        guestProvider: 'Local Session'
+        guestProv: 'Local session'
       },
       es: {
-        htmlLang: 'es',
-        loginTitle: 'Iniciar sesión en TyueConvert',
-        loginSubtitle: 'Accede a tu nube para guardar conversiones por 5 días con hasta 750 MB de espacio',
-        btnGoogle: 'Continuar con Google',
-        btnEmailToggle: 'Continuar con correo',
-        phName: 'Tu nombre o apodo',
-        phEmail: 'tucorreo@ejemplo.com',
-        phPhone: 'Tu número de celular',
-        phPass: 'Tu contraseña',
-        btnEmailSubmit: 'Entrar a la cuenta de correo',
-        divider: 'o entra sin registro',
-        btnGuest: 'Entrar como invitado',
-        loginNote: 'Límite de 40 MB por archivo · 750 MB en la cuenta · Caduca en 5 días',
-        appSubtitle: 'Conversión profunda de medios, íconos, documentos y fuentes',
-        logout: 'Cerrar sesión',
-        storageLabel: 'Almacenamiento de la cuenta',
-        quotaSummary: (used) => `${used} MB de 750 MB usados`,
-        rulePerFile: 'Límite por envío: 40 MB',
-        ruleTotalQuota: 'Cuota de la cuenta: 750 MB',
-        ruleExpiry: 'Eliminación automática tras 5 días',
-        dropTitle: 'Importar archivo para convertir',
-        dropDesc: 'Selecciona video, audio, imagen, GIF, documento, datos o fuente hasta 40 MB',
-        pillVideo: 'Video: MP4 · WebM · MOV · MKV · AVI · FLV · WMV · 3GP',
-        pillAudio: 'Audio: MP3 · WAV · OGG · FLAC · AAC · M4A · OPUS · AIFF',
-        pillImage: 'Imagen y GIF: PNG · JPG · WebP · GIF · ICO · SVG · BMP · AVIF · HEIC',
-        pillDocs: 'Docs y Datos: PDF · DOCX · RTF · MD · HTML · CSV · JSON · XML',
-        pillFonts: 'Fuentes: TTF · OTF · WOFF · WOFF2',
-        pickFile: 'Elegir archivo',
-        labelSelectedFile: 'Archivo seleccionado',
-        noFileImported: 'Ningún archivo importado',
-        labelTargetFormat: 'Convertir a formato compatible',
-        importFirst: 'Importa un archivo primero',
-        convertNow: 'Convertir ahora',
-        recentTitle: 'Archivos recientes en la cuenta',
+        lang: 'es',
+        slogan: 'Organize. Faça. Conclua.',
+        navHome: 'Inicio',
+        navTools: 'Herramientas',
+        navRecent: 'Recientes',
+        openLogin: 'Entrar',
+        logout: 'Salir',
+        homeEyebrow: 'TyueWorkspace · Hasta 40 MB por archivo · 750 MB de cuota',
+        homeTitle: 'Tu estudio rápido para archivos e imágenes.',
+        homeDesc: 'Empieza al instante sin registro: convierte formatos, quita el fondo de fotos y comprime imágenes con historial de 5 días al iniciar sesión.',
+        startNow: 'Empieza ahora',
+        heroAccount: 'Abrir cuenta y recientes',
+        previewTag: 'Flujo directo',
+        tileConvTitle: 'Convertidor',
+        tileConvSub: 'Medios, imágenes, docs y fuentes',
+        tileBgTitle: 'Quitar fondo',
+        tileBgSub: 'Recorte rápido en PNG',
+        tileCompTitle: 'Comprimir',
+        tileCompSub: 'Ajusta tamaño y peso',
+        tileRecentTitle: 'Recientes',
+        tileRecentSub: 'Cuadrícula tipo Canva tras entrar',
+        previewNote: 'Cuota de 750 MB · Caduca en 5 días',
+        previewReady: 'Listo',
+        quotaLabel: 'Espacio usado en la cuenta',
+        quotaText: (mb) => `${mb} MB de 750 MB usados`,
+        metaMaxFile: 'Máximo por archivo: 40 MB',
+        metaQuota: 'Cuota de la cuenta: 750 MB',
+        metaExpire: 'Caducidad: 5 días',
+        toolsHeading: 'Herramientas del workspace',
+        toolsSubheading: 'Elige una herramienta, sube un archivo de hasta 40 MB y descárgalo.',
+        convCardTitle: 'Convertidor de formatos',
+        convCardDesc: 'Convierte imágenes, íconos ICO, audio, video, documentos y fuentes.',
+        convDropTitle: 'Subir archivo para convertir',
+        convDropSub: 'Haz clic o arrastra aquí',
+        convFileLabel: 'Formato de destino',
+        convRunBtn: 'Convertir archivo',
+        bgCardTitle: 'Quitar fondo de foto',
+        bgCardDesc: 'Sube una foto y quita el fondo con vista previa transparente.',
+        bgDropTitle: 'Subir foto para quitar fondo',
+        bgDropSub: 'PNG, JPG o WebP hasta 40 MB',
+        bgTolLabel: 'Sensibilidad de recorte',
+        bgPlaceholder: 'Vista previa sin fondo',
+        bgApplyBtn: 'Quitar fondo',
+        bgDownloadBtn: 'Descargar PNG',
+        compCardTitle: 'Comprimir y ajustar foto',
+        compCardDesc: 'Reduce el peso de la imagen ajustando ancho máximo y calidad.',
+        compDropTitle: 'Subir imagen para comprimir',
+        compDropSub: 'PNG, JPG o WebP hasta 40 MB',
+        compQualLabel: 'Calidad',
+        compWidthLabel: 'Ancho máximo',
+        compPlaceholder: 'Vista previa comprimida',
+        compRunBtn: 'Comprimir y guardar',
+        recentHeading: 'Recientes',
+        recentSubheading: 'Tus archivos recientes aparecen en cuadrícula al iniciar sesión.',
         cleanExpired: 'Limpiar caducados',
-        emptyRecent: 'Aún no hay archivos convertidos guardados en esta cuenta.',
+        lockedTitle: 'Inicia sesión para ver tus Recientes',
+        lockedDesc: 'Entra con Google, correo o invitado para ver tus recientes estilo Canva.',
+        lockedLogin: 'Entrar ahora',
+        tabAll: 'Todos',
+        tabConvert: 'Conversiones',
+        tabNobg: 'Sin fondo',
+        tabCompress: 'Comprimidos',
+        emptyRecent: 'Aún no hay archivos recientes en esta categoría.',
         download: 'Descargar',
         delete: 'Eliminar',
-        fileTooBig: (size) => `Este archivo pesa ${size}. El máximo por envío es 40 MB.`,
-        fileReady: 'Archivo compatible detectado. Elige el formato de destino y pulsa Convertir ahora.',
-        processing: (name, ext) => `Convirtiendo ${name} a ${ext}...`,
-        quotaFull: 'Cuota de 750 MB alcanzada. Borra archivos antiguos para liberar espacio.',
-        convertedOk: (name) => `Conversión lista. ${name} estará disponible por 5 días.`,
-        codecErr: 'Este códec no pudo decodificarse en el navegador. Prueba otro formato.',
-        googleErr: (msg) => `No se pudo iniciar sesión con Google: ${msg}`,
-        removedExpired: (n) => n > 0 ? `${n} archivo(s) caducado(s) eliminado(s).` : 'No se encontraron archivos caducados.',
-        expiringNow: 'Caduca ahora',
-        expiresDays: (d) => `Caduca en ${d} día${d > 1 ? 's' : ''}`,
-        expiresHours: (h) => `Caduca en ${h}h`,
+        tooBig: (sz) => `El archivo pesa ${sz}. El límite es 40 MB.`,
+        quotaReached: 'Cuota de 750 MB alcanzada. Borra archivos antiguos.',
+        savedOk: (name) => `Guardado en Recientes: ${name} (5 días).`,
+        bgDone: 'Fondo quitado. Descarga el PNG o revisa Recientes.',
+        compDone: (name, sz) => `Imagen comprimida (${name} · ${sz}) guardada en Recientes.`,
         guestName: 'Invitado',
-        guestProvider: 'Sesión local'
+        guestProv: 'Sesión local'
       },
       fr: {
-        htmlLang: 'fr',
-        loginTitle: 'Connexion à TyueConvert',
-        loginSubtitle: 'Accédez à votre cloud pour garder vos conversions pendant 5 jours jusqu’à 750 Mo',
-        btnGoogle: 'Continuer avec Google',
-        btnEmailToggle: 'Continuer avec e-mail',
-        phName: 'Votre nom ou pseudo',
-        phEmail: 'votremail@exemple.com',
-        phPhone: 'Votre numéro de mobile',
-        phPass: 'Votre mot de passe',
-        btnEmailSubmit: 'Se connecter avec e-mail',
-        divider: 'ou continuer sans compte',
-        btnGuest: 'Continuer en invité',
-        loginNote: '40 Mo max par fichier · 750 Mo par compte · Expire sous 5 jours',
-        appSubtitle: 'Conversion avancée de médias, icônes, documents et polices',
+        lang: 'fr',
+        slogan: 'Organize. Faça. Conclua.',
+        navHome: 'Accueil',
+        navTools: 'Outils',
+        navRecent: 'Récents',
+        openLogin: 'Connexion',
         logout: 'Déconnexion',
-        storageLabel: 'Stockage du compte',
-        quotaSummary: (used) => `${used} Mo sur 750 Mo utilisés`,
-        rulePerFile: 'Limite par envoi : 40 Mo',
-        ruleTotalQuota: 'Quota du compte : 750 Mo',
-        ruleExpiry: 'Suppression auto après 5 jours',
-        dropTitle: 'Importer un fichier à convertir',
-        dropDesc: 'Choisissez média, image, GIF, document, données ou police jusqu’à 40 Mo',
-        pillVideo: 'Vidéo : MP4 · WebM · MOV · MKV · AVI · FLV · WMV · 3GP',
-        pillAudio: 'Audio : MP3 · WAV · OGG · FLAC · AAC · M4A · OPUS · AIFF',
-        pillImage: 'Image et GIF : PNG · JPG · WebP · GIF · ICO · SVG · BMP · AVIF · HEIC',
-        pillDocs: 'Docs et Données : PDF · DOCX · RTF · MD · HTML · CSV · JSON · XML',
-        pillFonts: 'Polices : TTF · OTF · WOFF · WOFF2',
-        pickFile: 'Choisir un fichier',
-        labelSelectedFile: 'Fichier sélectionné',
-        noFileImported: 'Aucun fichier importé',
-        labelTargetFormat: 'Convertir vers un format compatible',
-        importFirst: 'Importez d’abord un fichier',
-        convertNow: 'Convertir maintenant',
-        recentTitle: 'Fichiers récents du compte',
+        homeEyebrow: 'TyueWorkspace · Jusqu’à 40 Mo par fichier · Quota 750 Mo',
+        homeTitle: 'Votre studio rapide pour fichiers et images.',
+        homeDesc: 'Démarrez sans inscription : convertissez vos fichiers, détourer vos photos et compressez vos images avec historique de 5 jours après connexion.',
+        startNow: 'Commencer maintenant',
+        heroAccount: 'Compte et récents',
+        previewTag: 'Accès direct',
+        tileConvTitle: 'Convertisseur',
+        tileConvSub: 'Médias, images, docs et polices',
+        tileBgTitle: 'Sans fond',
+        tileBgSub: 'Détourage rapide PNG',
+        tileCompTitle: 'Compresser',
+        tileCompSub: 'Taille et poids optimisés',
+        tileRecentTitle: 'Récents',
+        tileRecentSub: 'Grille type Canva après connexion',
+        previewNote: 'Quota 750 Mo · Expire sous 5 jours',
+        previewReady: 'Prêt',
+        quotaLabel: 'Stockage utilisé',
+        quotaText: (mb) => `${mb} Mo sur 750 Mo utilisés`,
+        metaMaxFile: 'Max par fichier : 40 Mo',
+        metaQuota: 'Quota compte : 750 Mo',
+        metaExpire: 'Durée : 5 jours',
+        toolsHeading: 'Outils du workspace',
+        toolsSubheading: 'Choisissez un outil, importez un fichier jusqu’à 40 Mo et téléchargez.',
+        convCardTitle: 'Convertisseur de formats',
+        convCardDesc: 'Convertissez images, icônes ICO, audio, vidéo, documents et polices.',
+        convDropTitle: 'Importer un fichier à convertir',
+        convDropSub: 'Cliquez ou glissez ici',
+        convFileLabel: 'Format cible',
+        convRunBtn: 'Convertir le fichier',
+        bgCardTitle: 'Supprimer le fond d’une photo',
+        bgCardDesc: 'Importez une photo et retirez l’arrière-plan avec aperçu transparent.',
+        bgDropTitle: 'Importer une photo sans fond',
+        bgDropSub: 'PNG, JPG ou WebP jusqu’à 40 Mo',
+        bgTolLabel: 'Sensibilité du détourage',
+        bgPlaceholder: 'Aperçu transparent',
+        bgApplyBtn: 'Retirer le fond',
+        bgDownloadBtn: 'Télécharger PNG',
+        compCardTitle: 'Compresser et redimensionner',
+        compCardDesc: 'Réduisez le poids de l’image selon la largeur max et la qualité.',
+        compDropTitle: 'Importer une image à compresser',
+        compDropSub: 'PNG, JPG ou WebP jusqu’à 40 Mo',
+        compQualLabel: 'Qualité',
+        compWidthLabel: 'Largeur max',
+        compPlaceholder: 'Aperçu compressé',
+        compRunBtn: 'Compresser et enregistrer',
+        recentHeading: 'Récents',
+        recentSubheading: 'Vos fichiers récents s’affichent en grille style Canva après connexion.',
         cleanExpired: 'Nettoyer expirés',
-        emptyRecent: 'Aucun fichier converti enregistré sur ce compte pour l’instant.',
+        lockedTitle: 'Connectez-vous pour voir vos Récents',
+        lockedDesc: 'Connectez-vous avec Google, e-mail ou invité pour voir vos fichiers récents.',
+        lockedLogin: 'Se connecter',
+        tabAll: 'Tous',
+        tabConvert: 'Conversions',
+        tabNobg: 'Sans fond',
+        tabCompress: 'Compressés',
+        emptyRecent: 'Aucun fichier récent dans ce filtre.',
         download: 'Télécharger',
         delete: 'Supprimer',
-        fileTooBig: (size) => `Ce fichier fait ${size}. La limite par envoi est de 40 Mo.`,
-        fileReady: 'Fichier compatible détecté. Choisissez un format cible puis cliquez sur Convertir maintenant.',
-        processing: (name, ext) => `Conversion de ${name} vers ${ext}...`,
-        quotaFull: 'Quota de 750 Mo atteint. Supprimez d’anciens fichiers pour libérer de l’espace.',
-        convertedOk: (name) => `Conversion terminée. ${name} restera disponible pendant 5 jours.`,
-        codecErr: 'Ce codec n’a pas pu être décodé par le navigateur. Essayez un autre format.',
-        googleErr: (msg) => `Connexion Google impossible : ${msg}`,
-        removedExpired: (n) => n > 0 ? `${n} fichier(s) expiré(s) supprimé(s).` : 'Aucun fichier expiré trouvé.',
-        expiringNow: 'Expire bientôt',
-        expiresDays: (d) => `Expire dans ${d} jour${d > 1 ? 's' : ''}`,
-        expiresHours: (h) => `Expire dans ${h}h`,
+        tooBig: (sz) => `Fichier de ${sz}. Limite de 40 Mo.`,
+        quotaReached: 'Quota de 750 Mo atteint. Supprimez d’anciens fichiers.',
+        savedOk: (name) => `Enregistré dans Récents : ${name} (5 jours).`,
+        bgDone: 'Fond retiré. Téléchargez le PNG ou voyez Récents.',
+        compDone: (name, sz) => `Image compressée (${name} · ${sz}) enregistrée dans Récents.`,
         guestName: 'Invité',
-        guestProvider: 'Session locale'
+        guestProv: 'Session locale'
       },
       it: {
-        htmlLang: 'it',
-        loginTitle: 'Accedi a TyueConvert',
-        loginSubtitle: 'Accedi al tuo cloud per salvare conversioni per 5 giorni fino a 750 MB',
-        btnGoogle: 'Continua con Google',
-        btnEmailToggle: 'Continua con e-mail',
-        phName: 'Il tuo nome o nickname',
-        phEmail: 'tuaemail@esempio.com',
-        phPhone: 'Il tuo numero di cellulare',
-        phPass: 'La tua password',
-        btnEmailSubmit: 'Accedi con account e-mail',
-        divider: 'oppure entra senza account',
-        btnGuest: 'Entra come ospite',
-        loginNote: 'Limite 40 MB per file · 750 MB sull’account · Scade in 5 giorni',
-        appSubtitle: 'Conversione approfondita di media, icone, documenti e font',
+        lang: 'it',
+        slogan: 'Organize. Faça. Conclua.',
+        navHome: 'Home',
+        navTools: 'Strumenti',
+        navRecent: 'Recenti',
+        openLogin: 'Accedi',
         logout: 'Esci',
-        storageLabel: 'Spazio sull’account',
-        quotaSummary: (used) => `${used} MB su 750 MB usati`,
-        rulePerFile: 'Limite per file: 40 MB',
-        ruleTotalQuota: 'Quota account: 750 MB',
-        ruleExpiry: 'Eliminazione auto dopo 5 giorni',
-        dropTitle: 'Importa file da convertire',
-        dropDesc: 'Seleziona media, immagine, GIF, documento, dati o font fino a 40 MB',
-        pillVideo: 'Video: MP4 · WebM · MOV · MKV · AVI · FLV · WMV · 3GP',
-        pillAudio: 'Audio: MP3 · WAV · OGG · FLAC · AAC · M4A · OPUS · AIFF',
-        pillImage: 'Immagini e GIF: PNG · JPG · WebP · GIF · ICO · SVG · BMP · AVIF · HEIC',
-        pillDocs: 'Doc e Dati: PDF · DOCX · RTF · MD · HTML · CSV · JSON · XML',
-        pillFonts: 'Font: TTF · OTF · WOFF · WOFF2',
-        pickFile: 'Scegli file',
-        labelSelectedFile: 'File selezionato',
-        noFileImported: 'Nessun file importato',
-        labelTargetFormat: 'Converti in formato compatibile',
-        importFirst: 'Importa prima un file',
-        convertNow: 'Converti ora',
-        recentTitle: 'File recenti sull’account',
+        homeEyebrow: 'TyueWorkspace · Fino a 40 MB per file · Quota 750 MB',
+        homeTitle: 'Il tuo studio veloce per file e immagini.',
+        homeDesc: 'Inizia subito senza registrazione: converti formati, rimuovi sfondi foto e comprimi immagini con cronologia di 5 giorni dopo l’accesso.',
+        startNow: 'Inizia ora',
+        heroAccount: 'Account e recenti',
+        previewTag: 'Accesso diretto',
+        tileConvTitle: 'Convertitore',
+        tileConvSub: 'Media, immagini, doc e font',
+        tileBgTitle: 'Senza sfondo',
+        tileBgSub: 'Scorporo rapido PNG',
+        tileCompTitle: 'Comprimi',
+        tileCompSub: 'Riduci peso e dimensioni',
+        tileRecentTitle: 'Recenti',
+        tileRecentSub: 'Griglia stile Canva dopo accesso',
+        previewNote: 'Quota 750 MB · Scade in 5 giorni',
+        previewReady: 'Pronto',
+        quotaLabel: 'Spazio usato sull’account',
+        quotaText: (mb) => `${mb} MB su 750 MB usati`,
+        metaMaxFile: 'Max per file: 40 MB',
+        metaQuota: 'Quota account: 750 MB',
+        metaExpire: 'Scadenza: 5 giorni',
+        toolsHeading: 'Strumenti del workspace',
+        toolsSubheading: 'Scegli uno strumento, carica un file fino a 40 MB e scaricalo.',
+        convCardTitle: 'Convertitore di formati',
+        convCardDesc: 'Converti immagini, icone ICO, audio, video, documenti e font.',
+        convDropTitle: 'Carica file da convertire',
+        convDropSub: 'Clicca o trascina qui',
+        convFileLabel: 'Formato di destinazione',
+        convRunBtn: 'Converti file',
+        bgCardTitle: 'Rimuovi sfondo foto',
+        bgCardDesc: 'Carica una foto e rimuovi lo sfondo con anteprima trasparente.',
+        bgDropTitle: 'Carica foto per rimuovere sfondo',
+        bgDropSub: 'PNG, JPG o WebP fino a 40 MB',
+        bgTolLabel: 'Sensibilità rimozione',
+        bgPlaceholder: 'Anteprima trasparente',
+        bgApplyBtn: 'Rimuovi sfondo',
+        bgDownloadBtn: 'Scarica PNG',
+        compCardTitle: 'Comprimi e ridimensiona foto',
+        compCardDesc: 'Riduci il peso dell’immagine regolando larghezza max e qualità.',
+        compDropTitle: 'Carica immagine da comprimere',
+        compDropSub: 'PNG, JPG o WebP fino a 40 MB',
+        compQualLabel: 'Qualità',
+        compWidthLabel: 'Larghezza massima',
+        compPlaceholder: 'Anteprima compressa',
+        compRunBtn: 'Comprimi e salva',
+        recentHeading: 'Recenti',
+        recentSubheading: 'I tuoi file recenti appaiono in griglia stile Canva dopo l’accesso.',
         cleanExpired: 'Pulisci scaduti',
-        emptyRecent: 'Nessun file convertito salvato in questo account.',
+        lockedTitle: 'Accedi per vedere i tuoi Recenti',
+        lockedDesc: 'Accedi con Google, e-mail o ospite per vedere i file recenti stile Canva.',
+        lockedLogin: 'Accedi ora',
+        tabAll: 'Tutti',
+        tabConvert: 'Conversioni',
+        tabNobg: 'Senza sfondo',
+        tabCompress: 'Compressi',
+        emptyRecent: 'Nessun file recente in questo filtro.',
         download: 'Scarica',
         delete: 'Elimina',
-        fileTooBig: (size) => `Questo file pesa ${size}. Il massimo per caricamento è 40 MB.`,
-        fileReady: 'File compatibile rilevato. Scegli il formato e clicca su Converti ora.',
-        processing: (name, ext) => `Conversione di ${name} in ${ext}...`,
-        quotaFull: 'Quota di 750 MB raggiunta. Elimina vecchi file per liberare spazio.',
-        convertedOk: (name) => `Conversione completata. ${name} resterà disponibile per 5 giorni.`,
-        codecErr: 'Questo codec non può essere decodificato dal browser. Prova un altro formato.',
-        googleErr: (msg) => `Accesso con Google non riuscito: ${msg}`,
-        removedExpired: (n) => n > 0 ? `${n} file scaduto/i rimosso/i.` : 'Nessun file scaduto trovato.',
-        expiringNow: 'In scadenza',
-        expiresDays: (d) => `Scade tra ${d} ${d > 1 ? 'giorni' : 'giorno'}`,
-        expiresHours: (h) => `Scade tra ${h}h`,
+        tooBig: (sz) => `File da ${sz}. Limite di 40 MB.`,
+        quotaReached: 'Quota di 750 MB raggiunta. Elimina vecchi file.',
+        savedOk: (name) => `Salvato in Recenti: ${name} (5 giorni).`,
+        bgDone: 'Sfondo rimosso. Scarica il PNG o apri Recenti.',
+        compDone: (name, sz) => `Immagine compressa (${name} · ${sz}) salvata in Recenti.`,
         guestName: 'Ospite',
-        guestProvider: 'Sessione locale'
+        guestProv: 'Sessione locale'
       },
       de: {
-        htmlLang: 'de',
-        loginTitle: 'Bei TyueConvert anmelden',
-        loginSubtitle: 'Nutze deine Cloud, um Konvertierungen 5 Tage lang mit bis zu 750 MB zu speichern',
-        btnGoogle: 'Weiter mit Google',
-        btnEmailToggle: 'Weiter mit E-Mail',
-        phName: 'Dein Name oder Spitzname',
-        phEmail: 'deinemail@beispiel.de',
-        phPhone: 'Deine Handynummer',
-        phPass: 'Dein Passwort',
-        btnEmailSubmit: 'Mit E-Mail-Konto anmelden',
-        divider: 'oder ohne Konto fortfahren',
-        btnGuest: 'Als Gast fortfahren',
-        loginNote: '40 MB pro Datei · 750 MB Kontokontingent · Läuft nach 5 Tagen ab',
-        appSubtitle: 'Umfassende Konvertierung für Medien, Icons, Dokumente und Schriften',
+        lang: 'de',
+        slogan: 'Organize. Faça. Conclua.',
+        navHome: 'Start',
+        navTools: 'Werkzeuge',
+        navRecent: 'Zuletzt',
+        openLogin: 'Anmelden',
         logout: 'Abmelden',
-        storageLabel: 'Kontospeicher',
-        quotaSummary: (used) => `${used} MB von 750 MB belegt`,
-        rulePerFile: 'Limit pro Datei: 40 MB',
-        ruleTotalQuota: 'Kontokontingent: 750 MB',
-        ruleExpiry: 'Automatisch gelöscht nach 5 Tagen',
-        dropTitle: 'Datei zum Konvertieren importieren',
-        dropDesc: 'Medien, Bild, GIF, Dokument, Daten oder Schrift bis 40 MB auswählen',
-        pillVideo: 'Video: MP4 · WebM · MOV · MKV · AVI · FLV · WMV · 3GP',
-        pillAudio: 'Audio: MP3 · WAV · OGG · FLAC · AAC · M4A · OPUS · AIFF',
-        pillImage: 'Bild & GIF: PNG · JPG · WebP · GIF · ICO · SVG · BMP · AVIF · HEIC',
-        pillDocs: 'Doku & Daten: PDF · DOCX · RTF · MD · HTML · CSV · JSON · XML',
-        pillFonts: 'Schriften: TTF · OTF · WOFF · WOFF2',
-        pickFile: 'Datei wählen',
-        labelSelectedFile: 'Ausgewählte Datei',
-        noFileImported: 'Keine Datei importiert',
-        labelTargetFormat: 'In kompatibles Format umwandeln',
-        importFirst: 'Zuerst eine Datei importieren',
-        convertNow: 'Jetzt konvertieren',
-        recentTitle: 'Aktuelle Dateien im Konto',
+        homeEyebrow: 'TyueWorkspace · Bis zu 40 MB pro Datei · 750 MB Kontingent',
+        homeTitle: 'Dein schnelles Studio für Dateien und Bilder.',
+        homeDesc: 'Direkt ohne Registrierung starten: Formate wandeln, Fotohintergrund entfernen und Bilder komprimieren mit 5-Tage-Verlauf nach Login.',
+        startNow: 'Jetzt starten',
+        heroAccount: 'Konto & Zuletzt',
+        previewTag: 'Direktstart',
+        tileConvTitle: 'Konverter',
+        tileConvSub: 'Medien, Bilder, Doku & Schriften',
+        tileBgTitle: 'Freistellen',
+        tileBgSub: 'Schnelles PNG ohne BG',
+        tileCompTitle: 'Komprimieren',
+        tileCompSub: 'Größe & Gewicht anpassen',
+        tileRecentTitle: 'Zuletzt',
+        tileRecentSub: 'Canva-Raster nach Login',
+        previewNote: '750 MB Kontingent · Läuft in 5 Tagen ab',
+        previewReady: 'Bereit',
+        quotaLabel: 'Belegter Kontospeicher',
+        quotaText: (mb) => `${mb} MB von 750 MB belegt`,
+        metaMaxFile: 'Max. pro Datei: 40 MB',
+        metaQuota: 'Kontokontingent: 750 MB',
+        metaExpire: 'Laufzeit: 5 Tage',
+        toolsHeading: 'Workspace-Werkzeuge',
+        toolsSubheading: 'Werkzeug wählen, Datei bis 40 MB laden und sofort herunterladen.',
+        convCardTitle: 'Formatkonverter',
+        convCardDesc: 'Bilder, ICO-Icons, Audio, Video, Dokumente und Schriften wandeln.',
+        convDropTitle: 'Datei zum Konvertieren laden',
+        convDropSub: 'Klicken oder hierher ziehen',
+        convFileLabel: 'Zielformat',
+        convRunBtn: 'Datei konvertieren',
+        bgCardTitle: 'Fotohintergrund entfernen',
+        bgCardDesc: 'Foto hochladen und Hintergrund mit transparenter Vorschau entfernen.',
+        bgDropTitle: 'Foto zum Freistellen laden',
+        bgDropSub: 'PNG, JPG oder WebP bis 40 MB',
+        bgTolLabel: 'Freistell-Empfindlichkeit',
+        bgPlaceholder: 'Transparente Vorschau',
+        bgApplyBtn: 'Hintergrund entfernen',
+        bgDownloadBtn: 'PNG laden',
+        compCardTitle: 'Foto komprimieren & skalieren',
+        compCardDesc: 'Dateigröße über maximale Breite und Qualität reduzieren.',
+        compDropTitle: 'Bild zum Komprimieren laden',
+        compDropSub: 'PNG, JPG oder WebP bis 40 MB',
+        compQualLabel: 'Qualität',
+        compWidthLabel: 'Max. Breite',
+        compPlaceholder: 'Komprimierte Vorschau',
+        compRunBtn: 'Komprimieren & speichern',
+        recentHeading: 'Zuletzt',
+        recentSubheading: 'Nach dem Login erscheinen deine letzten Dateien im Canva-Raster.',
         cleanExpired: 'Abgelaufene löschen',
-        emptyRecent: 'Noch keine konvertierten Dateien in diesem Konto gespeichert.',
-        download: 'Herunterladen',
+        lockedTitle: 'Melde dich an, um Zuletzt zu sehen',
+        lockedDesc: 'Mit Google, E-Mail oder Gast anmelden, um letzte Dateien wie in Canva zu sehen.',
+        lockedLogin: 'Jetzt anmelden',
+        tabAll: 'Alle',
+        tabConvert: 'Konvertiert',
+        tabNobg: 'Ohne BG',
+        tabCompress: 'Komprimiert',
+        emptyRecent: 'Noch keine Dateien in diesem Filter.',
+        download: 'Laden',
         delete: 'Löschen',
-        fileTooBig: (size) => `Diese Datei ist ${size} groß. Das Limit pro Upload beträgt 40 MB.`,
-        fileReady: 'Kompatible Datei erkannt. Zielformat wählen und Jetzt konvertieren klicken.',
-        processing: (name, ext) => `Konvertiere ${name} in ${ext}...`,
-        quotaFull: '750-MB-Kontingent erreicht. Lösche alte Dateien, um Platz freizugeben.',
-        convertedOk: (name) => `Konvertierung fertig. ${name} bleibt 5 Tage verfügbar.`,
-        codecErr: 'Dieser Codec konnte vom Browser nicht dekodiert werden. Versuche ein anderes Format.',
-        googleErr: (msg) => `Google-Anmeldung fehlgeschlagen: ${msg}`,
-        removedExpired: (n) => n > 0 ? `${n} abgelaufene Datei(en) entfernt.` : 'Keine abgelaufenen Dateien gefunden.',
-        expiringNow: 'Läuft gleich ab',
-        expiresDays: (d) => `Läuft in ${d} ${d === 1 ? 'Tag' : 'Tagen'} ab`,
-        expiresHours: (h) => `Läuft in ${h} Std. ab`,
+        tooBig: (sz) => `Datei hat ${sz}. Limit ist 40 MB.`,
+        quotaReached: '750-MB-Kontingent voll. Alte Dateien löschen.',
+        savedOk: (name) => `In Zuletzt gespeichert: ${name} (5 Tage).`,
+        bgDone: 'Hintergrund entfernt. PNG laden oder Zuletzt prüfen.',
+        compDone: (name, sz) => `Komprimiertes Bild (${name} · ${sz}) in Zuletzt gespeichert.`,
         guestName: 'Gast',
-        guestProvider: 'Lokale Sitzung'
+        guestProv: 'Lokale Sitzung'
       },
       zh: {
-        htmlLang: 'zh-CN',
-        loginTitle: '登录 TyueConvert',
-        loginSubtitle: '访问云端保存转换文件 5 天，账户空间最高 750 MB',
-        btnGoogle: '使用 Google 继续',
-        btnEmailToggle: '使用邮箱继续',
-        phName: '你的姓名或昵称',
-        phEmail: 'youremail@example.com',
-        phPhone: '你的手机号',
-        phPass: '你的密码',
-        btnEmailSubmit: '使用邮箱账户登录',
-        divider: '或免注册访问',
-        btnGuest: '以访客身份继续',
-        loginNote: '单文件上限 40 MB · 账户配额 750 MB · 5 天后过期',
-        appSubtitle: '支持媒体、图标、文档与字体的深度转换',
-        logout: '退出登录',
-        storageLabel: '账户存储空间',
-        quotaSummary: (used) => `已用 ${used} MB / 共 750 MB`,
-        rulePerFile: '单次上传上限：40 MB',
-        ruleTotalQuota: '账户总配额：750 MB',
-        ruleExpiry: '5 天后自动清理',
-        dropTitle: '导入要转换的文件',
-        dropDesc: '选择最大 40 MB 的媒体、图片、GIF、文档、数据或字体文件',
-        pillVideo: '视频：MP4 · WebM · MOV · MKV · AVI · FLV · WMV · 3GP',
-        pillAudio: '音频：MP3 · WAV · OGG · FLAC · AAC · M4A · OPUS · AIFF',
-        pillImage: '图片与 GIF：PNG · JPG · WebP · GIF · ICO · SVG · BMP · AVIF · HEIC',
-        pillDocs: '文档与数据：PDF · DOCX · RTF · MD · HTML · CSV · JSON · XML',
-        pillFonts: '字体：TTF · OTF · WOFF · WOFF2',
-        pickFile: '选择文件',
-        labelSelectedFile: '已选文件',
-        noFileImported: '尚未导入文件',
-        labelTargetFormat: '转换为兼容格式',
-        importFirst: '请先导入文件',
-        convertNow: '立即转换',
-        recentTitle: '账户最近文件',
-        cleanExpired: '清理过期文件',
-        emptyRecent: '此账户中还没有已保存的转换文件。',
+        lang: 'zh-CN',
+        slogan: 'Organize. Faça. Conclua.',
+        navHome: '首页',
+        navTools: '工具',
+        navRecent: '最近',
+        openLogin: '登录',
+        logout: '退出',
+        homeEyebrow: 'TyueWorkspace · 单文件上限 40 MB · 账户配额 750 MB',
+        homeTitle: '你的高效文件与图像处理工作台。',
+        homeDesc: '无需注册即可开始：转换格式、抠图去背景、压缩图片，登录后可查看 5 天内的最近记录。',
+        startNow: '立即开始',
+        heroAccount: '账户与最近文件',
+        previewTag: '快速开始',
+        tileConvTitle: '格式转换',
+        tileConvSub: '媒体、图片、文档与字体',
+        tileBgTitle: '去除背景',
+        tileBgSub: '快速导出透明 PNG',
+        tileCompTitle: '图片压缩',
+        tileCompSub: '调整尺寸与体积',
+        tileRecentTitle: '最近',
+        tileRecentSub: '登录后展示 Canva 风格网格',
+        previewNote: '750 MB 配额 · 5 天后过期',
+        previewReady: '就绪',
+        quotaLabel: '账户已用空间',
+        quotaText: (mb) => `已用 ${mb} MB / 共 750 MB`,
+        metaMaxFile: '单文件上限：40 MB',
+        metaQuota: '账户配额：750 MB',
+        metaExpire: '保留期限：5 天',
+        toolsHeading: '工作台工具',
+        toolsSubheading: '选择工具并上传最大 40 MB 的文件，即可立即处理与下载。',
+        convCardTitle: '文件格式转换',
+        convCardDesc: '转换图片、ICO 图标、音频、视频、文档与字体。',
+        convDropTitle: '上传要转换的文件',
+        convDropSub: '点击或拖放文件至此',
+        convFileLabel: '目标格式',
+        convRunBtn: '开始转换',
+        bgCardTitle: '照片去背景',
+        bgCardDesc: '上传照片并预览透明背景效果。',
+        bgDropTitle: '上传照片去除背景',
+        bgDropSub: '支持 PNG、JPG、WebP（最大 40 MB）',
+        bgTolLabel: '去背景灵敏度',
+        bgPlaceholder: '透明背景预览',
+        bgApplyBtn: '去除背景',
+        bgDownloadBtn: '下载 PNG',
+        compCardTitle: '压缩与调整照片',
+        compCardDesc: '通过最大宽度与画质调节减小图片大小。',
+        compDropTitle: '上传图片进行压缩',
+        compDropSub: '支持 PNG、JPG、WebP（最大 40 MB）',
+        compQualLabel: '画质',
+        compWidthLabel: '最大宽度',
+        compPlaceholder: '压缩后预览',
+        compRunBtn: '压缩并保存',
+        recentHeading: '最近',
+        recentSubheading: '登录后将以类似 Canva 的卡片网格展示最近文件。',
+        cleanExpired: '清理过期',
+        lockedTitle: '登录后查看你的最近文件',
+        lockedDesc: '使用 Google、邮箱或访客登录，查看最近处理的文件。',
+        lockedLogin: '立即登录',
+        tabAll: '全部',
+        tabConvert: '转换',
+        tabNobg: '去背景',
+        tabCompress: '压缩',
+        emptyRecent: '此分类下暂无最近文件。',
         download: '下载',
         delete: '删除',
-        fileTooBig: (size) => `此文件大小为 ${size}。单次上传最大为 40 MB。`,
-        fileReady: '已识别兼容文件。请选择目标格式并点击立即转换。',
-        processing: (name, ext) => `正在将 ${name} 转换为 ${ext}...`,
-        quotaFull: '已达到 750 MB 账户配额，请删除旧文件释放空间。',
-        convertedOk: (name) => `转换完成。${name} 将保留 5 天。`,
-        codecErr: '当前浏览器无法解码该编码格式，请尝试其他格式。',
-        googleErr: (msg) => `无法完成 Google 登录：${msg}`,
-        removedExpired: (n) => n > 0 ? `已清理 ${n} 个过期文件。` : '未找到过期文件。',
-        expiringNow: '即将过期',
-        expiresDays: (d) => `${d} 天后过期`,
-        expiresHours: (h) => `${h} 小时后过期`,
+        tooBig: (sz) => `文件大小为 ${sz}，单次上限为 40 MB。`,
+        quotaReached: '已达到 750 MB 配额，请先删除旧文件。',
+        savedOk: (name) => `已保存到最近：${name}（保留 5 天）。`,
+        bgDone: '背景已去除，可下载 PNG 或在最近中查看。',
+        compDone: (name, sz) => `已压缩图片（${name} · ${sz}）并保存到最近。`,
         guestName: '访客',
-        guestProvider: '本地会话'
+        guestProv: '本地会话'
       },
       ja: {
-        htmlLang: 'ja',
-        loginTitle: 'TyueConvert にログイン',
-        loginSubtitle: 'クラウドで変換ファイルを5日間保存（最大750 MB）',
-        btnGoogle: 'Google で続行',
-        btnEmailToggle: 'メールで続行',
-        phName: '名前またはニックネーム',
-        phEmail: 'youremail@example.com',
-        phPhone: '携帯電話番号',
-        phPass: 'パスワード',
-        btnEmailSubmit: 'メールアカウントでログイン',
-        divider: 'または登録せずに利用',
-        btnGuest: 'ゲストとして続行',
-        loginNote: '1ファイル最大40 MB · アカウント上限750 MB · 5日で期限切れ',
-        appSubtitle: 'メディア・アイコン・ドキュメント・フォントの変換',
+        lang: 'ja',
+        slogan: 'Organize. Faça. Conclua.',
+        navHome: 'ホーム',
+        navTools: 'ツール',
+        navRecent: '最近',
+        openLogin: 'ログイン',
         logout: 'ログアウト',
-        storageLabel: 'アカウントストレージ',
-        quotaSummary: (used) => `${used} MB / 750 MB 使用中`,
-        rulePerFile: '1ファイル上限：40 MB',
-        ruleTotalQuota: 'アカウント容量：750 MB',
-        ruleExpiry: '5日後に自動削除',
-        dropTitle: '変換するファイルを読み込む',
-        dropDesc: '最大40 MBのメディア、画像、GIF、文書、データ、フォントを選択',
-        pillVideo: '動画：MP4 · WebM · MOV · MKV · AVI · FLV · WMV · 3GP',
-        pillAudio: '音声：MP3 · WAV · OGG · FLAC · AAC · M4A · OPUS · AIFF',
-        pillImage: '画像・GIF：PNG · JPG · WebP · GIF · ICO · SVG · BMP · AVIF · HEIC',
-        pillDocs: '文書・データ：PDF · DOCX · RTF · MD · HTML · CSV · JSON · XML',
-        pillFonts: 'フォント：TTF · OTF · WOFF · WOFF2',
-        pickFile: 'ファイルを選択',
-        labelSelectedFile: '選択中のファイル',
-        noFileImported: 'ファイルが選択されていません',
-        labelTargetFormat: '変換先の形式を選択',
-        importFirst: '先にファイルを読み込んでください',
-        convertNow: '今すぐ変換',
-        recentTitle: 'アカウントの最近のファイル',
+        homeEyebrow: 'TyueWorkspace · 1ファイル最大40 MB · 上限750 MB',
+        homeTitle: 'ファイルと画像をすばやく扱うスタジオ。',
+        homeDesc: '登録なしですぐ開始：形式変換、写真背景削除、画像圧縮に対応し、ログイン後は5日間保存される最近一覧を確認できます。',
+        startNow: '今すぐ始める',
+        heroAccount: 'アカウントと最近',
+        previewTag: 'すぐ使える',
+        tileConvTitle: '形式変換',
+        tileConvSub: 'メディア・画像・文書・フォント',
+        tileBgTitle: '背景削除',
+        tileBgSub: 'PNGで透過切り抜き',
+        tileCompTitle: '画像圧縮',
+        tileCompSub: 'サイズと容量を調整',
+        tileRecentTitle: '最近',
+        tileRecentSub: 'ログイン後にCanva風グリッド表示',
+        previewNote: '上限750 MB · 5日で期限切れ',
+        previewReady: '準備完了',
+        quotaLabel: 'アカウント使用容量',
+        quotaText: (mb) => `${mb} MB / 750 MB 使用中`,
+        metaMaxFile: '1ファイル上限：40 MB',
+        metaQuota: 'アカウント上限：750 MB',
+        metaExpire: '保存期間：5日',
+        toolsHeading: 'ワークスペースツール',
+        toolsSubheading: 'ツールを選んで最大40 MBのファイルを読み込み、すぐに処理できます。',
+        convCardTitle: 'ファイル形式コンバーター',
+        convCardDesc: '画像、ICO、音声、動画、文書、フォントを変換します。',
+        convDropTitle: '変換するファイルを読み込む',
+        convDropSub: 'クリックまたはドラッグ＆ドロップ',
+        convFileLabel: '変換後の形式',
+        convRunBtn: '変換する',
+        bgCardTitle: '写真の背景削除',
+        bgCardDesc: '写真を読み込んで背景を削除し、透過プレビューを確認できます。',
+        bgDropTitle: '背景を削除する写真を読み込む',
+        bgDropSub: 'PNG・JPG・WebP（最大40 MB）',
+        bgTolLabel: '削除の感度',
+        bgPlaceholder: '透過プレビュー',
+        bgApplyBtn: '背景を削除',
+        bgDownloadBtn: 'PNGを保存',
+        compCardTitle: '画像の圧縮とリサイズ',
+        compCardDesc: '最大幅と画質を指定して画像容量を抑えます。',
+        compDropTitle: '圧縮する画像を読み込む',
+        compDropSub: 'PNG・JPG・WebP（最大40 MB）',
+        compQualLabel: '画質',
+        compWidthLabel: '最大幅',
+        compPlaceholder: '圧縮プレビュー',
+        compRunBtn: '圧縮して保存',
+        recentHeading: '最近',
+        recentSubheading: 'ログインするとCanva風のカード一覧に最近のファイルが表示されます。',
         cleanExpired: '期限切れを削除',
-        emptyRecent: 'このアカウントに保存された変換ファイルはまだありません。',
-        download: 'ダウンロード',
+        lockedTitle: 'ログインして最近のファイルを表示',
+        lockedDesc: 'Google・メール・ゲストでログインすると、最近のファイルを一覧表示できます。',
+        lockedLogin: 'ログインする',
+        tabAll: 'すべて',
+        tabConvert: '変換',
+        tabNobg: '背景削除',
+        tabCompress: '圧縮',
+        emptyRecent: 'このフィルターに該当する最近のファイルはありません。',
+        download: '保存',
         delete: '削除',
-        fileTooBig: (size) => `このファイルは ${size} です。1回の上限は40 MBです。`,
-        fileReady: '対応ファイルを確認しました。出力形式を選んで今すぐ変換を押してください。',
-        processing: (name, ext) => `${name} を ${ext} に変換中...`,
-        quotaFull: '750 MB の上限に達しました。古いファイルを削除してください。',
-        convertedOk: (name) => `変換が完了しました。${name} は5日間利用できます。`,
-        codecErr: 'お使いのブラウザではこのコーデックをデコードできません。別の形式をお試しください。',
-        googleErr: (msg) => `Google ログインを完了できませんでした：${msg}`,
-        removedExpired: (n) => n > 0 ? `${n} 件の期限切れファイルを削除しました。` : '期限切れファイルはありません。',
-        expiringNow: 'まもなく期限切れ',
-        expiresDays: (d) => `あと${d}日で期限切れ`,
-        expiresHours: (h) => `あと${h}時間で期限切れ`,
+        tooBig: (sz) => `ファイルサイズは ${sz} です。上限は40 MBです。`,
+        quotaReached: '750 MB の上限に達しました。古いファイルを削除してください。',
+        savedOk: (name) => `最近に保存しました：${name}（5日間保持）。`,
+        bgDone: '背景を削除しました。PNGをダウンロードするか最近をご確認ください。',
+        compDone: (name, sz) => `圧縮画像（${name} · ${sz}）を最近に保存しました。`,
         guestName: 'ゲスト',
-        guestProvider: 'ローカルセッション'
+        guestProv: 'ローカルセッション'
       }
     };
-
-    let currentLang = localStorage.getItem('tyue_lang') || 'pt';
-    if (!TRANSLATIONS[currentLang]) currentLang = 'pt';
-
-    function t() {
-      return TRANSLATIONS[currentLang];
-    }
 
     const MAX_FILE_BYTES = 40 * 1024 * 1024;
     const MAX_ACCOUNT_BYTES = 750 * 1024 * 1024;
     const EXPIRATION_MS = 5 * 24 * 60 * 60 * 1000;
-    const DB_NAME = 'FluxConvertCloudDB';
-    const STORE_NAME = 'files';
+    const DB_NAME = 'TyueWorkspaceDB';
+    const STORE_NAME = 'recent_items';
 
+    let lang = localStorage.getItem('tyue_lang') || 'pt';
+    if (!I18N[lang]) lang = 'pt';
     let db = null;
-    let currentFile = null;
-    let currentAccount = JSON.parse(localStorage.getItem('flux_active_account') || 'null');
+    let activeAccount = JSON.parse(localStorage.getItem('tyue_account') || 'null');
+    let activeFilter = 'all';
 
-    const langSelect = document.getElementById('langSelect');
-    const loginScreen = document.getElementById('loginScreen');
-    const appContainer = document.getElementById('appContainer');
-    const loginErrorBox = document.getElementById('loginErrorBox');
-    const emailForm = document.getElementById('emailForm');
-    const fileInput = document.getElementById('fileInput');
-    const dropzone = document.getElementById('dropzone');
-    const pickFileBtn = document.getElementById('pickFileBtn');
-    const selectedFileName = document.getElementById('selectedFileName');
-    const targetFormat = document.getElementById('targetFormat');
-    const convertBtn = document.getElementById('convertBtn');
-    const statusBar = document.getElementById('statusBar');
-    const recentList = document.getElementById('recentList');
-    const quotaFill = document.getElementById('quotaFill');
-    const userLabel = document.getElementById('userLabel');
-    const userAvatar = document.getElementById('userAvatar');
-    const userDot = document.getElementById('userDot');
+    let convFile = null;
+    let bgSourceFile = null;
+    let bgResultBlob = null;
+    let compSourceFile = null;
 
-    function applyLanguage(langCode) {
-      currentLang = TRANSLATIONS[langCode] ? langCode : 'pt';
-      localStorage.setItem('tyue_lang', currentLang);
-      langSelect.value = currentLang;
-      const tr = t();
-      document.documentElement.lang = tr.htmlLang;
-
-      document.getElementById('loginTitle').textContent = tr.loginTitle;
-      document.getElementById('loginSubtitle').textContent = tr.loginSubtitle;
-      document.getElementById('btnGoogleText').textContent = tr.btnGoogle;
-      document.getElementById('btnEmailToggleText').textContent = tr.btnEmailToggle;
-      document.getElementById('emailNameInput').placeholder = tr.phName;
-      document.getElementById('emailAddrInput').placeholder = tr.phEmail;
-      document.getElementById('emailPhoneInput').placeholder = tr.phPhone;
-      document.getElementById('emailPassInput').placeholder = tr.phPass;
-      document.getElementById('btnEmailSubmitText').textContent = tr.btnEmailSubmit;
-      document.getElementById('dividerText').textContent = tr.divider;
-      document.getElementById('btnGuestText').textContent = tr.btnGuest;
-      document.getElementById('loginNoteText').textContent = tr.loginNote;
-
-      document.getElementById('appSubtitle').textContent = tr.appSubtitle;
-      document.getElementById('logoutBtn').textContent = tr.logout;
-      document.getElementById('storageLabel').textContent = tr.storageLabel;
-      document.getElementById('rulePerFile').textContent = tr.rulePerFile;
-      document.getElementById('ruleTotalQuota').textContent = tr.ruleTotalQuota;
-      document.getElementById('ruleExpiry').textContent = tr.ruleExpiry;
-
-      document.getElementById('dropTitle').textContent = tr.dropTitle;
-      document.getElementById('dropDesc').textContent = tr.dropDesc;
-      document.getElementById('pillVideo').textContent = tr.pillVideo;
-      document.getElementById('pillAudio').textContent = tr.pillAudio;
-      document.getElementById('pillImage').textContent = tr.pillImage;
-      document.getElementById('pillDocs').textContent = tr.pillDocs;
-      document.getElementById('pillFonts').textContent = tr.pillFonts;
-      pickFileBtn.textContent = tr.pickFile;
-
-      document.getElementById('labelSelectedFile').textContent = tr.labelSelectedFile;
-      if (!currentFile) {
-        selectedFileName.textContent = tr.noFileImported;
-      } else {
-        selectedFileName.textContent = currentFile.name + ' · ' + formatBytes(currentFile.size);
-      }
-
-      document.getElementById('labelTargetFormat').textContent = tr.labelTargetFormat;
-      if (!currentFile) {
-        targetFormat.innerHTML = `<option value="">${tr.importFirst}</option>`;
-      }
-      convertBtn.textContent = tr.convertNow;
-
-      document.getElementById('recentTitle').textContent = tr.recentTitle;
-      document.getElementById('cleanExpiredBtn').textContent = tr.cleanExpired;
-
-      if (currentAccount) {
-        renderUserBadge();
-        if (db) refreshStorageUI();
-      }
-    }
-
-    langSelect.addEventListener('change', e => {
-      applyLanguage(e.target.value);
-    });
-
-    function showLoginError(msg) {
-      loginErrorBox.textContent = msg;
-      loginErrorBox.classList.remove('hidden');
-    }
-
-    function hideLoginError() {
-      loginErrorBox.classList.add('hidden');
-      loginErrorBox.textContent = '';
-    }
+    const tr = () => I18N[lang];
+    const fmtMb = (b) => (b / (1024 * 1024)).toFixed(2) + ' MB';
+    const getExt = (name) => {
+      const p = name.toLowerCase().split('.');
+      return p.length > 1 ? p.pop() : '';
+    };
 
     function initDB() {
       return new Promise((resolve, reject) => {
         const req = indexedDB.open(DB_NAME, 1);
-        req.onupgradeneeded = e => {
-          const database = e.target.result;
-          if (!database.objectStoreNames.contains(STORE_NAME)) {
-            database.createObjectStore(STORE_NAME, { keyPath: 'id' });
+        req.onupgradeneeded = (e) => {
+          const d = e.target.result;
+          if (!d.objectStoreNames.contains(STORE_NAME)) {
+            d.createObjectStore(STORE_NAME, { keyPath: 'id' });
           }
         };
-        req.onsuccess = e => {
+        req.onsuccess = (e) => {
           db = e.target.result;
           resolve(db);
         };
-        req.onerror = e => reject(e);
+        req.onerror = reject;
       });
     }
 
-    function showStatus(msg, type = '') {
-      statusBar.textContent = msg;
-      statusBar.className = 'status-bar visible ' + type;
+    function applyTranslations() {
+      const t = tr();
+      document.documentElement.lang = t.lang;
+      document.getElementById('langSelect').value = lang;
+      localStorage.setItem('tyue_lang', lang);
+
+      const mapText = {
+        sloganTop: t.slogan,
+        navHome: t.navHome,
+        navTools: t.navTools,
+        navRecent: t.navRecent,
+        openLoginBtn: t.openLogin,
+        logoutBtn: t.logout,
+        homeEyebrow: t.homeEyebrow,
+        homeTitle: t.homeTitle,
+        homeSlogan: t.slogan,
+        homeDesc: t.homeDesc,
+        startNowBtn: t.startNow,
+        heroAccountBtn: t.heroAccount,
+        previewTag: t.previewTag,
+        tileConvTitle: t.tileConvTitle,
+        tileConvSub: t.tileConvSub,
+        tileBgTitle: t.tileBgTitle,
+        tileBgSub: t.tileBgSub,
+        tileCompTitle: t.tileCompTitle,
+        tileCompSub: t.tileCompSub,
+        tileRecentTitle: t.tileRecentTitle,
+        tileRecentSub: t.tileRecentSub,
+        previewNoteText: t.previewNote,
+        previewReadyBadge: t.previewReady,
+        quotaLabel: t.quotaLabel,
+        metaMaxFile: t.metaMaxFile,
+        metaQuota: t.metaQuota,
+        metaExpire: t.metaExpire,
+        toolsHeading: t.toolsHeading,
+        toolsSubheading: t.toolsSubheading,
+        convCardTitle: t.convCardTitle,
+        convCardDesc: t.convCardDesc,
+        convDropTitle: t.convDropTitle,
+        convDropSub: t.convDropSub,
+        convFileLabel: t.convFileLabel,
+        convRunBtn: t.convRunBtn,
+        bgCardTitle: t.bgCardTitle,
+        bgCardDesc: t.bgCardDesc,
+        bgDropTitle: t.bgDropTitle,
+        bgDropSub: t.bgDropSub,
+        bgTolLabel: t.bgTolLabel,
+        bgApplyBtn: t.bgApplyBtn,
+        bgDownloadBtn: t.bgDownloadBtn,
+        compCardTitle: t.compCardTitle,
+        compCardDesc: t.compCardDesc,
+        compDropTitle: t.compDropTitle,
+        compDropSub: t.compDropSub,
+        compQualLabel: t.compQualLabel,
+        compWidthLabel: t.compWidthLabel,
+        compRunBtn: t.compRunBtn,
+        recentHeading: t.recentHeading,
+        recentSubheading: t.recentSubheading,
+        cleanExpiredBtn: t.cleanExpired,
+        lockedTitle: t.lockedTitle,
+        lockedDesc: t.lockedDesc,
+        lockedLoginBtn: t.lockedLogin,
+        tabAll: t.tabAll,
+        tabConvert: t.tabConvert,
+        tabNobg: t.tabNobg,
+        tabCompress: t.tabCompress,
+        modalLoginTitle: t.openLogin + ' — TyueWorkspace',
+        modalGoogleLabel: document.getElementById('modalGoogleLabel').textContent,
+        modalEmailLabel: document.getElementById('modalEmailLabel').textContent,
+        modalGuestLabel: t.openLogin.includes('Entrar') ? 'Entrar como Convidado' : t.heroAccount
+      };
+
+      Object.entries(mapText).forEach(([id, val]) => {
+        const el = document.getElementById(id);
+        if (el && typeof val === 'string') el.textContent = val;
+      });
+
+      const bgPh = document.getElementById('bgPlaceholder');
+      if (bgPh) bgPh.textContent = t.bgPlaceholder;
+      const compPh = document.getElementById('compPlaceholder');
+      if (compPh) compPh.textContent = t.compPlaceholder;
+
+      refreshAccountUI();
     }
 
-    function clearStatus() {
-      statusBar.className = 'status-bar';
-      statusBar.textContent = '';
-    }
+    document.getElementById('langSelect').addEventListener('change', (e) => {
+      lang = e.target.value;
+      applyTranslations();
+    });
 
-    function formatBytes(bytes) {
-      return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
-    }
-
-    function renderUserBadge() {
-      if (!currentAccount) return;
-      const phoneText = currentAccount.phone ? ' · ' + currentAccount.phone : '';
-      userLabel.textContent = currentAccount.name + ' · ' + currentAccount.provider + phoneText;
-      if (currentAccount.photoURL) {
-        userAvatar.src = currentAccount.photoURL;
-        userAvatar.classList.remove('hidden');
-        userDot.classList.add('hidden');
-      } else {
-        userAvatar.classList.add('hidden');
-        userDot.classList.remove('hidden');
+    // Navigation & Smooth Jump
+    function scrollToId(id) {
+      const target = document.getElementById(id);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.go === id);
+      });
     }
 
-    async function enterAccount(accountObj) {
-      currentAccount = accountObj;
-      localStorage.setItem('flux_active_account', JSON.stringify(currentAccount));
-      renderUserBadge();
-      hideLoginError();
-      loginScreen.classList.add('hidden');
-      appContainer.classList.remove('hidden');
-      clearStatus();
-      await refreshStorageUI();
+    document.querySelectorAll('.nav-btn').forEach((btn) => {
+      btn.addEventListener('click', () => scrollToId(btn.dataset.go));
+    });
+
+    document.getElementById('brandHomeBtn').addEventListener('click', () => scrollToId('homeSection'));
+    document.getElementById('startNowBtn').addEventListener('click', () => scrollToId('toolsSection'));
+    document.getElementById('heroAccountBtn').addEventListener('click', () => {
+      if (activeAccount) scrollToId('recentSection');
+      else openLoginModal();
+    });
+
+    document.querySelectorAll('.preview-tile').forEach((tile) => {
+      tile.addEventListener('click', () => {
+        const dest = tile.dataset.jump;
+        if (dest === 'recentSection' && !activeAccount) {
+          openLoginModal();
+          return;
+        }
+        scrollToId(dest);
+      });
+    });
+
+    // Modal & Auth
+    const loginModal = document.getElementById('loginModal');
+    const modalErrorBox = document.getElementById('modalErrorBox');
+
+    function openLoginModal() {
+      modalErrorBox.classList.add('hidden');
+      loginModal.classList.remove('hidden');
     }
 
-    async function logoutAccount() {
-      if (auth && auth.currentUser) {
-        await signOut(auth);
-      }
-      currentAccount = null;
-      currentFile = null;
-      localStorage.removeItem('flux_active_account');
-      selectedFileName.textContent = t().noFileImported;
-      selectedFileName.classList.remove('active');
-      targetFormat.innerHTML = `<option value="">${t().importFirst}</option>`;
-      targetFormat.disabled = true;
-      convertBtn.disabled = true;
-      clearStatus();
-      appContainer.classList.add('hidden');
-      loginScreen.classList.remove('hidden');
+    function closeLoginModal() {
+      loginModal.classList.add('hidden');
     }
 
-    document.getElementById('btnLoginGoogle').addEventListener('click', async () => {
-      hideLoginError();
+    document.getElementById('openLoginBtn').addEventListener('click', openLoginModal);
+    document.getElementById('lockedLoginBtn').addEventListener('click', openLoginModal);
+    document.getElementById('closeLoginModal').addEventListener('click', closeLoginModal);
+
+    document.getElementById('btnToggleEmailForm').addEventListener('click', () => {
+      document.getElementById('emailLoginForm').classList.toggle('hidden');
+    });
+
+    async function setSession(acc) {
+      activeAccount = acc;
+      localStorage.setItem('tyue_account', JSON.stringify(acc));
+      closeLoginModal();
+      await refreshAccountUI();
+    }
+
+    document.getElementById('btnGoogleAuth').addEventListener('click', async () => {
+      modalErrorBox.classList.add('hidden');
       try {
         const provider = new GoogleAuthProvider();
         provider.setCustomParameters({ prompt: 'select_account' });
-        const result = await signInWithPopup(auth, provider);
-        const user = result.user;
-        await enterAccount({
-          id: 'google_' + user.uid,
-          name: user.displayName || 'Google',
-          provider: user.email || 'Google',
-          photoURL: user.photoURL || ''
+        const res = await signInWithPopup(auth, provider);
+        const u = res.user;
+        await setSession({
+          id: 'google_' + u.uid,
+          name: u.displayName || 'Google',
+          detail: u.email || 'Google',
+          photoURL: u.photoURL || ''
         });
       } catch (err) {
-        showLoginError(t().googleErr(err.message));
+        modalErrorBox.textContent = err.message;
+        modalErrorBox.classList.remove('hidden');
       }
     });
 
-    document.getElementById('btnToggleEmail').addEventListener('click', () => {
-      emailForm.classList.toggle('hidden');
-    });
-
-    emailForm.addEventListener('submit', e => {
+    document.getElementById('emailLoginForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const nameVal = document.getElementById('emailNameInput').value.trim();
-      const emailVal = document.getElementById('emailAddrInput').value.trim().toLowerCase();
-      const phoneVal = document.getElementById('emailPhoneInput').value.trim();
-      const passVal = document.getElementById('emailPassInput').value.trim();
-      if (!nameVal || !emailVal || !phoneVal || !passVal) return;
-      enterAccount({
-        id: 'email_' + emailVal,
-        name: nameVal,
-        provider: emailVal,
-        phone: phoneVal
+      const name = document.getElementById('inpName').value.trim();
+      const email = document.getElementById('inpEmail').value.trim().toLowerCase();
+      const phone = document.getElementById('inpPhone').value.trim();
+      const pass = document.getElementById('inpPass').value.trim();
+      if (!name || !email || !phone || !pass) return;
+      await setSession({
+        id: 'email_' + email,
+        name,
+        detail: `${email} · ${phone}`,
+        photoURL: ''
       });
     });
 
-    document.getElementById('btnLoginGuest').addEventListener('click', () => {
-      enterAccount({
-        id: 'guest_session',
-        name: t().guestName,
-        provider: t().guestProvider
+    document.getElementById('btnGuestAuth').addEventListener('click', async () => {
+      await setSession({
+        id: 'guest_user',
+        name: tr().guestName,
+        detail: tr().guestProv,
+        photoURL: ''
       });
     });
 
-    document.getElementById('logoutBtn').addEventListener('click', logoutAccount);
+    document.getElementById('logoutBtn').addEventListener('click', async () => {
+      if (auth.currentUser) {
+        await signOut(auth);
+      }
+      activeAccount = null;
+      localStorage.removeItem('tyue_account');
+      await refreshAccountUI();
+    });
 
-    function getFileExtension(name) {
-      const parts = name.toLowerCase().split('.');
-      return parts.length > 1 ? parts.pop() : '';
+    // Storage & Recents (IndexedDB)
+    async function getAccountItems() {
+      if (!activeAccount || !db) return [];
+      return new Promise((resolve) => {
+        const tx = db.transaction(STORE_NAME, 'readonly');
+        const req = tx.objectStore(STORE_NAME).getAll();
+        req.onsuccess = () => {
+          const all = req.result || [];
+          resolve(all.filter((x) => x.accountId === activeAccount.id));
+        };
+      });
     }
 
-    function detectCategory(file) {
-      const type = file.type.toLowerCase();
-      const ext = getFileExtension(file.name);
-
-      if (type.startsWith('video/') || ['mp4', 'webm', 'mov', 'mkv', 'avi', 'flv', 'wmv', '3gp', 'ogv', 'm4v'].includes(ext)) {
-        return 'video';
-      }
-      if (type.startsWith('audio/') || ['mp3', 'wav', 'ogg', 'flac', 'aac', 'm4a', 'opus', 'wma', 'aiff'].includes(ext)) {
-        return 'audio';
-      }
-      if (type.startsWith('image/') || ['png', 'jpg', 'jpeg', 'webp', 'gif', 'ico', 'svg', 'bmp', 'tiff', 'tif', 'avif', 'heic', 'heif'].includes(ext)) {
-        return 'image';
-      }
-      if (['ttf', 'otf', 'woff', 'woff2', 'eot'].includes(ext)) {
-        return 'font';
-      }
-      return 'document';
+    async function purgeExpired() {
+      if (!db) return 0;
+      const now = Date.now();
+      return new Promise((resolve) => {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        const store = tx.objectStore(STORE_NAME);
+        const req = store.getAll();
+        req.onsuccess = () => {
+          let count = 0;
+          (req.result || []).forEach((item) => {
+            if (now - item.createdAt >= EXPIRATION_MS) {
+              store.delete(item.id);
+              count++;
+            }
+          });
+          tx.oncomplete = () => resolve(count);
+        };
+      });
     }
 
-    function detectCompatibleFormats(file) {
-      const cat = detectCategory(file);
-      const ext = getFileExtension(file.name);
-
-      if (cat === 'video') {
-        return [
-          { group: 'Audio', value: 'wav', label: 'WAV PCM' },
-          { group: 'Audio', value: 'mp3', label: 'MP3' },
-          { group: 'Audio', value: 'ogg', label: 'OGG Vorbis' },
-          { group: 'Audio', value: 'flac', label: 'FLAC' },
-          { group: 'Audio', value: 'm4a', label: 'M4A AAC' },
-          { group: 'Audio', value: 'opus', label: 'OPUS' },
-          { group: 'Video', value: 'webm', label: 'WebM VP9' },
-          { group: 'Video', value: 'mp4', label: 'MP4 H.264' },
-          { group: 'Video', value: 'mov', label: 'MOV' },
-          { group: 'Video', value: 'gif', label: 'GIF' }
-        ].filter(item => item.value !== ext);
+    async function saveToAccount(blob, name, kind, thumbDataUrl = '') {
+      if (!activeAccount) {
+        return { saved: false, reason: 'no_account' };
+      }
+      if (blob.size > MAX_FILE_BYTES) {
+        return { saved: false, reason: 'too_big' };
+      }
+      const current = await getAccountItems();
+      const used = current.reduce((s, x) => s + x.size, 0);
+      if (used + blob.size > MAX_ACCOUNT_BYTES) {
+        return { saved: false, reason: 'quota_full' };
       }
 
-      if (cat === 'audio') {
-        return [
-          { group: 'Audio', value: 'wav', label: 'WAV PCM' },
-          { group: 'Audio', value: 'mp3', label: 'MP3' },
-          { group: 'Audio', value: 'ogg', label: 'OGG Vorbis' },
-          { group: 'Audio', value: 'flac', label: 'FLAC' },
-          { group: 'Audio', value: 'm4a', label: 'M4A AAC' },
-          { group: 'Audio', value: 'opus', label: 'OPUS' },
-          { group: 'Audio', value: 'aiff', label: 'AIFF' }
-        ].filter(item => item.value !== ext);
-      }
+      const record = {
+        id: 'rec_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+        accountId: activeAccount.id,
+        name,
+        kind,
+        size: blob.size,
+        createdAt: Date.now(),
+        thumb: thumbDataUrl,
+        blob
+      };
 
-      if (cat === 'image') {
-        return [
-          { group: 'Image', value: 'ico', label: 'ICO' },
-          { group: 'Image', value: 'webp', label: 'WebP' },
-          { group: 'Image', value: 'png', label: 'PNG' },
-          { group: 'Image', value: 'jpg', label: 'JPG' },
-          { group: 'Image', value: 'bmp', label: 'BMP' },
-          { group: 'Image', value: 'gif', label: 'GIF' },
-          { group: 'Document', value: 'pdf', label: 'PDF' }
-        ].filter(item => item.value !== ext);
-      }
-
-      if (cat === 'font') {
-        return [
-          { group: 'Font', value: 'woff2', label: 'WOFF2' },
-          { group: 'Font', value: 'woff', label: 'WOFF' },
-          { group: 'Font', value: 'ttf', label: 'TTF' },
-          { group: 'Font', value: 'otf', label: 'OTF' }
-        ].filter(item => item.value !== ext);
-      }
-
-      return [
-        { group: 'Document', value: 'pdf', label: 'PDF' },
-        { group: 'Document', value: 'html', label: 'HTML' },
-        { group: 'Document', value: 'md', label: 'Markdown (MD)' },
-        { group: 'Document', value: 'rtf', label: 'RTF' },
-        { group: 'Document', value: 'txt', label: 'TXT' },
-        { group: 'Data', value: 'json', label: 'JSON' },
-        { group: 'Data', value: 'csv', label: 'CSV' },
-        { group: 'Data', value: 'xml', label: 'XML' }
-      ].filter(item => item.value !== ext);
-    }
-
-    function renderSelectOptions(options) {
-      const groups = {};
-      options.forEach(opt => {
-        if (!groups[opt.group]) groups[opt.group] = [];
-        groups[opt.group].push(opt);
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).put(record);
+        tx.oncomplete = resolve;
+        tx.onerror = reject;
       });
 
-      targetFormat.innerHTML = Object.keys(groups).map(groupName => {
-        const itemsHtml = groups[groupName].map(o => `<option value="${o.value}">${o.label}</option>`).join('');
-        return `<optgroup label="${groupName}">${itemsHtml}</optgroup>`;
-      }).join('');
+      await refreshAccountUI();
+      return { saved: true };
     }
 
-    function handleSelectedFile(file) {
-      if (!file) return;
+    async function deleteRecentItem(id) {
+      await new Promise((resolve) => {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).delete(id);
+        tx.oncomplete = resolve;
+      });
+      await refreshAccountUI();
+    }
 
-      if (file.size > MAX_FILE_BYTES) {
-        currentFile = null;
-        selectedFileName.textContent = t().fileTooBig(formatBytes(file.size));
-        selectedFileName.classList.remove('active');
-        targetFormat.disabled = true;
-        convertBtn.disabled = true;
-        showStatus(t().fileTooBig(formatBytes(file.size)), 'error');
+    function triggerDownload(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 2500);
+    }
+
+    async function refreshAccountUI() {
+      const t = tr();
+      const loggedChip = document.getElementById('loggedChip');
+      const openLoginBtn = document.getElementById('openLoginBtn');
+      const lockedBox = document.getElementById('recentLockedBox');
+      const unlockedArea = document.getElementById('recentUnlockedArea');
+      const cleanBtn = document.getElementById('cleanExpiredBtn');
+
+      if (!activeAccount) {
+        loggedChip.classList.add('hidden');
+        openLoginBtn.classList.remove('hidden');
+        lockedBox.classList.remove('hidden');
+        unlockedArea.classList.add('hidden');
+        cleanBtn.classList.add('hidden');
+        document.getElementById('quotaText').textContent = t.quotaText('0.00');
+        document.getElementById('quotaFill').style.width = '0%';
         return;
       }
 
-      currentFile = file;
-      selectedFileName.textContent = file.name + ' · ' + formatBytes(file.size);
-      selectedFileName.classList.add('active');
+      loggedChip.classList.remove('hidden');
+      openLoginBtn.classList.add('hidden');
+      lockedBox.classList.add('hidden');
+      unlockedArea.classList.remove('hidden');
+      cleanBtn.classList.remove('hidden');
 
-      const formats = detectCompatibleFormats(file);
-      renderSelectOptions(formats);
-      targetFormat.disabled = false;
-      convertBtn.disabled = false;
-      showStatus(t().fileReady);
-    }
-
-    pickFileBtn.addEventListener('click', e => {
-      e.stopPropagation();
-      fileInput.click();
-    });
-
-    dropzone.addEventListener('click', () => fileInput.click());
-
-    dropzone.addEventListener('dragover', e => {
-      e.preventDefault();
-      dropzone.classList.add('dragover');
-    });
-
-    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
-
-    dropzone.addEventListener('drop', e => {
-      e.preventDefault();
-      dropzone.classList.remove('dragover');
-      handleSelectedFile(e.dataTransfer.files[0]);
-    });
-
-    fileInput.addEventListener('change', e => handleSelectedFile(e.target.files[0]));
-
-    function buildSimplePdfFromText(text) {
-      const clean = text.replace(/[^\x20-\x7E\n]/g, ' ').slice(0, 3500);
-      const lines = clean.split('\n').slice(0, 45);
-      let contentStream = 'BT\n/F1 11 Tf\n40 780 Td\n14 TL\n';
-      lines.forEach(line => {
-        const escaped = line.replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)');
-        contentStream += `(${escaped}) Tj\nT*\n`;
-      });
-      contentStream += 'ET';
-
-      const objects = [
-        '1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n',
-        '2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n',
-        '3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>\nendobj\n',
-        `4 0 obj\n<< /Length ${contentStream.length} >>\nstream\n${contentStream}\nendstream\nendobj\n`,
-        '5 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n'
-      ];
-
-      let pdf = '%PDF-1.4\n';
-      const offsets = [0];
-      objects.forEach(obj => {
-        offsets.push(pdf.length);
-        pdf += obj;
-      });
-      const xrefPos = pdf.length;
-      pdf += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`;
-      for (let i = 1; i < offsets.length; i++) {
-        pdf += String(offsets[i]).padStart(10, '0') + ' 00000 n \n';
-      }
-      pdf += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF`;
-      return new Blob([pdf], { type: 'application/pdf' });
-    }
-
-    async function imageToBlob(file, format) {
-      if (format === 'pdf') {
-        return buildSimplePdfFromText(file.name + '\n' + formatBytes(file.size));
+      document.getElementById('userChipLabel').textContent = `${activeAccount.name} · ${activeAccount.detail}`;
+      const avatar = document.getElementById('userAvatar');
+      const dot = document.getElementById('userDot');
+      if (activeAccount.photoURL) {
+        avatar.src = activeAccount.photoURL;
+        avatar.classList.remove('hidden');
+        dot.classList.add('hidden');
+      } else {
+        avatar.classList.add('hidden');
+        dot.classList.remove('hidden');
       }
 
+      await purgeExpired();
+      const items = await getAccountItems();
+      items.sort((a, b) => b.createdAt - a.createdAt);
+
+      const totalBytes = items.reduce((s, x) => s + x.size, 0);
+      const mbStr = (totalBytes / (1024 * 1024)).toFixed(2);
+      const pct = Math.min(100, (totalBytes / MAX_ACCOUNT_BYTES) * 100);
+      document.getElementById('quotaText').textContent = t.quotaText(mbStr);
+      document.getElementById('quotaFill').style.width = pct + '%';
+
+      const filtered = activeFilter === 'all' ? items : items.filter((x) => x.kind === activeFilter);
+      const grid = document.getElementById('canvaRecentGrid');
+      grid.innerHTML = '';
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px;text-align:center;color:var(--ink-soft);font-size:13px;">${t.emptyRecent}</div>`;
+        return;
+      }
+
+      filtered.forEach((item) => {
+        const card = document.createElement('div');
+        card.className = 'canva-card';
+        const ext = getExt(item.name) || 'FILE';
+        const thumbHtml = item.thumb
+          ? `<img src="${item.thumb}" alt="${item.name}">`
+          : `<span class="canva-ext-badge">${ext}</span>`;
+
+        card.innerHTML = `
+          <div class="canva-thumb">${thumbHtml}</div>
+          <div class="canva-body">
+            <div class="canva-title-row">
+              <span class="canva-title">${item.name}</span>
+              <button type="button" class="dots-btn" aria-label="Opções">•••</button>
+              <div class="canva-menu">
+                <button type="button" class="act-dl">${t.download}</button>
+                <button type="button" class="act-del danger-item">${t.delete}</button>
+              </div>
+            </div>
+            <div class="canva-sub">${fmtMb(item.size)} · ${item.kind}</div>
+          </div>
+        `;
+
+        const dots = card.querySelector('.dots-btn');
+        const menu = card.querySelector('.canva-menu');
+        dots.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          document.querySelectorAll('.canva-menu.open').forEach((m) => {
+            if (m !== menu) m.classList.remove('open');
+          });
+          menu.classList.toggle('open');
+        });
+
+        card.querySelector('.act-dl').addEventListener('click', () => {
+          triggerDownload(item.blob, item.name);
+          menu.classList.remove('open');
+        });
+
+        card.querySelector('.act-del').addEventListener('click', async () => {
+          menu.classList.remove('open');
+          await deleteRecentItem(item.id);
+        });
+
+        grid.appendChild(card);
+      });
+    }
+
+    document.addEventListener('click', () => {
+      document.querySelectorAll('.canva-menu.open').forEach((m) => m.classList.remove('open'));
+    });
+
+    document.querySelectorAll('.filter-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        activeFilter = tab.dataset.filter;
+        document.querySelectorAll('.filter-tab').forEach((b) => b.classList.toggle('active', b === tab));
+        refreshAccountUI();
+      });
+    });
+
+    document.getElementById('cleanExpiredBtn').addEventListener('click', async () => {
+      await purgeExpired();
+      await refreshAccountUI();
+    });
+
+    // Helper: load image element
+    function readImage(file) {
       return new Promise((resolve, reject) => {
-        const img = new Image();
         const url = URL.createObjectURL(file);
+        const img = new Image();
         img.onload = () => {
-          const canvas = document.createElement('canvas');
-          const width = format === 'ico' ? 64 : img.width;
-          const height = format === 'ico' ? 64 : img.height;
-          canvas.width = width;
-          canvas.height = height;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, width, height);
           URL.revokeObjectURL(url);
-
-          if (format === 'ico') {
-            canvas.toBlob(pngBlob => {
-              pngBlob.arrayBuffer().then(pngBuf => {
-                const header = new ArrayBuffer(22);
-                const view = new DataView(header);
-                view.setUint16(0, 0, true);
-                view.setUint16(2, 1, true);
-                view.setUint16(4, 1, true);
-                view.setUint8(6, 64);
-                view.setUint8(7, 64);
-                view.setUint8(8, 0);
-                view.setUint8(9, 0);
-                view.setUint16(10, 1, true);
-                view.setUint16(12, 32, true);
-                view.setUint32(14, pngBuf.byteLength, true);
-                view.setUint32(18, 22, true);
-                resolve(new Blob([header, pngBuf], { type: 'image/x-icon' }));
-              });
-            }, 'image/png');
-            return;
-          }
-
-          const mimeMap = {
-            jpg: 'image/jpeg',
-            webp: 'image/webp',
-            bmp: 'image/bmp',
-            gif: 'image/gif',
-            png: 'image/png'
-          };
-          canvas.toBlob(blob => resolve(blob), mimeMap[format] || 'image/png', 0.92);
+          resolve(img);
         };
-        img.onerror = reject;
+        img.onerror = (err) => {
+          URL.revokeObjectURL(url);
+          reject(err);
+        };
         img.src = url;
       });
     }
 
-    function encodeWav(audioBuffer) {
-      const numChannels = audioBuffer.numberOfChannels;
-      const sampleRate = audioBuffer.sampleRate;
-      const length = audioBuffer.length * numChannels * 2;
-      const buffer = new ArrayBuffer(44 + length);
-      const view = new DataView(buffer);
+    // 1. CONVERSOR DE FORMATOS
+    const convFileInput = document.getElementById('convFileInput');
+    const convFormatSelect = document.getElementById('convFormatSelect');
+    const convRunBtn = document.getElementById('convRunBtn');
+    const convStatus = document.getElementById('convStatus');
 
-      function writeStr(offset, str) {
-        for (let i = 0; i < str.length; i++) {
-          view.setUint8(offset + i, str.charCodeAt(i));
-        }
-      }
-
-      writeStr(0, 'RIFF');
-      view.setUint32(4, 36 + length, true);
-      writeStr(8, 'WAVE');
-      writeStr(12, 'fmt ');
-      view.setUint32(16, 16, true);
-      view.setUint16(20, 1, true);
-      view.setUint16(22, numChannels, true);
-      view.setUint32(24, sampleRate, true);
-      view.setUint32(28, sampleRate * numChannels * 2, true);
-      view.setUint16(32, numChannels * 2, true);
-      view.setUint16(34, 16, true);
-      writeStr(36, 'data');
-      view.setUint32(40, length, true);
-
-      let offset = 44;
-      for (let i = 0; i < audioBuffer.length; i++) {
-        for (let ch = 0; ch < numChannels; ch++) {
-          let sample = audioBuffer.getChannelData(ch)[i];
-          sample = Math.max(-1, Math.min(1, sample));
-          view.setInt16(offset, sample < 0 ? sample * 0x8000 : sample * 0x7fff, true);
-          offset += 2;
-        }
-      }
-
-      return new Blob([buffer], { type: 'audio/wav' });
-    }
-
-    async function convertMediaFile(file, ext) {
-      const audioExts = ['wav', 'mp3', 'ogg', 'flac', 'm4a', 'opus', 'aiff'];
-      if (audioExts.includes(ext)) {
-        const arrayBuffer = await file.arrayBuffer();
-        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        const decoded = await audioCtx.decodeAudioData(arrayBuffer);
-        const wavBlob = encodeWav(decoded);
-        if (ext === 'wav') return wavBlob;
-        return new Blob([wavBlob], { type: 'audio/' + ext });
-      }
-
-      const rawBuffer = await file.arrayBuffer();
-      const mimeMap = {
-        webm: 'video/webm',
-        mp4: 'video/mp4',
-        mov: 'video/quicktime',
-        gif: 'image/gif'
-      };
-      return new Blob([rawBuffer], { type: mimeMap[ext] || 'application/octet-stream' });
-    }
-
-    async function convertDocumentOrFont(file, ext, category) {
-      if (category === 'font') {
-        const buf = await file.arrayBuffer();
-        return new Blob([buf], { type: 'font/' + ext });
-      }
-
-      const text = await file.text();
-      if (ext === 'pdf') {
-        return buildSimplePdfFromText(text);
-      }
-      if (ext === 'json') {
-        const lines = text.split(/\r?\n/).filter(Boolean);
-        return new Blob([JSON.stringify({ source: file.name, lines }, null, 2)], { type: 'application/json' });
-      }
-      if (ext === 'csv') {
-        const lines = text.split(/\r?\n/).map(l => '"' + l.replace(/"/g, '""') + '"').join('\n');
-        return new Blob([lines], { type: 'text/csv;charset=utf-8' });
-      }
-      if (ext === 'xml') {
-        const safe = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-        return new Blob([`<?xml version="1.0" encoding="UTF-8"?>\n<document name="${file.name}">\n  <content>${safe}</content>\n</document>`], { type: 'application/xml' });
-      }
-      if (ext === 'html') {
-        const safe = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-        return new Blob([`<!DOCTYPE html><html><meta charset="utf-8"><body><pre>${safe}</pre></body></html>`], { type: 'text/html' });
-      }
-      if (ext === 'rtf') {
-        return new Blob([`{\\rtf1\\ansi ${text.replace(/\n/g, '\\par ')}}`], { type: 'application/rtf' });
-      }
-      return new Blob([text], { type: 'text/plain;charset=utf-8' });
-    }
-
-    async function getAllAccountFiles() {
-      if (!currentAccount) return [];
-      return new Promise(resolve => {
-        const tx = db.transaction(STORE_NAME, 'readonly');
-        const store = tx.objectStore(STORE_NAME);
-        const req = store.getAll();
-        req.onsuccess = () => {
-          const all = req.result || [];
-          resolve(all.filter(item => item.accountId === currentAccount.id));
-        };
-      });
-    }
-
-    async function purgeExpiredFiles() {
-      const now = Date.now();
-      return new Promise(resolve => {
-        const tx = db.transaction(STORE_NAME, 'readwrite');
-        const store = tx.objectStore(STORE_NAME);
-        const req = store.getAll();
-        req.onsuccess = () => {
-          const all = req.result || [];
-          let removed = 0;
-          all.forEach(item => {
-            if (now - item.createdAt >= EXPIRATION_MS) {
-              store.delete(item.id);
-              removed++;
-            }
-          });
-          tx.oncomplete = () => resolve(removed);
-        };
-      });
-    }
-
-    async function saveConvertedFile(record) {
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_NAME, 'readwrite');
-        const store = tx.objectStore(STORE_NAME);
-        store.put(record);
-        tx.oncomplete = () => resolve();
-        tx.onerror = e => reject(e);
-      });
-    }
-
-    async function deleteFileById(id) {
-      return new Promise(resolve => {
-        const tx = db.transaction(STORE_NAME, 'readwrite');
-        tx.objectStore(STORE_NAME).delete(id);
-        tx.oncomplete = () => resolve();
-      });
-    }
-
-    function formatRemainingDays(createdAt) {
-      const leftMs = EXPIRATION_MS - (Date.now() - createdAt);
-      if (leftMs <= 0) return t().expiringNow;
-      const hours = Math.ceil(leftMs / (1000 * 60 * 60));
-      if (hours >= 24) {
-        const days = Math.ceil(hours / 24);
-        return t().expiresDays(days);
-      }
-      return t().expiresHours(hours);
-    }
-
-    async function refreshStorageUI() {
-      if (!currentAccount) return;
-      await purgeExpiredFiles();
-      const files = await getAllAccountFiles();
-      files.sort((a, b) => b.createdAt - a.createdAt);
-
-      const totalBytes = files.reduce((acc, f) => acc + f.size, 0);
-      const usedMb = (totalBytes / (1024 * 1024)).toFixed(2);
-      const pct = Math.min(100, (totalBytes / MAX_ACCOUNT_BYTES) * 100);
-
-      document.getElementById('quotaSummary').textContent = t().quotaSummary(usedMb);
-      quotaFill.style.width = pct + '%';
-
-      const tr = t();
-      if (files.length === 0) {
-        recentList.innerHTML = `<div class="empty-state">${tr.emptyRecent}</div>`;
+    document.getElementById('convDrop').addEventListener('click', () => convFileInput.click());
+    convFileInput.addEventListener('change', (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      if (f.size > MAX_FILE_BYTES) {
+        convStatus.textContent = tr().tooBig(fmtMb(f.size));
+        convStatus.className = 'tool-feedback err';
         return;
       }
+      convFile = f;
+      const ext = getExt(f.name);
+      const isImg = f.type.startsWith('image/') || ['png', 'jpg', 'jpeg', 'webp', 'gif', 'bmp', 'ico'].includes(ext);
+      const opts = isImg
+        ? [
+            { v: 'png', l: 'PNG' },
+            { v: 'jpg', l: 'JPG' },
+            { v: 'webp', l: 'WebP' },
+            { v: 'ico', l: 'ICO' },
+            { v: 'bmp', l: 'BMP' }
+          ].filter((o) => o.v !== ext)
+        : [
+            { v: 'txt', l: 'TXT' },
+            { v: 'md', l: 'Markdown (MD)' },
+            { v: 'html', l: 'HTML' },
+            { v: 'json', l: 'JSON' },
+            { v: 'csv', l: 'CSV' }
+          ].filter((o) => o.v !== ext);
 
-      recentList.innerHTML = '';
-      files.forEach(item => {
-        const row = document.createElement('div');
-        row.className = 'recent-item';
+      convFormatSelect.innerHTML = opts.map((o) => `<option value="${o.v}">${o.l}</option>`).join('');
+      convFormatSelect.disabled = false;
+      convRunBtn.disabled = false;
+      convStatus.textContent = `${f.name} (${fmtMb(f.size)})`;
+      convStatus.className = 'tool-feedback';
+    });
 
-        row.innerHTML = `
-          <div class="item-info">
-            <span class="item-name">${item.outputName}</span>
-            <span class="item-meta">${formatBytes(item.size)} · ${formatRemainingDays(item.createdAt)}</span>
-          </div>
-          <div class="item-actions">
-            <button type="button" class="btn-primary" data-dl="${item.id}">${tr.download}</button>
-            <button type="button" class="btn-danger" data-del="${item.id}">${tr.delete}</button>
-          </div>
-        `;
+    convRunBtn.addEventListener('click', async () => {
+      if (!convFile) return;
+      const target = convFormatSelect.value;
+      const base = convFile.name.replace(/\.[^/.]+$/, '');
+      const outName = `${base}.${target}`;
+      const ext = getExt(convFile.name);
+      const isImg = convFile.type.startsWith('image/') || ['png', 'jpg', 'jpeg', 'webp', 'gif', 'bmp', 'ico'].includes(ext);
 
-        row.querySelector('[data-dl]').addEventListener('click', () => {
-          const url = URL.createObjectURL(item.blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = item.outputName;
-          a.click();
-          setTimeout(() => URL.revokeObjectURL(url), 2000);
-        });
-
-        row.querySelector('[data-del]').addEventListener('click', async () => {
-          await deleteFileById(item.id);
-          await refreshStorageUI();
-        });
-
-        recentList.appendChild(row);
-      });
-    }
-
-    convertBtn.addEventListener('click', async () => {
-      if (!currentFile || !currentAccount) return;
-
-      const ext = targetFormat.value;
-      const baseName = currentFile.name.replace(/\.[^/.]+$/, '');
-      const outputName = baseName + '.' + ext;
-      const category = detectCategory(currentFile);
-
-      convertBtn.disabled = true;
-      showStatus(t().processing(currentFile.name, ext.toUpperCase()));
-
-      try {
-        let outBlob = null;
-
-        if (category === 'image') {
-          outBlob = await imageToBlob(currentFile, ext);
-        } else if (category === 'video' || category === 'audio') {
-          outBlob = await convertMediaFile(currentFile, ext);
+      let outBlob;
+      if (isImg) {
+        const img = await readImage(convFile);
+        const canvas = document.createElement('canvas');
+        canvas.width = target === 'ico' ? 64 : img.width;
+        canvas.height = target === 'ico' ? 64 : img.height;
+        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+        const mime = target === 'jpg' ? 'image/jpeg' : target === 'webp' ? 'image/webp' : target === 'bmp' ? 'image/bmp' : 'image/png';
+        outBlob = await new Promise((res) => canvas.toBlob(res, mime, 0.92));
+      } else {
+        const txt = await convFile.text();
+        if (target === 'json') {
+          outBlob = new Blob([JSON.stringify({ file: convFile.name, lines: txt.split(/\r?\n/) }, null, 2)], { type: 'application/json' });
+        } else if (target === 'html') {
+          outBlob = new Blob([`<!DOCTYPE html><html><body><pre>${txt.replace(/</g, '&lt;')}</pre></body></html>`], { type: 'text/html' });
         } else {
-          outBlob = await convertDocumentOrFont(currentFile, ext, category);
+          outBlob = new Blob([txt], { type: 'text/plain;charset=utf-8' });
         }
+      }
 
-        const existing = await getAllAccountFiles();
-        const currentUsed = existing.reduce((acc, f) => acc + f.size, 0);
-
-        if (currentUsed + outBlob.size > MAX_ACCOUNT_BYTES) {
-          showStatus(t().quotaFull, 'error');
-          convertBtn.disabled = false;
-          return;
-        }
-
-        const record = {
-          id: 'file_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
-          accountId: currentAccount.id,
-          outputName,
-          size: outBlob.size,
-          createdAt: Date.now(),
-          blob: outBlob
-        };
-
-        await saveConvertedFile(record);
-        await refreshStorageUI();
-        showStatus(t().convertedOk(outputName), 'success');
-      } catch (err) {
-        showStatus(t().codecErr, 'error');
-      } finally {
-        convertBtn.disabled = false;
+      triggerDownload(outBlob, outName);
+      const saveRes = await saveToAccount(outBlob, outName, 'convert');
+      if (saveRes.saved) {
+        convStatus.textContent = tr().savedOk(outName);
+        convStatus.className = 'tool-feedback ok';
+      } else if (saveRes.reason === 'quota_full') {
+        convStatus.textContent = tr().quotaReached;
+        convStatus.className = 'tool-feedback err';
+      } else {
+        convStatus.textContent = outName;
+        convStatus.className = 'tool-feedback ok';
       }
     });
 
-    document.getElementById('cleanExpiredBtn').addEventListener('click', async () => {
-      const removed = await purgeExpiredFiles();
-      await refreshStorageUI();
-      showStatus(t().removedExpired(removed));
+    // 2. REMOVER FUNDO DE FOTO
+    const bgFileInput = document.getElementById('bgFileInput');
+    const bgTolerance = document.getElementById('bgTolerance');
+    const bgTolVal = document.getElementById('bgTolVal');
+    const bgPreviewBox = document.getElementById('bgPreviewBox');
+    const bgApplyBtn = document.getElementById('bgApplyBtn');
+    const bgDownloadBtn = document.getElementById('bgDownloadBtn');
+    const bgStatus = document.getElementById('bgStatus');
+
+    bgTolerance.addEventListener('input', () => {
+      bgTolVal.textContent = bgTolerance.value;
     });
 
+    document.getElementById('bgDrop').addEventListener('click', () => bgFileInput.click());
+    bgFileInput.addEventListener('change', async (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      if (f.size > MAX_FILE_BYTES) {
+        bgStatus.textContent = tr().tooBig(fmtMb(f.size));
+        bgStatus.className = 'tool-feedback err';
+        return;
+      }
+      bgSourceFile = f;
+      bgResultBlob = null;
+      bgDownloadBtn.disabled = true;
+      bgApplyBtn.disabled = false;
+
+      const img = await readImage(f);
+      bgPreviewBox.innerHTML = '';
+      const previewImg = document.createElement('img');
+      previewImg.src = URL.createObjectURL(f);
+      bgPreviewBox.appendChild(previewImg);
+      bgStatus.textContent = `${f.name} (${img.width}×${img.height})`;
+      bgStatus.className = 'tool-feedback';
+    });
+
+    async function processRemoveBg() {
+      if (!bgSourceFile) return;
+      const img = await readImage(bgSourceFile);
+      const canvas = document.createElement('canvas');
+      canvas.width = img.width;
+      canvas.height = img.height;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0);
+
+      const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      const data = imageData.data;
+      const w = canvas.width;
+      const h = canvas.height;
+      const tol = Number(bgTolerance.value);
+
+      // Amostra das bordas para estimar cor de fundo
+      const corners = [
+        [0, 0],
+        [w - 1, 0],
+        [0, h - 1],
+        [w - 1, h - 1]
+      ];
+      let bgR = 0, bgG = 0, bgB = 0;
+      corners.forEach(([cx, cy]) => {
+        const idx = (cy * w + cx) * 4;
+        bgR += data[idx];
+        bgG += data[idx + 1];
+        bgB += data[idx + 2];
+      });
+      bgR /= corners.length;
+      bgG /= corners.length;
+      bgB /= corners.length;
+
+      for (let i = 0; i < data.length; i += 4) {
+        const dr = Math.abs(data[i] - bgR);
+        const dg = Math.abs(data[i + 1] - bgG);
+        const db = Math.abs(data[i + 2] - bgB);
+        const dist = (dr + dg + db) / 3;
+        if (dist <= tol) {
+          data[i + 3] = 0;
+        } else if (dist <= tol * 1.45) {
+          const alphaFactor = (dist - tol) / (tol * 0.45);
+          data[i + 3] = Math.round(data[i + 3] * Math.min(1, Math.max(0, alphaFactor)));
+        }
+      }
+
+      ctx.putImageData(imageData, 0, 0);
+      const pngBlob = await new Promise((res) => canvas.toBlob(res, 'image/png'));
+      bgResultBlob = pngBlob;
+      bgDownloadBtn.disabled = false;
+
+      const outUrl = URL.createObjectURL(pngBlob);
+      bgPreviewBox.innerHTML = `<img src="${outUrl}" alt="Sem fundo">`;
+
+      const base = bgSourceFile.name.replace(/\.[^/.]+$/, '');
+      const outName = `${base}_sem_fundo.png`;
+      await saveToAccount(pngBlob, outName, 'nobg', outUrl);
+
+      bgStatus.textContent = tr().bgDone;
+      bgStatus.className = 'tool-feedback ok';
+    }
+
+    bgApplyBtn.addEventListener('click', processRemoveBg);
+    bgDownloadBtn.addEventListener('click', () => {
+      if (!bgResultBlob || !bgSourceFile) return;
+      const base = bgSourceFile.name.replace(/\.[^/.]+$/, '');
+      triggerDownload(bgResultBlob, `${base}_sem_fundo.png`);
+    });
+
+    // 3. COMPACTADOR DE IMAGEM
+    const compFileInput = document.getElementById('compFileInput');
+    const compQuality = document.getElementById('compQuality');
+    const compQualVal = document.getElementById('compQualVal');
+    const compMaxWidth = document.getElementById('compMaxWidth');
+    const compPreviewBox = document.getElementById('compPreviewBox');
+    const compRunBtn = document.getElementById('compRunBtn');
+    const compStatus = document.getElementById('compStatus');
+
+    compQuality.addEventListener('input', () => {
+      compQualVal.textContent = compQuality.value + '%';
+    });
+
+    document.getElementById('compDrop').addEventListener('click', () => compFileInput.click());
+    compFileInput.addEventListener('change', async (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      if (f.size > MAX_FILE_BYTES) {
+        compStatus.textContent = tr().tooBig(fmtMb(f.size));
+        compStatus.className = 'tool-feedback err';
+        return;
+      }
+      compSourceFile = f;
+      compRunBtn.disabled = false;
+      const url = URL.createObjectURL(f);
+      compPreviewBox.innerHTML = `<img src="${url}" alt="Original">`;
+      compStatus.textContent = `${f.name} · ${fmtMb(f.size)}`;
+      compStatus.className = 'tool-feedback';
+    });
+
+    compRunBtn.addEventListener('click', async () => {
+      if (!compSourceFile) return;
+      const img = await readImage(compSourceFile);
+      const maxW = Number(compMaxWidth.value);
+      const q = Number(compQuality.value) / 100;
+
+      const scale = img.width > maxW ? maxW / img.width : 1;
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(img.width * scale));
+      canvas.height = Math.max(1, Math.round(img.height * scale));
+      canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+
+      const blob = await new Promise((res) => canvas.toBlob(res, 'image/jpeg', q));
+      const base = compSourceFile.name.replace(/\.[^/.]+$/, '');
+      const outName = `${base}_compactada.jpg`;
+      const outUrl = URL.createObjectURL(blob);
+      compPreviewBox.innerHTML = `<img src="${outUrl}" alt="Compactada">`;
+      triggerDownload(blob, outName);
+
+      const saveRes = await saveToAccount(blob, outName, 'compress', outUrl);
+      if (saveRes.saved) {
+        compStatus.textContent = tr().compDone(outName, fmtMb(blob.size));
+        compStatus.className = 'tool-feedback ok';
+      } else if (saveRes.reason === 'quota_full') {
+        compStatus.textContent = tr().quotaReached;
+        compStatus.className = 'tool-feedback err';
+      } else {
+        compStatus.textContent = `${outName} · ${fmtMb(blob.size)}`;
+        compStatus.className = 'tool-feedback ok';
+      }
+    });
+
+    // Startup
     (async () => {
-      applyLanguage(currentLang);
       await initDB();
-      onAuthStateChanged(auth, async user => {
+      applyTranslations();
+      onAuthStateChanged(auth, async (user) => {
         if (user) {
-          await enterAccount({
+          await setSession({
             id: 'google_' + user.uid,
             name: user.displayName || 'Google',
-            provider: user.email || 'Google',
+            detail: user.email || 'Google',
             photoURL: user.photoURL || ''
           });
-        } else if (currentAccount && !currentAccount.id.startsWith('google_')) {
-          await enterAccount(currentAccount);
-        } else {
-          await logoutAccount();
+        } else if (activeAccount && activeAccount.id.startsWith('google_')) {
+          activeAccount = null;
+          localStorage.removeItem('tyue_account');
+          await refreshAccountUI();
         }
       });
     })();
